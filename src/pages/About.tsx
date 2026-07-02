@@ -1,0 +1,201 @@
+import { CheckCircle2, GraduationCap } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
+
+export default function About() {
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Hero Section */}
+      <section className="relative py-20 md:py-32 bg-gradient-to-br from-brand-50 to-brand-50 overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-200 rounded-full blur-3xl opacity-30 -translate-y-1/2 translate-x-1/2"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center max-w-3xl mx-auto"
+          >
+            <span className="text-sm font-black uppercase text-brand-800 tracking-widest">About Us</span>
+            <h1 className="text-4xl md:text-6xl font-black text-slate-900 mt-4">Meet Our Team</h1>
+            <p className="text-xl text-slate-600 mt-6 leading-relaxed">
+              Passionate dental professionals dedicated to creating beautiful, confident smiles that transform lives at OXY-DENTAL CLINIC.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Doctor Section */}
+      <section className="py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 p-6 md:p-12">
+            <div className="grid lg:grid-cols-12 gap-12 items-center">
+              <motion.div 
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="lg:col-span-5"
+              >
+                <div className="relative rounded-[2rem] overflow-hidden">
+                  <img src="/doc_new.jpeg" alt="Dr. Ntongsi Didier Joseph" className="w-full h-[500px] object-cover object-[center_25%]" />
+                </div>
+              </motion.div>
+
+              <motion.div 
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="lg:col-span-7 space-y-8"
+              >
+                <div>
+                  <span className="text-base md:text-lg font-black uppercase text-brand-800 tracking-widest">Meet the Doctor</span>
+                  <h2 className="text-4xl md:text-6xl font-black text-slate-900 mt-4 mb-6">Dr. Ntongsi Didier Joseph</h2>
+                  <p className="text-slate-600 text-lg leading-relaxed font-light">
+                    Dr. Ntongsi Didier Joseph is the heart of OXY-DENTAL CLINIC. Patients consistently describe him as thorough, gentle, and genuinely invested in their well-being. He takes the time to listen, explain, and personalize every treatment plan — because he believes informed patients are empowered patients.
+                  </p>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-8 pt-4">
+                  <div className="space-y-3">
+                    <h3 className="font-bold text-slate-900 text-lg flex items-center gap-3">
+                      <div className="w-1.5 h-6 bg-brand-600 rounded-full"></div>
+                      Education & Credentials
+                    </h3>
+                    <p className="text-slate-500 font-light leading-relaxed pl-4">
+                      Doctorate in Odontostomatology (Volgograd, Russia). Commander of Cameroon Order of Merit.
+                    </p>
+                  </div>
+                  <div className="space-y-3">
+                    <h3 className="font-bold text-slate-900 text-lg flex items-center gap-3">
+                      <div className="w-1.5 h-6 bg-accent-500 rounded-full"></div>
+                      Clinical Philosophy
+                    </h3>
+                    <p className="text-slate-500 font-light leading-relaxed pl-4">
+                      Centers on transparency and education. Expert in general, cosmetic, and oral surgery to minimize referrals.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-6">
+                  <Link to="/doctor" className="inline-flex items-center gap-2 bg-gradient-to-r from-brand-800 to-brand-700 hover:from-brand-900 hover:to-brand-800 text-white px-8 py-3.5 rounded-full font-bold transition-all duration-300 hover:scale-[1.02] shadow-md shadow-brand-900/20">
+                    Learn More About Dr. Ntongsi
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                  </Link>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Values Section */}
+      <section className="py-16 md:py-24 bg-gradient-to-b from-slate-50 to-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <span className="text-sm font-black uppercase text-brand-800 tracking-widest">Our Values</span>
+            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mt-3">What Sets Us Apart</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                icon: (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 text-brand-900"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                ),
+                title: 'Patient-First Care',
+                desc: 'Every treatment plan is personalized to your unique goals, concerns, and comfort level.'
+              },
+              {
+                icon: (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 text-brand-900"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg>
+                ),
+                title: 'Excellence in Dentistry',
+                desc: 'We use cutting-edge technology and techniques to deliver the highest quality results.'
+              },
+              {
+                icon: (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 text-brand-900"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                ),
+                title: 'Warm & Welcoming',
+                desc: "From your first call to your final visit, you'll feel like family at OXY-DENTAL CLINIC."
+              }
+            ].map((val, i) => (
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                key={i}
+                className="text-center p-8 rounded-2xl bg-white border border-slate-100 shadow-lg hover:shadow-xl hover:shadow-brand-100 transition-all duration-500 hover:-translate-y-2"
+              >
+                <div className="w-16 h-16 bg-gradient-to-br from-brand-100 to-cyan-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                  {val.icon}
+                </div>
+                <h3 className="text-xl font-bold text-slate-800">{val.title}</h3>
+                <p className="text-slate-500 mt-3">{val.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team Section */}
+      <section className="py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <span className="text-sm font-black uppercase text-brand-800 tracking-widest">Our Team</span>
+            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mt-3">Friendly Faces, Expert Hands</h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              {
+                name: 'Sangbong Fula',
+                role: 'Medical Receptionist',
+                img: '/photo_5913678098807328731_y.jpg'
+              },
+              {
+                name: 'Christabel',
+                role: 'Nurse',
+                img: '/team2.jpeg'
+              },
+              {
+                name: 'Nina',
+                role: 'Nurse',
+                img: '/dr_nina.jpg'
+              },
+              {
+                name: 'Ndokuoh Martha',
+                role: 'Nurse',
+                img: '/team4.jpeg'
+              }
+            ].map((member, i) => (
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                key={i} 
+                className="group"
+              >
+                <div className="rounded-2xl overflow-hidden shadow-md group-hover:shadow-xl transition-shadow duration-500">
+                  <img src={member.img} alt={member.name} className="w-full h-48 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-700" />
+                </div>
+                <h4 className="font-bold text-slate-800 mt-4 text-sm sm:text-base">{member.name}</h4>
+                <p className="text-brand-800 text-xs sm:text-sm font-medium">{member.role}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-gradient-to-r from-brand-800 to-brand-700 text-center">
+        <div className="max-w-3xl mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-black text-white">Ready to Meet Your New Dentist?</h2>
+          <p className="text-brand-100 mt-4 text-lg">Schedule your complimentary consultation and experience the OXY-DENTAL CLINIC difference.</p>
+          <a href="/Booking">
+            <button className="inline-flex items-center justify-center gap-2 whitespace-nowrap py-2 mt-8 h-14 px-10 text-lg font-bold bg-white text-brand-900 hover:bg-brand-50 shadow-lg shadow-brand-900/20 transition-all duration-300 hover:scale-105 rounded-xl">
+              Book Your Visit Today
+            </button>
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}
