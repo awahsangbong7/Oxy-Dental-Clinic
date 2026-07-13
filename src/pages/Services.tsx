@@ -24,7 +24,7 @@ export default function Services() {
     { title: 'Dental Cleanings & Exams', desc: 'Routine checkups and professional cleanings to maintain optimal oral health and catch issues early.', id: 'dental-cleanings-exams', img: '/img1.jpg' },
     { title: 'Dental Fillings', desc: 'Tooth-colored composite restorations that seamlessly repair cavities and stop decay.', id: 'dental-fillings', img: '/img8.jpg' },
     { title: 'Dental Sealants', desc: 'Protective coatings applied to the chewing surfaces of back teeth to prevent cavities.', id: 'sealants', img: '/img9.jpg' },
-    { title: 'Fluoride Treatment', desc: 'Mineralizing treatments that strengthen enamel and make teeth more resistant to decay.', id: 'fluoride', img: '/img17.jpg' },
+    { title: 'Fluoride Treatment', desc: 'Mineralizing treatments that strengthen enamel and make teeth more resistant to decay.', id: 'fluoride', img: '/img11.jpg' },
     { title: 'Pediatric Dentistry', desc: 'Gentle, specialized care to build a positive foundation for your child’s oral health.', id: 'pediatric', img: '/img3.jpg' },
     { title: 'Emergency Dentist', desc: 'Urgent care for severe toothaches, chipped teeth, and other unexpected dental trauma.', id: 'emergency', img: '/img7.jpg' },
     { title: 'Oral Cancer Screening', desc: 'Comprehensive early-detection exams routinely performed to ensure your complete health.', id: 'oral-cancer', img: '/img6.jpg' },
@@ -43,11 +43,11 @@ export default function Services() {
   ];
 
   const restorativeDentistry = [
-    { title: 'Dental Crowns', desc: 'Custom-crafted caps that restore the strength, shape, and appearance of a damaged tooth.', id: 'crowns', img: '/img12.jpg' },
-    { title: 'Dental Bridges', desc: 'Fixed prosthetics that securely bridge the gap created by one or more missing teeth.', id: 'bridges', img: '/img12.jpg' },
-    { title: 'Dental Implant Restoration', desc: 'Lifelike, durable replacements that look and function exactly like your natural teeth.', id: 'implants', img: '/img10.jpg' },
+    { title: 'Dental Crowns', desc: 'Custom-crafted caps that restore the strength, shape, and appearance of a damaged tooth.', id: 'crowns', img: '/img4.jpg' },
+    { title: 'Dental Bridges', desc: 'Fixed prosthetics that securely bridge the gap created by one or more missing teeth.', id: 'bridges', img: '/img14.jpg' },
+    { title: 'Dental Implant Restoration', desc: 'Lifelike, durable replacements that look and function exactly like your natural teeth.', id: 'implants', img: '/img5.jpg' },
     { title: 'Full and Partial Dentures', desc: 'Comfortable, removable appliances for comprehensive tooth replacement and support.', id: 'dentures', img: '/img13.jpg' },
-    { title: 'Bone Grafting', desc: 'Procedures to rebuild jawbone volume, creating a solid foundation for implants.', id: 'bone-grafting', img: '/img10.jpg' },
+    { title: 'Bone Grafting', desc: 'Procedures to rebuild jawbone volume, creating a solid foundation for implants.', id: 'bone-grafting', img: '/img6.jpg' },
     { title: 'Endodontics', desc: 'Pain-free root canal therapies to save severely infected or painful teeth from extraction.', id: 'endodontics', img: '/img7.jpg' },
     { title: 'Oral Surgery', desc: 'Advanced surgical care for complex restorative cases and overall oral health improvement.', id: 'oral-surgery', img: '/img15.jpg' },
   ];

@@ -1,8 +1,22 @@
 import { CheckCircle2, GraduationCap } from 'lucide-react';
 import { motion } from 'motion/react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 
 export default function About() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash === '#team') {
+      const element = document.getElementById('team');
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    }
+  }, [location]);
+
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
@@ -136,49 +150,121 @@ export default function About() {
         </div>
       </section>
 
-      {/* Team Section */}
-      <section className="py-16 md:py-24">
+      {/* Humanitarian Outreach Section */}
+      <section className="py-16 md:py-24 bg-gradient-to-br from-brand-50/50 to-cyan-50/30 border-t border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <span className="text-sm font-black uppercase text-brand-800 tracking-widest">Our Team</span>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mt-3">Friendly Faces, Expert Hands</h2>
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            
+            <motion.div 
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="lg:col-span-7 space-y-6"
+            >
+              <div>
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100 border border-brand-200 text-xs sm:text-sm font-semibold uppercase text-brand-800 tracking-[0.2em] mb-4">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse"></span>
+                  Social Impact
+                </span>
+                <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight">
+                  Humanitarian Activities <br />
+                  <span className="italic font-light text-brand-600">Towards those in need</span>
+                </h2>
+                <p className="text-slate-600 text-lg leading-relaxed mt-4 font-light">
+                  At OXY-DENTAL CLINIC, our mission extends far beyond the walls of our clinic. We strongly believe that access to professional dental care is a fundamental right. Through our structured humanitarian initiatives, we actively deliver hope and healthy smiles to underprivileged communities and correctional facilities (prisons).
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                {[
+                  'Comprehensive dental checkups and pain-relief campaigns in local prisons.',
+                  'Pro-bono treatments and preventive care for underprivileged families.',
+                  'Oral health workshops and distributing care kits to schools and remote villages.'
+                ].map((item, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-6 h-6 text-brand-600 shrink-0 mt-0.5" />
+                    <p className="text-slate-700 font-medium">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="lg:col-span-5"
+            >
+              <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white bg-white">
+                <img 
+                  src="/img11.jpg" 
+                  alt="Humanitarian outreach activities" 
+                  className="w-full h-[400px] object-cover hover:scale-105 transition-transform duration-700" 
+                />
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 text-white">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-accent-300">Community Campaign</p>
+                  <p className="text-sm font-medium mt-1">Providing essential dental care during outreach programs</p>
+                </div>
+              </div>
+            </motion.div>
+
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        </div>
+      </section>
+
+      {/* Team Section */}
+      <section id="team" className="py-16 md:py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16 md:mb-20">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-xs sm:text-sm font-semibold uppercase text-brand-700 tracking-[0.2em] mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse"></span>
+              Our Team
+            </span>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-slate-900 tracking-tight leading-tight">
+              Friendly Faces, <br className="hidden sm:block" />
+              <span className="italic font-light text-accent-600">Expert Hands</span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
             {[
               {
                 name: 'Sangbong Fula',
-                role: 'Medical Receptionist',
-                img: '/photo_5913678098807328731_y.jpg'
+                role: 'Medical Administrator',
+                img: '/photo_5913678098807328731_y.jpg',
+                objectPosition: 'object-[center_30%]'
               },
               {
-                name: 'Christabel',
-                role: 'Nurse',
-                img: '/team2.jpeg'
+                name: 'Awah Christabel',
+                role: 'Dental Assistant',
+                img: '/team2.jpeg',
+                objectPosition: 'object-center'
               },
               {
-                name: 'Nina',
-                role: 'Nurse',
-                img: '/dr_nina.jpg'
+                name: 'Fuezoh Nina',
+                role: 'Dental Assistant',
+                img: '/dr_nina.jpg',
+                objectPosition: 'object-center'
               },
               {
                 name: 'Ndokuoh Martha',
-                role: 'Nurse',
-                img: '/team4.jpeg'
+                role: 'Dentist',
+                img: '/team4.jpeg',
+                objectPosition: 'object-[center_25%]'
               }
             ].map((member, i) => (
               <motion.div 
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ delay: i * 0.15, duration: 0.6 }}
                 key={i} 
-                className="group"
+                className="group flex flex-col text-center items-center"
               >
-                <div className="rounded-2xl overflow-hidden shadow-md group-hover:shadow-xl transition-shadow duration-500">
-                  <img src={member.img} alt={member.name} className="w-full h-48 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div className="w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-lg group-hover:shadow-2xl transition-all duration-700 mb-6">
+                  <img src={member.img} alt={member.name} className={`w-full h-full object-cover ${member.objectPosition || 'object-center'} group-hover:scale-110 transition-transform duration-1000 ease-out`} />
                 </div>
-                <h4 className="font-bold text-slate-800 mt-4 text-sm sm:text-base">{member.name}</h4>
-                <p className="text-brand-800 text-xs sm:text-sm font-medium">{member.role}</p>
+                <h4 className="font-serif text-lg sm:text-xl md:text-2xl font-medium text-slate-900 tracking-tight">{member.name}</h4>
+                <p className="text-accent-600 text-[10px] sm:text-xs md:text-sm font-semibold uppercase tracking-widest mt-2">{member.role}</p>
               </motion.div>
             ))}
           </div>

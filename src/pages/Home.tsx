@@ -1,10 +1,33 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { Link } from 'react-router-dom';
-import { Star, ArrowRight, ShieldCheck, CheckCircle2, Clock, ChevronDown } from 'lucide-react';
+import { Star, ArrowRight, ShieldCheck, CheckCircle2, Clock, ChevronDown, MapPin, Phone } from 'lucide-react';
 import { motion } from 'motion/react';
 
 export default function Home() {
+  const [playVideo, setPlayVideo] = useState(false);
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+    reason: "I'm a new patient seeking an appointment",
+    message: ''
+  });
+  const [formSubmitted, setFormSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormSubmitted(true);
+  };
+
+  const videoRef = useRef<HTMLVideoElement>(null);
   
+  const handlePlayVideo = () => {
+    setPlayVideo(true);
+    if (videoRef.current) {
+      videoRef.current.play();
+    }
+  };
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -193,7 +216,7 @@ const services = [
                 </div>
               </div>
             </div>
-            <Link to="/about" className="group inline-flex items-center gap-3 text-slate-900 font-medium hover:text-brand-600 transition-colors">
+            <Link to="/about#team" className="group inline-flex items-center gap-3 text-slate-900 font-medium hover:text-brand-600 transition-colors">
               Meet our specialists 
               <span className="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-brand-50 flex items-center justify-center transition-colors">
                 <ArrowRight className="w-4 h-4" />
@@ -207,11 +230,46 @@ const services = [
       <section className="py-16 bg-slate-100">
         <div className="max-w-5xl mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-serif text-slate-900 mb-8">Take a Tour of Our Clinic</h2>
-          <div className="relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl bg-slate-900">
+          <div className="relative w-full aspect-video md:aspect-[21/9] rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl bg-slate-950">
+            {!playVideo && (
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-white p-4 sm:p-6">
+                {/* Background image for the video tour cover */}
+                <img 
+                  src="/img13.jpg" 
+                  alt="OXY-DENTAL Clinic Tour Cover" 
+                  className="absolute inset-0 w-full h-full object-cover opacity-50"
+                  referrerPolicy="no-referrer"
+                />
+                {/* Dark premium overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+                
+                {/* Play button and elegant text */}
+                <div className="relative z-20 flex flex-col items-center max-w-xl mx-auto w-full px-4">
+                  <motion.button
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={handlePlayVideo}
+                    className="w-14 h-14 sm:w-20 sm:h-20 bg-brand-500 hover:bg-brand-400 text-white rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 mb-4 sm:mb-6 group cursor-pointer"
+                    aria-label="Play video tour"
+                  >
+                    <svg className="w-6 h-6 sm:w-8 sm:h-8 fill-current ml-1 group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </motion.button>
+                  <h3 className="text-lg sm:text-2xl md:text-3xl font-serif mb-1 sm:mb-3 text-white font-medium tracking-tight text-center">OXY-DENTAL Virtual Tour</h3>
+                  <p className="text-slate-200 text-xs sm:text-sm md:text-base font-light leading-relaxed text-center hidden sm:block">
+                    Watch our brief walk-through of Bamenda's leading modern dental facility.
+                  </p>
+                </div>
+              </div>
+            )}
+            
             <video 
+              ref={videoRef}
               controls 
+              autoPlay={playVideo}
               className="w-full h-full object-cover" 
-              poster="/img8.jpg"
+              poster="/img13.jpg"
             >
               <source src="/video.mp4" type="video/mp4" />
               Your browser does not support the video tag.
@@ -220,18 +278,78 @@ const services = [
         </div>
       </section>
 
+      {/* GALLERY SLIDER SECTION */}
+      <section className="py-24 bg-white overflow-hidden border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 text-center mb-16">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-xs sm:text-sm font-semibold uppercase text-brand-700 tracking-[0.2em] mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse"></span>
+            Clinic Gallery
+          </span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-slate-900 tracking-tight leading-tight">
+            A Glimpse Inside <br className="hidden sm:block" />
+            <span className="italic font-light text-brand-600">Our Modern Facility</span>
+          </h2>
+        </div>
+
+        <div className="relative w-full flex overflow-hidden">
+          {/* Left Gradient Fade */}
+          <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+          
+          <motion.div 
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ repeat: Infinity, ease: "linear", duration: 120 }}
+            className="flex gap-6 whitespace-nowrap will-change-transform pr-6"
+          >
+            {[...Array(2)].map((_, i) => (
+              <React.Fragment key={i}>
+                {[
+                  '/img1.jpg',
+                  '/img44.jpg',
+                  '/img3.jpg',
+                  '/img0.jpg',
+                  '/img4.jpg',
+                  '/img6.jpg',
+                  '/img33.jpg',
+                  '/img34.jpg',
+                  '/img55.jpg',
+                  '/img7.jpg',
+                  '/img11.jpg',
+                  '/img15.jpg',
+                  '/img16.jpg'
+                ].map((img, idx) => (
+                  <div key={`${i}-${idx}`} className="shrink-0 w-64 md:w-80 lg:w-96 aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-slate-100 bg-slate-50">
+                    <img src={img} alt={`Clinic Gallery ${idx + 1}`} className="w-full h-full object-cover hover:scale-110 transition-transform duration-1000 ease-out" />
+                  </div>
+                ))}
+              </React.Fragment>
+            ))}
+          </motion.div>
+
+          {/* Right Gradient Fade */}
+          <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+        </div>
+      </section>
+
       {/* PREMIUM SERVICES */}
       <section className="py-24 bg-slate-950 text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/img6.jpg')] opacity-10 bg-cover bg-center"></div>
+        
         <div className="max-w-7xl mx-auto px-4 relative z-10">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-            <div className="max-w-3xl">
-              <h4 className="text-brand-300 font-semibold tracking-widest uppercase text-base md:text-lg mb-4">OXY-DENTAL CLINIC Services</h4>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif mb-6 leading-tight text-white/90">
-                From cosmetic enhancements to everyday wellness, experience dentistry perfected.
+          <div className="flex flex-col md:flex-row justify-between md:items-end mb-12 lg:mb-16 gap-6 md:gap-8">
+            <div className="max-w-4xl">
+              <div className="flex items-center gap-4 mb-5 flex-wrap">
+                <span className="h-0.5 w-12 bg-accent-400 shrink-0"></span>
+                <h4 className="text-xl sm:text-2xl font-extrabold tracking-[0.25em] uppercase text-accent-300 drop-shadow-md">
+                  OXY-DENTAL CLINIC SERVICES
+                </h4>
+              </div>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.2] md:leading-[1.1] text-slate-100">
+                From cosmetic enhancements to everyday wellness,{' '}
+                <span className="italic font-light text-brand-300 block mt-2 sm:mt-0 sm:inline">
+                  experience dentistry perfected.
+                </span>
               </h2>
             </div>
-            <Link to="/services" className="shrink-0 bg-white/10 hover:bg-white text-white hover:text-slate-900 px-6 py-3 rounded-full font-medium transition-all">
+            <Link to="/services" className="shrink-0 inline-flex justify-center items-center bg-white/10 hover:bg-white text-white hover:text-slate-900 px-8 py-3.5 rounded-full font-medium transition-all w-full md:w-auto text-center border border-white/20 hover:border-white">
               View All Services
             </Link>
           </div>
@@ -253,66 +371,279 @@ const services = [
 
       
 
-      {/* FREQUENTLY ASKED QUESTIONS */}
-      <section className="py-24 bg-white relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 relative z-10">
+      {/* TESTIMONIALS SECTION */}
+      <section className="py-24 bg-brand-50 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-200 rounded-full blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
-            <h4 className="text-brand-600 font-semibold tracking-widest uppercase text-sm mb-4">Got Questions?</h4>
-            <h2 className="text-4xl md:text-5xl font-serif text-slate-900 mb-6">Frequently Asked <span className="italic text-accent-500">Questions</span></h2>
-            <p className="text-lg text-slate-600 font-light">
-              We've compiled answers to some of the most common questions we receive from our patients.
-            </p>
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-brand-100 text-xs sm:text-sm font-semibold uppercase text-brand-700 tracking-[0.2em] mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse"></span>
+              Patient Stories
+            </span>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-slate-900 tracking-tight leading-tight">
+              What Our Patients Say
+            </h2>
           </div>
           
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div 
-                key={index} 
-                className={`border border-slate-100 rounded-2xl overflow-hidden transition-all duration-300 ${openFaq === index ? 'shadow-lg shadow-brand-100/50 bg-brand-50/30' : 'hover:border-brand-200 bg-white'}`}
-              >
-                <button
-                  onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                  className="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none"
-                >
-                  <h3 className={`text-lg font-bold transition-colors ${openFaq === index ? 'text-brand-700' : 'text-slate-800'}`}>
-                    {faq.question}
-                  </h3>
-                  <div className={`shrink-0 ml-4 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${openFaq === index ? 'bg-brand-600 text-white rotate-180' : 'bg-slate-100 text-slate-400'}`}>
-                    <ChevronDown className="w-5 h-5" />
-                  </div>
-                </button>
-                <div 
-                  className={`overflow-hidden transition-all duration-500 ease-in-out ${openFaq === index ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'}`}
-                >
-                  <p className="px-6 pb-6 text-slate-600 font-light leading-relaxed">
-                    {faq.answer}
-                  </p>
-                </div>
-              </div>
-            ))}
+          <div className="relative w-full flex overflow-hidden group">
+            <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-brand-50 to-transparent z-10 pointer-events-none"></div>
+            
+            <motion.div 
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{ repeat: Infinity, ease: "linear", duration: 80 }}
+              className="flex gap-8 whitespace-nowrap will-change-transform pr-8 hover:[animation-play-state:paused]"
+            >
+              {[...Array(2)].map((_, i) => (
+                <React.Fragment key={i}>
+                  {[
+                    {
+                      text: "The staff is so welcoming and the doctor is exceptional. Zero pain during my crown replacement.",
+                      author: "Ndi Che",
+                      service: "Crown Replacement"
+                    },
+                    {
+                      text: "Transparent pricing and modern equipment you don't easily find around here. It was worth it.",
+                      author: "Aminatou Bello",
+                      service: "Invisalign & Whitening"
+                    },
+                    {
+                      text: "They got me in immediately and matched my natural tooth perfectly. Exceptional skill.",
+                      author: "Mbah Forchesan",
+                      service: "Emergency Dental & Bonding"
+                    },
+                    {
+                      text: "My kids used to be terrified of the dentist. Now they actually look forward to their visits!",
+                      author: "Sarah Ayuketah",
+                      service: "Pediatric Dentistry"
+                    },
+                    {
+                      text: "The whitening procedure was quick and the results were beyond my expectations. Highly recommended.",
+                      author: "Enow Oben",
+                      service: "Teeth Whitening"
+                    }
+                  ].map((review, idx) => (
+                    <div key={`${i}-${idx}`} className="shrink-0 w-[350px] md:w-[450px] bg-white p-8 rounded-3xl shadow-xl shadow-brand-100/50 border border-slate-100 flex flex-col justify-between whitespace-normal">
+                      <div>
+                        <div className="flex text-emerald-400 mb-6 gap-1">
+                          {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-current" />)}
+                        </div>
+                        <p className="text-slate-600 font-light leading-relaxed mb-8 italic">"{review.text}"</p>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-slate-900">{review.author}</h4>
+                        <p className="text-sm font-semibold text-brand-600 uppercase tracking-widest mt-1">{review.service}</p>
+                      </div>
+                    </div>
+                  ))}
+                </React.Fragment>
+              ))}
+            </motion.div>
+            
+            <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-brand-50 to-transparent z-10 pointer-events-none"></div>
+          </div>
+
+          <div className="text-center mt-12">
+            <Link to="/testimonials" className="inline-flex items-center gap-3 text-brand-700 font-medium hover:text-brand-900 transition-colors group">
+              Read All Reviews
+              <span className="w-8 h-8 rounded-full bg-brand-100 group-hover:bg-brand-200 flex items-center justify-center transition-colors">
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* FINAL CALL TO ACTION */}
-      <section className="py-32 bg-brand-50 text-center relative overflow-hidden">
-        {/* Decorative elements */}
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-brand-200/40 rounded-full blur-3xl"></div>
-          <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-brand-200/40 rounded-full blur-3xl"></div>
+{/* LOCATION & CONTACT */}
+      <section className="py-24 bg-slate-50 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-[2rem] shadow-2xl overflow-hidden border border-slate-100 flex flex-col lg:flex-row">
+            
+            {/* Left: Contact Form */}
+            <div className="p-8 lg:p-12 lg:w-1/2 flex flex-col justify-center">
+              <h2 className="text-3xl md:text-4xl font-serif text-slate-900 mb-2">Get in Touch</h2>
+              <p className="text-slate-500 mb-8 font-light">Fill out the form below or call us to book your consultation.</p>
+
+                {formSubmitted ? (
+                  <motion.div 
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="text-center py-12 px-6 bg-accent-50/50 rounded-2xl border border-accent-100"
+                  >
+                    <div className="w-16 h-16 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-6 text-accent-600">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                    </div>
+                    <h3 className="text-2xl font-serif text-slate-900 mb-3">Thank You!</h3>
+                    <p className="text-slate-600 font-light leading-relaxed max-w-sm mx-auto">
+                      Your inquiry has been successfully sent. A member of the OXY-DENTAL team will contact you very soon.
+                    </p>
+                    <button 
+                      onClick={() => setFormSubmitted(false)} 
+                      className="mt-8 text-sm font-bold text-brand-600 hover:text-brand-800 transition-colors uppercase tracking-wider underline underline-offset-4"
+                    >
+                      Send another message
+                    </button>
+                  </motion.div>
+                ) : (
+                  <form className="space-y-6" onSubmit={handleSubmit}>
+                    <div className="grid sm:grid-cols-2 gap-6">
+                      <div className="space-y-2">
+                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">First Name</label>
+                        <input 
+                          type="text" 
+                          required 
+                          value={formData.firstName}
+                          onChange={(e) => setFormData({...formData, firstName: e.target.value})}
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light" 
+                          placeholder="Jane" 
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Last Name</label>
+                        <input 
+                          type="text" 
+                          required 
+                          value={formData.lastName}
+                          onChange={(e) => setFormData({...formData, lastName: e.target.value})}
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light" 
+                          placeholder="Doe" 
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-6">
+                      <div className="space-y-2">
+                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Email Address</label>
+                        <input 
+                          type="email" 
+                          required 
+                          value={formData.email}
+                          onChange={(e) => setFormData({...formData, email: e.target.value})}
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light" 
+                          placeholder="jane@example.com" 
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Phone Number</label>
+                        <input 
+                          type="tel" 
+                          required 
+                          value={formData.phone}
+                          onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light" 
+                          placeholder="(+237) 677 617 610" 
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-xs font-black uppercase text-slate-500 tracking-wider">How can we help you?</label>
+                      <select 
+                        value={formData.reason}
+                        onChange={(e) => setFormData({...formData, reason: e.target.value})}
+                        className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light appearance-none"
+                      >
+                        <option>I'm a new patient seeking an appointment</option>
+                        <option>I'm a current patient scheduling a visit</option>
+                        <option>I have a dental emergency</option>
+                        <option>I have a question about services</option>
+                        <option>Other inquiry</option>
+                      </select>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Message (Optional)</label>
+                      <textarea 
+                        rows={4} 
+                        value={formData.message}
+                        onChange={(e) => setFormData({...formData, message: e.target.value})}
+                        className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light resize-none" 
+                        placeholder="Please provide any additional details..."
+                      ></textarea>
+                    </div>
+
+                    <div className="pt-4">
+                      <button 
+                        type="submit" 
+                        className="w-full inline-flex items-center justify-center gap-3 bg-gradient-to-r from-brand-800 to-brand-700 hover:from-brand-900 hover:to-brand-800 text-white py-4 px-8 rounded-full font-bold transition-all duration-300 hover:scale-[1.01] shadow-lg shadow-brand-900/10 cursor-pointer"
+                      >
+                        Send Message
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </form>
+                )}
+            </div>
+            
+            {/* Right: Map */}
+            <div className="lg:w-1/2 relative min-h-[400px] lg:min-h-full">
+              <iframe 
+                width="100%" 
+                height="100%" 
+                frameBorder="0" 
+                scrolling="no" 
+                marginHeight={0} 
+                marginWidth={0} 
+                src="https://maps.google.com/maps?q=Oxy-Dental%20Clinic%2C%20Council%20Market%2C%20Bamenda%2C%20Cameroon&t=&z=16&ie=UTF8&iwloc=B&output=embed"
+                title="Oxy-Dental Clinic Location Map"
+                className="absolute inset-0 grayscale opacity-80 contrast-100 hover:grayscale-0 hover:opacity-100 transition-all duration-700"
+              ></iframe>
+              
+              <a href="https://maps.google.com/?q=5.955434720921808,10.1580170173645" target="_blank" rel="noopener noreferrer" className="absolute top-4 right-4 bg-white px-3 py-1.5 rounded shadow-md border border-slate-100 flex items-center gap-2 text-sm text-slate-700 hover:text-brand-600 transition-colors cursor-pointer z-10 pointer-events-auto">
+                <span>Open in Maps</span>
+                <ArrowRight className="w-3 h-3 -rotate-45" />
+              </a>
+
+              <div className="absolute bottom-6 left-6 right-6 md:right-auto md:left-8 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 w-auto md:w-80 z-10 pointer-events-auto">
+                <h3 className="font-bold text-slate-900 mb-4">Visit Us</h3>
+                <div className="flex items-start gap-3 mb-3 text-slate-600">
+                  <MapPin className="w-5 h-5 shrink-0 mt-0.5" />
+                  <span className="text-sm leading-relaxed">Council Market, Adjacent upper entrance motor park, Bamenda, Cameroon</span>
+                </div>
+                <div className="flex items-center gap-3 text-slate-600">
+                  <Phone className="w-5 h-5 shrink-0" />
+                  <span className="text-sm">677 617 610</span>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+{/* FINAL CALL TO ACTION */}
+      <section className="py-32 relative overflow-hidden flex items-center justify-center min-h-[60vh]">
+        <div className="absolute inset-0 bg-slate-900">
+          <div className="absolute inset-0 bg-[url('/img6.jpg')] opacity-20 bg-cover bg-center"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent"></div>
         </div>
         
-        <div className="max-w-3xl mx-auto px-4 relative z-10">
-          <h2 className="text-5xl lg:text-6xl text-slate-900 mb-8 font-serif leading-tight">Your consultation is waiting.</h2>
-          <p className="text-xl text-slate-600 mb-12 font-light">
+        <div className="max-w-4xl mx-auto px-4 relative z-10 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-semibold uppercase text-accent-300 tracking-[0.2em] mb-8"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-accent-400 animate-pulse"></span>
+            Book Your Visit
+          </motion.div>
+          
+          <h2 className="text-5xl md:text-6xl md:leading-tight font-serif text-white mb-6">
+            Your consultation <br className="hidden sm:block" />
+            <span className="italic font-light text-accent-300">is waiting.</span>
+          </h2>
+          
+          <p className="text-lg md:text-xl text-slate-300 font-light max-w-2xl mx-auto mb-12">
             Take the first step towards a vibrant, healthy aesthetic. Secure your preferred time with our specialists.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link to="/contact" className="w-full sm:w-auto bg-slate-900 text-white px-10 py-5 rounded-full text-lg font-medium hover:bg-brand-600 transition-all shadow-xl hover:-translate-y-1 hover:shadow-2xl">
+          
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <Link to="/contact" className="w-full sm:w-auto bg-accent-500 text-brand-900 px-8 py-4 rounded-full text-lg font-bold hover:bg-white hover:-translate-y-1 transition-all shadow-xl shadow-accent-500/20">
               Book Appointment Now
             </Link>
-            <span className="text-slate-400 font-serif italic mx-4 hidden sm:block">or</span>
-            <a href="tel:677617610" className="w-full sm:w-auto text-slate-900 px-10 py-5 rounded-full border border-slate-300 text-lg font-medium hover:bg-white transition-all">
+            <span className="text-slate-400 font-serif italic hidden sm:block">or</span>
+            <a href="tel:677617610" className="w-full sm:w-auto text-white px-8 py-4 rounded-full border border-white/20 text-lg font-medium hover:bg-white/10 transition-all flex items-center justify-center gap-2 group">
+              <Phone className="w-5 h-5 group-hover:scale-110 transition-transform" />
               Call 677 617 610
             </a>
           </div>
