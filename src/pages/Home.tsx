@@ -1,32 +1,98 @@
 import React, { useState, useRef } from "react";
 import { Link } from 'react-router-dom';
-import { Star, ArrowRight, ShieldCheck, CheckCircle2, Clock, ChevronDown, MapPin, Phone } from 'lucide-react';
+import { Star, ArrowRight, ShieldCheck, CheckCircle2, Clock, ChevronDown, MapPin, Phone, Mail, MessageSquare, Ticket, Calendar, Trash2, Printer, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 
 export default function Home() {
-  const [playVideo, setPlayVideo] = useState(false);
+  const [lastAppointment, setLastAppointment] = useState<any>(null);
+  const [appointments, setAppointments] = useState<any[]>(() => {
+    try {
+      const saved = localStorage.getItem('oxy_appointments');
+      return saved ? JSON.parse(saved) : [];
+    } catch (e) {
+      return [];
+    }
+  });
+
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
     email: '',
     phone: '',
-    reason: "I'm a new patient seeking an appointment",
-    message: ''
+    service: 'Dental Checkups',
+    preferredDate: '',
+    preferredTime: 'Morning (8:30 AM - 12:00 PM)',
+    message: '',
+    method: 'whatsapp'
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const formattedDate = formData.preferredDate 
+      ? new Date(formData.preferredDate).toLocaleDateString('en-US', { 
+          weekday: 'long', 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric' 
+        })
+      : 'Flexible / As soon as possible';
+
+    const bookingId = `OXY-${Math.floor(10000 + Math.random() * 90000)}`;
+    const newAppointment = {
+      id: bookingId,
+      firstName: formData.firstName,
+      lastName: formData.lastName,
+      email: formData.email,
+      phone: formData.phone,
+      service: formData.service,
+      preferredDate: formData.preferredDate,
+      formattedDate: formattedDate,
+      preferredTime: formData.preferredTime,
+      message: formData.message,
+      method: formData.method,
+      status: formData.method === 'online' ? 'Confirmed' : 'Pending',
+      bookedAt: new Date().toISOString()
+    };
+
+    // Save to state & localStorage
+    const updated = [newAppointment, ...appointments];
+    setAppointments(updated);
+    localStorage.setItem('oxy_appointments', JSON.stringify(updated));
+    setLastAppointment(newAppointment);
+
+    const messageText = `Hello OXY-DENTAL CLINIC,
+
+I would like to book a dental appointment online. Here are my details:
+
+• Booking ID: ${bookingId}
+• Patient Name: ${formData.firstName} ${formData.lastName}
+• Email: ${formData.email}
+• Phone: ${formData.phone}
+• Selected Service: ${formData.service}
+• Preferred Date: ${formattedDate}
+• Preferred Time: ${formData.preferredTime}
+• Booking Mode: ${formData.method === 'online' ? 'Instant Online Confirmation (Free)' : 'WhatsApp/Email Request'}
+• Special Request / Notes: ${formData.message || 'None'}
+
+Thank you!`;
+
+    if (formData.method === 'whatsapp') {
+      const whatsappUrl = `https://wa.me/237677617610?text=${encodeURIComponent(messageText)}`;
+      window.open(whatsappUrl, '_blank');
+    } else if (formData.method === 'email') {
+      const mailtoUrl = `mailto:oxydentalclinic@gmail.com?subject=${encodeURIComponent(`Appointment Booking: ${formData.firstName} ${formData.lastName}`)}&body=${encodeURIComponent(messageText)}`;
+      window.location.href = mailtoUrl;
+    }
+
     setFormSubmitted(true);
   };
 
-  const videoRef = useRef<HTMLVideoElement>(null);
-  
-  const handlePlayVideo = () => {
-    setPlayVideo(true);
-    if (videoRef.current) {
-      videoRef.current.play();
-    }
+  const handleCancelAppointment = (id: string) => {
+    const updated = appointments.filter(app => app.id !== id);
+    setAppointments(updated);
+    localStorage.setItem('oxy_appointments', JSON.stringify(updated));
   };
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -54,105 +120,74 @@ export default function Home() {
     }
   ];
 const services = [
-    { title: 'Tooth Extractions', img: '/img15.jpg', desc: 'Gentle and safe removal of damaged or problematic teeth.', link: '/services#tooth-extractions' },
-    { title: 'Dental Cleanings', img: '/img1.jpg', desc: 'Thorough polish and plaque removal for lasting health.', link: '/services#dental-cleanings-exams' },
-    { title: 'Dental Fillings', img: '/img8.jpg', desc: 'Restore decay with seamless, tooth-colored materials.', link: '/services#dental-fillings' },
-    { title: 'Dental X-Rays', img: '/img5.jpg', desc: 'Advanced imaging for accurate and early diagnosis.', link: '/services#dental-technology' },
-    { title: 'Invisalign Clear Aligners', img: '/img14.jpg', desc: 'Discreet and comfortable teeth straightening.', link: '/services#invisalign' },
-    { title: 'Porcelain Veneers', img: '/img2.jpg', desc: 'Transform your smile with custom, flawless veneers.', link: '/services#veneers' },
+    { title: 'Dental Checkups', img: '/img1.jpg', desc: 'Thorough routine exams and dental health assessments.', link: '/services#dental-checkups' },
+    { title: 'Scaling & Polishing', img: '/img14.jpg', desc: 'Professional cleaning to remove tartar, plaque, and surface stains.', link: '/services#scaling-polishing' },
+    { title: 'Teeth Fillings', img: '/img8.jpg', desc: 'Seamless, tooth-colored restorations to seal and repair cavities.', link: '/services#teeth-fillings' },
+    { title: 'Root Canal Treatment', img: '/img7.jpg', desc: 'Gentle, pain-free therapy to remove infection and save your natural tooth.', link: '/services#root-canal-treatment' },
+    { title: 'Braces', img: '/img44.jpg', desc: 'Modern orthodontic solutions to perfect the alignment of your teeth.', link: '/services#braces' },
+    { title: 'Dental Implants', img: '/227.jpeg', desc: 'Permanent, lifelike replacements that anchor securely like natural roots.', link: '/services#dental-implants' },
   ];
 
   return (
     <div className="flex flex-col w-full bg-[#fbfbfb]">
       {/* HERO SECTION */}
-      <section className="relative pt-20 pb-32 lg:pt-32 lg:pb-48 overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/img6.jpg')] opacity-[0.15] bg-cover bg-[center_top] pointer-events-none mix-blend-multiply" style={{ maskImage: 'linear-gradient(to bottom, black 40%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, black 40%, transparent 100%)' }}></div>
-        <div className="max-w-7xl mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center gap-16">
-          <div className="max-w-2xl flex-1">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-200 bg-brand-50 text-brand-800 text-xs font-semibold tracking-widest uppercase mb-8"
-            >
-              <Star className="w-4 h-4 fill-brand-500 text-brand-500" /> Premium Cosmetic Dentistry
-            </motion.div>
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.15] text-slate-900 mb-6 tracking-tight font-serif"
-            >
-              Experience Comprehensive <br className="hidden md:block"/>
-              <span className="text-brand-600 italic font-medium">Care at OXY-DENTAL CLINIC</span>
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-xl text-slate-600 mb-10 leading-relaxed font-light max-w-lg"
-            >
-              From smile makeovers to everyday oral wellness, OXY-DENTAL CLINIC delivers luxury dental care with precision technology, calm comfort, and a refined patient experience in Bamenda, Cameroon.
-            </motion.p>
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="flex flex-col sm:flex-row gap-5"
-            >
-              <Link to="/contact" className="inline-flex justify-center items-center gap-2 bg-gradient-to-r from-brand-700 to-accent-600 text-white px-8 py-4 rounded-full text-lg font-bold hover:opacity-90 transition-all shadow-xl shadow-brand-900/30 hover:shadow-2xl hover:-translate-y-1">
-                Book Consultation
-              </Link>
-              <Link to="/services" className="inline-flex justify-center items-center gap-2 bg-white text-brand-900 border-2 border-accent-200 px-8 py-4 rounded-full text-lg font-bold hover:bg-accent-50 transition-all hover:-translate-y-1">
-                Our Services <ArrowRight className="w-5 h-5 text-accent-500" />
-              </Link>
-            </motion.div>
-          </div>
+      <section className="relative min-h-[90vh] lg:min-h-screen flex items-center justify-center pt-20 pb-20 overflow-hidden">
+        {/* Background Video */}
+        <div className="absolute inset-0 z-0">
+          <video 
+            autoPlay 
+            muted 
+            loop 
+            playsInline 
+            className="w-full h-full object-cover"
+          >
+            <source src="/video.mp4" type="video/mp4" />
+          </video>
+          {/* Overlay to ensure text readability */}
+          <div className="absolute inset-0 bg-slate-900/60 mix-blend-multiply"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent"></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 relative z-10 flex flex-col items-center text-center w-full mt-16">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md text-white text-xs md:text-sm font-semibold tracking-widest uppercase mb-8"
+          >
+            <Star className="w-4 h-4 fill-brand-400 text-brand-400" /> Premium Cosmetic Dentistry
+          </motion.div>
+          
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] leading-[1.1] text-white mb-6 tracking-tight font-serif max-w-4xl drop-shadow-lg"
+          >
+            Experience Comprehensive <br className="hidden md:block"/>
+            <span className="text-brand-300 italic font-medium">Care at OXY-DENTAL</span>
+          </motion.h1>
+          
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="text-lg md:text-xl text-slate-200 mb-10 leading-relaxed font-light max-w-2xl drop-shadow-md"
+          >
+            From smile makeovers to everyday oral wellness, OXY-DENTAL CLINIC delivers luxury dental care with precision technology, calm comfort, and a refined patient experience in Bamenda, Cameroon.
+          </motion.p>
           
           <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="flex-1 relative w-full"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="flex flex-col sm:flex-row gap-5"
           >
-            <div className="absolute inset-0 bg-brand-100 rounded-[2.5rem] transform rotate-3 scale-105"></div>
-            <img 
-              src="/img14.jpg" 
-              alt="Patient smiling" 
-              className="relative z-10 w-full h-[600px] object-cover rounded-[2rem] shadow-2xl"
-            />
-            
-            {/* Floating Review Card */}
-            <div className="absolute -left-12 top-24 z-20 bg-white/90 backdrop-blur-xl p-5 rounded-2xl shadow-2xl border border-white/40 hidden md:block w-72">
-              <div className="flex text-accent-500 mb-2">
-                {[1, 2, 3, 4, 5].map((i) => <Star key={i} className="w-4 h-4 fill-current" />)}
-              </div>
-              <p className="text-sm font-medium text-slate-800 mb-3 leading-relaxed">"Honestly the best dental experience I've ever had. So gentle and luxurious."</p>
-              <div className="text-xs text-slate-500 font-medium">— Sarah Jenkins</div>
-            </div>
-
-            {/* Floating Logo with spinning animation */}
-            <div className="absolute -right-8 bottom-12 z-20 bg-white/90 backdrop-blur-xl p-3 pr-6 rounded-2xl shadow-2xl border border-white/40 hidden md:flex items-center gap-4">
-              <motion.div 
-                className="w-16 h-16 rounded-xl flex items-center justify-center relative overflow-hidden shadow-sm"
-                animate={{ 
-                  rotateY: [0, 360],
-                  y: [0, -10, 0]
-                }}
-                transition={{ 
-                  rotateY: { duration: 6, repeat: Infinity, ease: "linear" },
-                  y: { duration: 3, repeat: Infinity, ease: "easeInOut" }
-                }}
-                style={{ perspective: 1000 }}
-              >
-                <img src="/logo.png" alt="OXY-DENTAL CLINIC Logo" className="w-full h-full object-contain drop-shadow-md" />
-              </motion.div>
-              <div>
-                <div className="text-sm font-bold text-slate-900 font-serif leading-tight">OXY-DENTAL CLINIC</div>
-                <div className="text-xs text-brand-600 font-medium">Awarded Excellence</div>
-              </div>
-            </div>
-            
-            
+            <Link to="/contact" className="inline-flex justify-center items-center gap-2 bg-brand-600 text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-brand-500 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 border border-brand-500">
+              Book Appointment
+            </Link>
+            <Link to="/services" className="inline-flex justify-center items-center gap-2 bg-white/10 backdrop-blur-md text-white border border-white/30 px-8 py-4 rounded-full text-lg font-bold hover:bg-white/20 transition-all hover:-translate-y-1">
+              Our Services <ArrowRight className="w-5 h-5 text-brand-300" />
+            </Link>
           </motion.div>
         </div>
       </section>
@@ -186,104 +221,57 @@ const services = [
       {/* WHY US / EXPERTISE */}
       <section className="py-24 bg-[#fbfbfb]">
         <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-20 items-center">
-          <div className="order-2 lg:order-1 grid grid-cols-2 gap-4">
-               <img src="/img6.jpg" alt="Clinic setup" className="w-full h-72 object-cover rounded-[2rem] rounded-tr-none shadow-md" />
-               <img src="/img7.jpg" alt="Consultation" className="w-full h-80 object-cover rounded-[2rem] rounded-bl-none shadow-xl mt-12" />
+          <div className="order-2 lg:order-1 grid grid-cols-2 gap-6">
+               <img src="/img6.jpg" alt="Clinic setup" className="w-full h-80 md:h-[450px] object-cover rounded-[2.5rem] rounded-tr-none shadow-lg hover:scale-[1.02] transition-transform duration-500" />
+               <img src="/img7.jpg" alt="Consultation" className="w-full h-[360px] md:h-[500px] object-cover rounded-[2.5rem] rounded-bl-none shadow-2xl mt-12 hover:scale-[1.02] transition-transform duration-500" />
           </div>
           <div className="order-1 lg:order-2">
-            <h4 className="text-brand-600 font-semibold tracking-widest uppercase text-sm mb-4">Our Philosophy</h4>
-            <h2 className="text-4xl md:text-5xl font-serif text-slate-900 mb-8 leading-tight">Elevating standard care to an <span className="italic text-brand-600">art form.</span></h2>
-            <p className="text-lg text-slate-600 mb-10 leading-relaxed font-light">
+            <h4 className="text-brand-600 font-bold tracking-[0.2em] uppercase text-sm mb-4">Our Philosophy</h4>
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-slate-900 mb-8 leading-tight tracking-tight">
+              Elevating standard care <br/>
+              to an <span className="italic text-brand-600 font-normal">art form.</span>
+            </h2>
+            <p className="text-lg md:text-xl text-slate-600 mb-10 leading-relaxed font-light">
               We believe that going to the dentist shouldn't feel clinical. At OXY-DENTAL CLINIC, we've carefully curated every aspect of your visit to ensure complete comfort, complete transparency, and flawless clinical results.
             </p>
-            <div className="grid sm:grid-cols-2 gap-6 mb-10">
+            <div className="grid sm:grid-cols-2 gap-6 mb-12">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-brand-50 rounded-full flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-5 h-5 text-brand-600" />
+                <div className="w-12 h-12 bg-brand-50 rounded-full flex items-center justify-center shrink-0 border border-brand-100">
+                  <ShieldCheck className="w-6 h-6 text-brand-600" />
                 </div>
                 <div>
                   <h4 className="font-bold text-slate-900 mb-1">Elite Expertise</h4>
-                  <p className="text-sm text-slate-500 font-light">Board-certified specialists for every procedure.</p>
+                  <p className="text-sm text-slate-500 font-light leading-relaxed">Board-certified specialists for every procedure.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-brand-50 rounded-full flex items-center justify-center shrink-0">
-                  <Clock className="w-5 h-5 text-brand-600" />
+                <div className="w-12 h-12 bg-brand-50 rounded-full flex items-center justify-center shrink-0 border border-brand-100">
+                  <Clock className="w-6 h-6 text-brand-600" />
                 </div>
                 <div>
                   <h4 className="font-bold text-slate-900 mb-1">Zero Wait Times</h4>
-                  <p className="text-sm text-slate-500 font-light">Your time is respected. Appointments start exactly as scheduled.</p>
+                  <p className="text-sm text-slate-500 font-light leading-relaxed">Your time is respected. Appointments start exactly as scheduled.</p>
                 </div>
               </div>
             </div>
-            <Link to="/about#team" className="group inline-flex items-center gap-3 text-slate-900 font-medium hover:text-brand-600 transition-colors">
+            <Link to="/about#team" className="inline-flex items-center gap-3 bg-slate-900 hover:bg-brand-600 text-white px-8 py-4 rounded-full text-base font-bold transition-all shadow-md hover:shadow-xl hover:-translate-y-0.5 group">
               Meet our specialists 
-              <span className="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-brand-50 flex items-center justify-center transition-colors">
-                <ArrowRight className="w-4 h-4" />
+              <span className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-white/20 flex items-center justify-center transition-colors">
+                <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-0.5 transition-transform" />
               </span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* CLINIC TOUR VIDEO */}
-      <section className="py-16 bg-slate-100">
-        <div className="max-w-5xl mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-serif text-slate-900 mb-8">Take a Tour of Our Clinic</h2>
-          <div className="relative w-full aspect-video md:aspect-[21/9] rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl bg-slate-950">
-            {!playVideo && (
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-white p-4 sm:p-6">
-                {/* Background image for the video tour cover */}
-                <img 
-                  src="/img13.jpg" 
-                  alt="OXY-DENTAL Clinic Tour Cover" 
-                  className="absolute inset-0 w-full h-full object-cover opacity-50"
-                  referrerPolicy="no-referrer"
-                />
-                {/* Dark premium overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-                
-                {/* Play button and elegant text */}
-                <div className="relative z-20 flex flex-col items-center max-w-xl mx-auto w-full px-4">
-                  <motion.button
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={handlePlayVideo}
-                    className="w-14 h-14 sm:w-20 sm:h-20 bg-brand-500 hover:bg-brand-400 text-white rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 mb-4 sm:mb-6 group cursor-pointer"
-                    aria-label="Play video tour"
-                  >
-                    <svg className="w-6 h-6 sm:w-8 sm:h-8 fill-current ml-1 group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </motion.button>
-                  <h3 className="text-lg sm:text-2xl md:text-3xl font-serif mb-1 sm:mb-3 text-white font-medium tracking-tight text-center">OXY-DENTAL Virtual Tour</h3>
-                  <p className="text-slate-200 text-xs sm:text-sm md:text-base font-light leading-relaxed text-center hidden sm:block">
-                    Watch our brief walk-through of Bamenda's leading modern dental facility.
-                  </p>
-                </div>
-              </div>
-            )}
-            
-            <video 
-              ref={videoRef}
-              controls 
-              autoPlay={playVideo}
-              className="w-full h-full object-cover" 
-              poster="/img13.jpg"
-            >
-              <source src="/video.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-        </div>
-      </section>
 
-      {/* GALLERY SLIDER SECTION */}
+
+      {/* GALLERY SLIDER SECTION / VISIT THE CLINIC */}
       <section className="py-24 bg-white overflow-hidden border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-4 text-center mb-16">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-xs sm:text-sm font-semibold uppercase text-brand-700 tracking-[0.2em] mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse"></span>
-            Clinic Gallery
+            Visit the Clinic
           </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-slate-900 tracking-tight leading-tight">
             A Glimpse Inside <br className="hidden sm:block" />
@@ -309,7 +297,7 @@ const services = [
                   '/img0.jpg',
                   '/img4.jpg',
                   '/img6.jpg',
-                  '/img33.jpg',
+                  '/img13.jpg',
                   '/img34.jpg',
                   '/img55.jpg',
                   '/img7.jpg',
@@ -453,6 +441,62 @@ const services = [
         </div>
       </section>
 
+      {/* FAQ SECTION */}
+      <section className="py-24 bg-white border-t border-slate-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-xs sm:text-sm font-semibold uppercase text-brand-700 tracking-[0.2em] mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse"></span>
+              Patient Inquiries
+            </span>
+            <h2 className="text-4xl md:text-5xl font-serif text-slate-900 tracking-tight mb-4">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-slate-500 font-light max-w-2xl mx-auto">
+              Find answers to the most common questions about our dental services, booking process, and clinic policies.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {[
+              {
+                q: "What should I expect during my first visit?",
+                a: "Your first visit involves a comprehensive dental exam, including X-rays if necessary. We will discuss your medical history, any concerns you have, and create a personalized treatment plan for your oral health."
+              },
+              {
+                q: "Do you offer emergency dental services?",
+                a: "Yes, we prioritize dental emergencies. If you're experiencing severe toothache, swelling, or have a broken tooth, please contact us immediately via WhatsApp or phone for an urgent appointment."
+              },
+              {
+                q: "How often should I get a dental checkup and cleaning?",
+                a: "We recommend visiting the clinic for a professional checkup and scaling & polishing every 6 months to maintain optimal oral hygiene and catch any potential issues early."
+              },
+              {
+                q: "What payment methods do you accept?",
+                a: "We accept various payment methods including cash, mobile money, and major credit cards. We also work with select insurance providers—please bring your card during your visit to verify coverage."
+              },
+              {
+                q: "Is the teeth whitening procedure safe?",
+                a: "Absolutely. We use professional-grade, clinically tested whitening treatments that are safe for your enamel and gums, providing significant results with minimal sensitivity."
+              }
+            ].map((faq, i) => (
+              <details key={i} className="group bg-[#fbfbfb] border border-slate-200 rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+                <summary className="flex items-center justify-between p-6 cursor-pointer font-bold text-slate-900">
+                  <span>{faq.q}</span>
+                  <span className="relative flex shrink-0 ml-1.5 w-5 h-5">
+                    <svg className="absolute inset-0 w-5 h-5 opacity-100 group-open:opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
+                    <svg className="absolute inset-0 w-5 h-5 opacity-0 group-open:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M20 12H4" /></svg>
+                  </span>
+                </summary>
+                <div className="px-6 pb-6 text-slate-600 font-light leading-relaxed">
+                  {faq.a}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
 {/* LOCATION & CONTACT */}
       <section className="py-24 bg-slate-50 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -461,112 +505,195 @@ const services = [
             {/* Left: Contact Form */}
             <div className="p-8 lg:p-12 lg:w-1/2 flex flex-col justify-center">
               <h2 className="text-3xl md:text-4xl font-serif text-slate-900 mb-2">Get in Touch</h2>
-              <p className="text-slate-500 mb-8 font-light">Fill out the form below or call us to book your consultation.</p>
+              <p className="text-slate-500 mb-8 font-light">Fill out the form below or call us to book your appointment.</p>
 
-                {formSubmitted ? (
+                {formSubmitted && lastAppointment ? (
                   <motion.div 
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-12 px-6 bg-accent-50/50 rounded-2xl border border-accent-100"
+                    className="text-center py-12"
                   >
-                    <div className="w-16 h-16 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-6 text-accent-600">
-                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                    <div className="w-20 h-20 bg-brand-50 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-600 border border-brand-100">
+                      <CheckCircle2 className="w-10 h-10" />
                     </div>
-                    <h3 className="text-2xl font-serif text-slate-900 mb-3">Thank You!</h3>
-                    <p className="text-slate-600 font-light leading-relaxed max-w-sm mx-auto">
-                      Your inquiry has been successfully sent. A member of the OXY-DENTAL team will contact you very soon.
+                    
+                    <h3 className="text-3xl font-serif text-slate-900 mb-4">
+                      Request Received!
+                    </h3>
+                    <p className="text-slate-600 font-light leading-relaxed max-w-md mx-auto mb-10 text-lg">
+                      Your appointment request details have been sent successfully. We will review your request and contact you shortly to confirm your slot.
                     </p>
-                    <button 
-                      onClick={() => setFormSubmitted(false)} 
-                      className="mt-8 text-sm font-bold text-brand-600 hover:text-brand-800 transition-colors uppercase tracking-wider underline underline-offset-4"
-                    >
-                      Send another message
-                    </button>
+
+                    <div className="flex justify-center items-center">
+                      <button 
+                        onClick={() => {
+                          setFormSubmitted(false);
+                          setFormData({
+                            firstName: '',
+                            lastName: '',
+                            email: '',
+                            phone: '',
+                            service: 'Dental Checkups',
+                            preferredDate: '',
+                            preferredTime: 'Morning (8:30 AM - 12:00 PM)',
+                            message: '',
+                            method: 'whatsapp'
+                          });
+                        }} 
+                        className="text-sm font-bold text-brand-600 hover:text-brand-800 transition-colors uppercase tracking-wider underline underline-offset-4 cursor-pointer"
+                      >
+                        Book Another Appointment
+                      </button>
+                    </div>
                   </motion.div>
                 ) : (
-                  <form className="space-y-6" onSubmit={handleSubmit}>
-                    <div className="grid sm:grid-cols-2 gap-6">
-                      <div className="space-y-2">
+                  <form className="space-y-5" onSubmit={handleSubmit}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      <div className="space-y-1.5">
                         <label className="text-xs font-black uppercase text-slate-500 tracking-wider">First Name</label>
                         <input 
                           type="text" 
                           required 
+                          placeholder="e.g. John"
                           value={formData.firstName}
                           onChange={(e) => setFormData({...formData, firstName: e.target.value})}
-                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light" 
-                          placeholder="Jane" 
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm" 
                         />
                       </div>
-                      <div className="space-y-2">
+                      <div className="space-y-1.5">
                         <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Last Name</label>
                         <input 
                           type="text" 
                           required 
+                          placeholder="e.g. Doe"
                           value={formData.lastName}
                           onChange={(e) => setFormData({...formData, lastName: e.target.value})}
-                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light" 
-                          placeholder="Doe" 
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm" 
                         />
                       </div>
-                    </div>
 
-                    <div className="grid sm:grid-cols-2 gap-6">
-                      <div className="space-y-2">
+                      <div className="space-y-1.5">
                         <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Email Address</label>
                         <input 
                           type="email" 
                           required 
+                          placeholder="e.g. john@example.com"
                           value={formData.email}
                           onChange={(e) => setFormData({...formData, email: e.target.value})}
-                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light" 
-                          placeholder="jane@example.com" 
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm" 
                         />
                       </div>
-                      <div className="space-y-2">
+                      <div className="space-y-1.5">
                         <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Phone Number</label>
                         <input 
                           type="tel" 
                           required 
+                          placeholder="e.g. 677 617 610"
                           value={formData.phone}
                           onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light" 
-                          placeholder="(+237) 677 617 610" 
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm" 
                         />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Dental Service</label>
+                        <div className="relative">
+                          <select 
+                            value={formData.service}
+                            onChange={(e) => setFormData({...formData, service: e.target.value})}
+                            className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl pl-4 pr-10 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm appearance-none"
+                          >
+                            <option value="Dental Checkups">Dental Checkups</option>
+                            <option value="Scaling & Polishing">Scaling & Polishing</option>
+                            <option value="X-Ray">X-Ray</option>
+                            <option value="Teeth Fillings">Teeth Fillings</option>
+                            <option value="Root Canal Treatment">Root Canal Treatment</option>
+                            <option value="Extractions">Extractions</option>
+                            <option value="Braces">Braces</option>
+                            <option value="Restorative Dental Care">Restorative Dental Care</option>
+                            <option value="Teeth Whitening">Teeth Whitening</option>
+                            <option value="Veneers">Veneers</option>
+                            <option value="Dentures">Dentures</option>
+                            <option value="Dental Implants">Dental Implants</option>
+                          </select>
+                          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                            <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Preferred Date</label>
+                        <input 
+                          type="date" 
+                          required 
+                          value={formData.preferredDate}
+                          onChange={(e) => setFormData({...formData, preferredDate: e.target.value})}
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm" 
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Preferred Time Slot</label>
+                        <div className="relative">
+                          <select 
+                            value={formData.preferredTime}
+                            onChange={(e) => setFormData({...formData, preferredTime: e.target.value})}
+                            className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl pl-4 pr-10 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm appearance-none"
+                          >
+                            <option value="Morning (8:30 AM - 12:00 PM)">Morning (8:30 AM - 12:00 PM)</option>
+                            <option value="Afternoon (12:00 PM - 3:00 PM)">Afternoon (12:00 PM - 3:00 PM)</option>
+                            <option value="Late Afternoon (3:00 PM - 5:00 PM)">Late Afternoon (3:00 PM - 5:00 PM)</option>
+                          </select>
+                          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                            <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Booking Method</label>
+                        <div className="relative">
+                          <select 
+                            value={formData.method}
+                            onChange={(e) => setFormData({...formData, method: e.target.value})}
+                            className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl pl-4 pr-10 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm appearance-none"
+                          >
+                            <option value="whatsapp">Direct WhatsApp Contact</option>
+                            <option value="email">Official Email Reservation</option>
+                          </select>
+                          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                            <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                          </div>
+                        </div>
                       </div>
                     </div>
 
-                    <div className="space-y-2">
-                      <label className="text-xs font-black uppercase text-slate-500 tracking-wider">How can we help you?</label>
-                      <select 
-                        value={formData.reason}
-                        onChange={(e) => setFormData({...formData, reason: e.target.value})}
-                        className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light appearance-none"
-                      >
-                        <option>I'm a new patient seeking an appointment</option>
-                        <option>I'm a current patient scheduling a visit</option>
-                        <option>I have a dental emergency</option>
-                        <option>I have a question about services</option>
-                        <option>Other inquiry</option>
-                      </select>
-                    </div>
-
-                    <div className="space-y-2">
-                      <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Message (Optional)</label>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Special Requests / Notes (Optional)</label>
                       <textarea 
-                        rows={4} 
+                        rows={2} 
                         value={formData.message}
                         onChange={(e) => setFormData({...formData, message: e.target.value})}
-                        className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light resize-none" 
-                        placeholder="Please provide any additional details..."
+                        placeholder="Any medical histories, allergies, or questions..."
+                        className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm resize-none" 
                       ></textarea>
                     </div>
 
-                    <div className="pt-4">
+                    <div className="pt-2">
                       <button 
                         type="submit" 
-                        className="w-full inline-flex items-center justify-center gap-3 bg-gradient-to-r from-brand-800 to-brand-700 hover:from-brand-900 hover:to-brand-800 text-white py-4 px-8 rounded-full font-bold transition-all duration-300 hover:scale-[1.01] shadow-lg shadow-brand-900/10 cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-3 bg-gradient-to-r from-brand-800 to-brand-700 hover:from-brand-900 hover:to-brand-800 text-white py-3.5 px-8 rounded-full font-bold transition-all duration-300 hover:scale-[1.01] shadow-lg shadow-brand-900/10 cursor-pointer text-sm"
                       >
-                        Send Message
+                        {formData.method === 'whatsapp' ? (
+                          <>
+                            <MessageSquare className="w-5 h-5 shrink-0" />
+                            <span>Book via WhatsApp</span>
+                          </>
+                        ) : (
+                          <>
+                            <Mail className="w-5 h-5 shrink-0" />
+                            <span>Book via Email</span>
+                          </>
+                        )}
                         <ArrowRight className="w-4 h-4" />
                       </button>
                     </div>
@@ -583,27 +710,15 @@ const services = [
                 scrolling="no" 
                 marginHeight={0} 
                 marginWidth={0} 
-                src="https://maps.google.com/maps?q=Oxy-Dental%20Clinic%2C%20Council%20Market%2C%20Bamenda%2C%20Cameroon&t=&z=16&ie=UTF8&iwloc=B&output=embed"
+                src="https://maps.google.com/maps?q=Oxy-Dental+Clinic,+Bamenda,+Cameroon&t=&z=16&ie=UTF8&iwloc=&output=embed"
                 title="Oxy-Dental Clinic Location Map"
-                className="absolute inset-0 grayscale opacity-80 contrast-100 hover:grayscale-0 hover:opacity-100 transition-all duration-700"
+                className="absolute inset-0 transition-all duration-700"
               ></iframe>
               
-              <a href="https://maps.google.com/?q=5.955434720921808,10.1580170173645" target="_blank" rel="noopener noreferrer" className="absolute top-4 right-4 bg-white px-3 py-1.5 rounded shadow-md border border-slate-100 flex items-center gap-2 text-sm text-slate-700 hover:text-brand-600 transition-colors cursor-pointer z-10 pointer-events-auto">
+              <a href="https://maps.google.com/?q=Oxy-Dental+Clinic,+Bamenda,+Cameroon" target="_blank" rel="noopener noreferrer" className="absolute top-4 right-4 bg-white px-3 py-1.5 rounded shadow-md border border-slate-100 flex items-center gap-2 text-sm text-slate-700 hover:text-brand-600 transition-colors cursor-pointer z-10 pointer-events-auto">
                 <span>Open in Maps</span>
                 <ArrowRight className="w-3 h-3 -rotate-45" />
               </a>
-
-              <div className="absolute bottom-6 left-6 right-6 md:right-auto md:left-8 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 w-auto md:w-80 z-10 pointer-events-auto">
-                <h3 className="font-bold text-slate-900 mb-4">Visit Us</h3>
-                <div className="flex items-start gap-3 mb-3 text-slate-600">
-                  <MapPin className="w-5 h-5 shrink-0 mt-0.5" />
-                  <span className="text-sm leading-relaxed">Council Market, Adjacent upper entrance motor park, Bamenda, Cameroon</span>
-                </div>
-                <div className="flex items-center gap-3 text-slate-600">
-                  <Phone className="w-5 h-5 shrink-0" />
-                  <span className="text-sm">677 617 610</span>
-                </div>
-              </div>
             </div>
             
           </div>
@@ -629,7 +744,7 @@ const services = [
           </motion.div>
           
           <h2 className="text-5xl md:text-6xl md:leading-tight font-serif text-white mb-6">
-            Your consultation <br className="hidden sm:block" />
+            Your appointment <br className="hidden sm:block" />
             <span className="italic font-light text-accent-300">is waiting.</span>
           </h2>
           

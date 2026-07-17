@@ -1,21 +1,97 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { MapPin, Phone, Mail, Clock, ArrowRight, ExternalLink, MessageSquare } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, ArrowRight, ExternalLink, MessageSquare, Ticket, Calendar, CheckCircle2, Trash2, Printer, Sparkles } from 'lucide-react';
 
 export default function Contact() {
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [lastAppointment, setLastAppointment] = useState<any>(null);
+  const [appointments, setAppointments] = useState<any[]>(() => {
+    try {
+      const saved = localStorage.getItem('oxy_appointments');
+      return saved ? JSON.parse(saved) : [];
+    } catch (e) {
+      return [];
+    }
+  });
+
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
     email: '',
     phone: '',
-    reason: "I'm a new patient seeking an appointment",
-    message: ''
+    service: 'Dental Checkups',
+    preferredDate: '',
+    preferredTime: 'Morning (8:30 AM - 12:00 PM)',
+    message: '',
+    method: 'whatsapp'
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const formattedDate = formData.preferredDate 
+      ? new Date(formData.preferredDate).toLocaleDateString('en-US', { 
+          weekday: 'long', 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric' 
+        })
+      : 'Flexible / As soon as possible';
+
+    const bookingId = `OXY-${Math.floor(10000 + Math.random() * 90000)}`;
+    const newAppointment = {
+      id: bookingId,
+      firstName: formData.firstName,
+      lastName: formData.lastName,
+      email: formData.email,
+      phone: formData.phone,
+      service: formData.service,
+      preferredDate: formData.preferredDate,
+      formattedDate: formattedDate,
+      preferredTime: formData.preferredTime,
+      message: formData.message,
+      method: formData.method,
+      status: formData.method === 'online' ? 'Confirmed' : 'Pending',
+      bookedAt: new Date().toISOString()
+    };
+
+    // Save to local storage list
+    const updated = [newAppointment, ...appointments];
+    setAppointments(updated);
+    localStorage.setItem('oxy_appointments', JSON.stringify(updated));
+    setLastAppointment(newAppointment);
+
+    const messageText = `Hello OXY-DENTAL CLINIC,
+
+I would like to book a dental appointment online. Here are my details:
+
+• Booking ID: ${bookingId}
+• Patient Name: ${formData.firstName} ${formData.lastName}
+• Email: ${formData.email}
+• Phone: ${formData.phone}
+• Selected Service: ${formData.service}
+• Preferred Date: ${formattedDate}
+• Preferred Time: ${formData.preferredTime}
+• Booking Mode: ${formData.method === 'online' ? 'Instant Online Confirmation (Free)' : 'WhatsApp/Email Request'}
+• Special Request / Notes: ${formData.message || 'None'}
+
+Thank you!`;
+
+    if (formData.method === 'whatsapp') {
+      const whatsappUrl = `https://wa.me/237677617610?text=${encodeURIComponent(messageText)}`;
+      window.open(whatsappUrl, '_blank');
+    } else if (formData.method === 'email') {
+      const mailtoUrl = `mailto:oxydentalclinic@gmail.com?subject=${encodeURIComponent(`Appointment Booking: ${formData.firstName} ${formData.lastName}`)}&body=${encodeURIComponent(messageText)}`;
+      window.location.href = mailtoUrl;
+    }
+
     setFormSubmitted(true);
+  };
+
+  const handleCancelAppointment = (id: string) => {
+    const updated = appointments.filter(app => app.id !== id);
+    setAppointments(updated);
+    localStorage.setItem('oxy_appointments', JSON.stringify(updated));
   };
 
   const address = '1 council market, Adjecent upper entrance motor park, Bamenda, Cameroon';
@@ -73,27 +149,15 @@ export default function Contact() {
                 scrolling="no" 
                 marginHeight={0} 
                 marginWidth={0} 
-                src="https://maps.google.com/maps?q=Oxy-Dental%20Clinic%2C%20Council%20Market%2C%20Bamenda%2C%20Cameroon&t=&z=16&ie=UTF8&iwloc=B&output=embed"
+                src="https://maps.google.com/maps?q=Oxy-Dental+Clinic,+Bamenda,+Cameroon&t=&z=16&ie=UTF8&iwloc=&output=embed"
                 title="Oxy-Dental Clinic Location Map"
-                className="absolute inset-0 grayscale opacity-80 contrast-100 hover:grayscale-0 hover:opacity-100 transition-all duration-700"
+                className="absolute inset-0 transition-all duration-700"
               ></iframe>
               
-              <a href="https://maps.google.com/?q=5.955434720921808,10.1580170173645" target="_blank" rel="noopener noreferrer" className="absolute top-4 right-4 bg-white px-3 py-1.5 rounded shadow-md border border-slate-100 flex items-center gap-2 text-sm text-slate-700 hover:text-brand-600 transition-colors cursor-pointer z-10 pointer-events-auto">
+              <a href="https://maps.google.com/?q=Oxy-Dental+Clinic,+Bamenda,+Cameroon" target="_blank" rel="noopener noreferrer" className="absolute top-4 right-4 bg-white px-3 py-1.5 rounded shadow-md border border-slate-100 flex items-center gap-2 text-sm text-slate-700 hover:text-brand-600 transition-colors cursor-pointer z-10 pointer-events-auto">
                 <span>Open in Maps</span>
                 <ArrowRight className="w-3 h-3 -rotate-45" />
               </a>
-
-              <div className="absolute bottom-6 left-6 right-6 md:right-auto md:left-8 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 w-auto md:w-80 z-10 pointer-events-auto">
-                <h3 className="font-bold text-slate-900 mb-4">Visit Us</h3>
-                <div className="flex items-start gap-3 mb-3 text-slate-600">
-                  <MapPin className="w-5 h-5 shrink-0 mt-0.5" />
-                  <span className="text-sm leading-relaxed">Council Market, Adjacent upper entrance motor park, Bamenda, Cameroon</span>
-                </div>
-                <div className="flex items-center gap-3 text-slate-600">
-                  <Phone className="w-5 h-5 shrink-0" />
-                  <span className="text-sm">677 617 610</span>
-                </div>
-              </div>
             
             </div>
             {/* Right Column: Sleek Inquiry Form */}
@@ -106,116 +170,199 @@ export default function Contact() {
               >
                 <div className="mb-8">
                   
-                  <h2 className="text-3xl md:text-4xl font-serif text-slate-900 mb-3">Send a Message</h2>
+                  <h2 className="text-3xl md:text-4xl font-serif text-slate-900 mb-3">Book Appointment</h2>
                   <p className="text-slate-500 font-light text-sm sm:text-base leading-relaxed">
                     Fill out the form below, and our care team will get back to you promptly to answer questions or finalize details.
                   </p>
                 </div>
 
-                {formSubmitted ? (
+                {formSubmitted && lastAppointment ? (
                   <motion.div 
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-12 px-6 bg-accent-50/50 rounded-2xl border border-accent-100"
+                    className="text-center py-12"
                   >
-                    <div className="w-16 h-16 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-6 text-accent-600">
-                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                    <div className="w-20 h-20 bg-brand-50 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-600 border border-brand-100">
+                      <CheckCircle2 className="w-10 h-10" />
                     </div>
-                    <h3 className="text-2xl font-serif text-slate-900 mb-3">Thank You!</h3>
-                    <p className="text-slate-600 font-light leading-relaxed max-w-sm mx-auto">
-                      Your inquiry has been successfully sent. A member of the OXY-DENTAL team will contact you very soon.
+                    
+                    <h3 className="text-3xl font-serif text-slate-900 mb-4">
+                      Request Received!
+                    </h3>
+                    <p className="text-slate-600 font-light leading-relaxed max-w-md mx-auto mb-10 text-lg">
+                      Your appointment request details have been sent successfully. We will review your request and contact you shortly to confirm your slot.
                     </p>
-                    <button 
-                      onClick={() => setFormSubmitted(false)} 
-                      className="mt-8 text-sm font-bold text-brand-600 hover:text-brand-800 transition-colors uppercase tracking-wider underline underline-offset-4"
-                    >
-                      Send another message
-                    </button>
+
+                    <div className="flex justify-center items-center">
+                      <button 
+                        onClick={() => {
+                          setFormSubmitted(false);
+                          setFormData({
+                            firstName: '',
+                            lastName: '',
+                            email: '',
+                            phone: '',
+                            service: 'Dental Checkups',
+                            preferredDate: '',
+                            preferredTime: 'Morning (8:30 AM - 12:00 PM)',
+                            message: '',
+                            method: 'whatsapp'
+                          });
+                        }} 
+                        className="text-sm font-bold text-brand-600 hover:text-brand-800 transition-colors uppercase tracking-wider underline underline-offset-4 cursor-pointer"
+                      >
+                        Book Another Appointment
+                      </button>
+                    </div>
                   </motion.div>
                 ) : (
-                  <form className="space-y-6" onSubmit={handleSubmit}>
-                    <div className="grid sm:grid-cols-2 gap-6">
-                      <div className="space-y-2">
+                  <form className="space-y-5" onSubmit={handleSubmit}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      <div className="space-y-1.5">
                         <label className="text-xs font-black uppercase text-slate-500 tracking-wider">First Name</label>
                         <input 
                           type="text" 
                           required 
+                          placeholder="e.g. John"
                           value={formData.firstName}
                           onChange={(e) => setFormData({...formData, firstName: e.target.value})}
-                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light" 
-                          placeholder="Jane" 
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm" 
                         />
                       </div>
-                      <div className="space-y-2">
+                      <div className="space-y-1.5">
                         <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Last Name</label>
                         <input 
                           type="text" 
                           required 
+                          placeholder="e.g. Doe"
                           value={formData.lastName}
                           onChange={(e) => setFormData({...formData, lastName: e.target.value})}
-                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light" 
-                          placeholder="Doe" 
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm" 
                         />
                       </div>
-                    </div>
 
-                    <div className="grid sm:grid-cols-2 gap-6">
-                      <div className="space-y-2">
+                      <div className="space-y-1.5">
                         <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Email Address</label>
                         <input 
                           type="email" 
                           required 
+                          placeholder="e.g. john@example.com"
                           value={formData.email}
                           onChange={(e) => setFormData({...formData, email: e.target.value})}
-                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light" 
-                          placeholder="jane@example.com" 
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm" 
                         />
                       </div>
-                      <div className="space-y-2">
+                      <div className="space-y-1.5">
                         <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Phone Number</label>
                         <input 
                           type="tel" 
                           required 
+                          placeholder="e.g. 677 617 610"
                           value={formData.phone}
                           onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light" 
-                          placeholder="(+237) 677 617 610" 
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm" 
                         />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Dental Service</label>
+                        <div className="relative">
+                          <select 
+                            value={formData.service}
+                            onChange={(e) => setFormData({...formData, service: e.target.value})}
+                            className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl pl-4 pr-10 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm appearance-none"
+                          >
+                            <option value="Dental Checkups">Dental Checkups</option>
+                            <option value="Scaling & Polishing">Scaling & Polishing</option>
+                            <option value="X-Ray">X-Ray</option>
+                            <option value="Teeth Fillings">Teeth Fillings</option>
+                            <option value="Root Canal Treatment">Root Canal Treatment</option>
+                            <option value="Extractions">Extractions</option>
+                            <option value="Braces">Braces</option>
+                            <option value="Restorative Dental Care">Restorative Dental Care</option>
+                            <option value="Teeth Whitening">Teeth Whitening</option>
+                            <option value="Veneers">Veneers</option>
+                            <option value="Dentures">Dentures</option>
+                            <option value="Dental Implants">Dental Implants</option>
+                          </select>
+                          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                            <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Preferred Date</label>
+                        <input 
+                          type="date" 
+                          required 
+                          value={formData.preferredDate}
+                          onChange={(e) => setFormData({...formData, preferredDate: e.target.value})}
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm" 
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Preferred Time Slot</label>
+                        <div className="relative">
+                          <select 
+                            value={formData.preferredTime}
+                            onChange={(e) => setFormData({...formData, preferredTime: e.target.value})}
+                            className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl pl-4 pr-10 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm appearance-none"
+                          >
+                            <option value="Morning (8:30 AM - 12:00 PM)">Morning (8:30 AM - 12:00 PM)</option>
+                            <option value="Afternoon (12:00 PM - 3:00 PM)">Afternoon (12:00 PM - 3:00 PM)</option>
+                            <option value="Late Afternoon (3:00 PM - 5:00 PM)">Late Afternoon (3:00 PM - 5:00 PM)</option>
+                          </select>
+                          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                            <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Booking Method</label>
+                        <div className="relative">
+                          <select 
+                            value={formData.method}
+                            onChange={(e) => setFormData({...formData, method: e.target.value})}
+                            className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl pl-4 pr-10 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm appearance-none"
+                          >
+                            <option value="whatsapp">Direct WhatsApp Contact</option>
+                            <option value="email">Official Email Reservation</option>
+                          </select>
+                          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                            <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                          </div>
+                        </div>
                       </div>
                     </div>
 
-                    <div className="space-y-2">
-                      <label className="text-xs font-black uppercase text-slate-500 tracking-wider">How can we help you?</label>
-                      <select 
-                        value={formData.reason}
-                        onChange={(e) => setFormData({...formData, reason: e.target.value})}
-                        className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light appearance-none"
-                      >
-                        <option>I'm a new patient seeking an appointment</option>
-                        <option>I'm a current patient scheduling a visit</option>
-                        <option>I have a dental emergency</option>
-                        <option>I have a question about services</option>
-                        <option>Other inquiry</option>
-                      </select>
-                    </div>
-
-                    <div className="space-y-2">
-                      <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Message (Optional)</label>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Special Requests / Notes (Optional)</label>
                       <textarea 
-                        rows={4} 
+                        rows={2} 
                         value={formData.message}
                         onChange={(e) => setFormData({...formData, message: e.target.value})}
-                        className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light resize-none" 
-                        placeholder="Please provide any additional details..."
+                        placeholder="Any medical histories, allergies, or questions..."
+                        className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm resize-none" 
                       ></textarea>
                     </div>
 
-                    <div className="pt-4">
+                    <div className="pt-2">
                       <button 
                         type="submit" 
-                        className="w-full inline-flex items-center justify-center gap-3 bg-gradient-to-r from-brand-800 to-brand-700 hover:from-brand-900 hover:to-brand-800 text-white py-4 px-8 rounded-full font-bold transition-all duration-300 hover:scale-[1.01] shadow-lg shadow-brand-900/10 cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-3 bg-gradient-to-r from-brand-800 to-brand-700 hover:from-brand-900 hover:to-brand-800 text-white py-3.5 px-8 rounded-full font-bold transition-all duration-300 hover:scale-[1.01] shadow-lg shadow-brand-900/10 cursor-pointer text-sm"
                       >
-                        Send Message
+                        {formData.method === 'whatsapp' ? (
+                          <>
+                            <MessageSquare className="w-5 h-5 shrink-0" />
+                            <span>Book via WhatsApp</span>
+                          </>
+                        ) : (
+                          <>
+                            <Mail className="w-5 h-5 shrink-0" />
+                            <span>Book via Email</span>
+                          </>
+                        )}
                         <ArrowRight className="w-4 h-4" />
                       </button>
                     </div>

@@ -21,6 +21,7 @@ export default function App() {
           <Route path="gallery" element={<Gallery />} />
           <Route path="testimonials" element={<Testimonials />} />
           <Route path="blog" element={<Blog />} />
+          <Route path="Blog" element={<Blog />} />
           <Route path="contact" element={<Contact />} />
         </Route>
       </Routes>

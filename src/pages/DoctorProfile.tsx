@@ -57,16 +57,16 @@ export default function DoctorProfile() {
             <div className="bg-slate-50 p-8 rounded-[2rem] border border-slate-100">
               <h3 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-3">
                 <div className="w-1 h-6 bg-brand-600 rounded-full"></div>
-                Identity
+                Professional Profile
               </h3>
               <ul className="space-y-4">
                 <li>
-                  <span className="text-xs font-bold uppercase text-slate-400 block mb-1">Date of Birth</span>
-                  <span className="text-slate-800 font-medium">17 June 1962</span>
+                  <span className="text-xs font-bold uppercase text-slate-400 block mb-1">Specialties</span>
+                  <span className="text-slate-800 font-medium">Cosmetic Restoration, Dental & Maxillofacial Surgery, Cleft Lip & Palate Care</span>
                 </li>
                 <li>
-                  <span className="text-xs font-bold uppercase text-slate-400 block mb-1">Marital Status</span>
-                  <span className="text-slate-800 font-medium">Married with 4 children</span>
+                  <span className="text-xs font-bold uppercase text-slate-400 block mb-1">Languages Spoken</span>
+                  <span className="text-slate-800 font-medium">English, French, Russian</span>
                 </li>
                 <li>
                   <span className="text-xs font-bold uppercase text-slate-400 block mb-1">Profession</span>
@@ -113,18 +113,6 @@ export default function DoctorProfile() {
                     </div>
                     <p className="text-sm font-medium text-slate-500 mb-2">1983 - 1985</p>
                     <p className="text-slate-600 font-light text-sm">Yaoundé, Cameroon</p>
-                  </div>
-                </div>
-
-                <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-slate-200 text-slate-500 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
-                  </div>
-                  <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                    <div className="flex items-center justify-between mb-1">
-                      <h4 className="font-bold text-slate-900">Baccalauréat D</h4>
-                    </div>
-                    <p className="text-sm font-medium text-slate-500 mb-2">1983</p>
-                    <p className="text-slate-600 font-light text-sm">Nkongsamba, Cameroon</p>
                   </div>
                 </div>
 
@@ -231,41 +219,6 @@ export default function DoctorProfile() {
                     </div>
                   </div>
                 ))}
-
-                {/* PBF block */}
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center shrink-0 border border-slate-100">
-                    <Shield className="w-5 h-5 text-slate-500" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-lg mb-2">Performance-Based Financing (PBF)</h4>
-                    <ul className="space-y-2">
-                      <li className="flex gap-3">
-                        <div className="w-1.5 h-1.5 rounded-full bg-slate-300 mt-2 shrink-0"></div>
-                        <span className="text-slate-600 font-light">Attended workshops on P.B.F. (Performance-Based Financing).</span>
-                      </li>
-                      <li className="flex gap-3">
-                        <div className="w-1.5 h-1.5 rounded-full bg-slate-300 mt-2 shrink-0"></div>
-                        <span className="text-slate-600 font-light">In charge of the implementation of the PBF mechanism during the pilot phase in the North West at the District Hospital Fundong since 2012.</span>
-                      </li>
-                      <li className="flex gap-3">
-                        <div className="w-1.5 h-1.5 rounded-full bg-slate-300 mt-2 shrink-0"></div>
-                        <span className="text-slate-600 font-light">Regular outreaches in enclaved health centers during integrated health activities in Fundong health district.</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center shrink-0 border border-slate-100">
-                    <BookOpen className="w-5 h-5 text-slate-500" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-lg mb-2">Workshops</h4>
-                    <p className="text-slate-600 font-light leading-relaxed">Workshops on Partnership strategy and contracting in health sector.</p>
-                  </div>
-                </div>
-
               </div>
             </section>
 

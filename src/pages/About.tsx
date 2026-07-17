@@ -20,20 +20,37 @@ export default function About() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-20 md:py-32 bg-gradient-to-br from-brand-50 to-brand-50 overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-200 rounded-full blur-3xl opacity-30 -translate-y-1/2 translate-x-1/2"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center max-w-3xl mx-auto"
-          >
-            <span className="text-sm font-black uppercase text-brand-800 tracking-widest">About Us</span>
-            <h1 className="text-4xl md:text-6xl font-black text-slate-900 mt-4">Meet Our Team</h1>
-            <p className="text-xl text-slate-600 mt-6 leading-relaxed">
-              Passionate dental professionals dedicated to creating beautiful, confident smiles that transform lives at OXY-DENTAL CLINIC.
+      <section className="relative pt-52 pb-40 md:pt-64 md:pb-52 overflow-hidden bg-slate-950 text-white border-b border-slate-900 min-h-[520px] md:min-h-[640px] lg:min-h-[720px] flex items-center justify-center">
+        <div className="absolute inset-0">
+          <img 
+            src="/228.jpeg" 
+            alt="Clinic Backdrop" 
+            className="w-full h-full object-cover opacity-60 object-[center_30%]"
+            onError={(e) => {
+              // Graceful fallback to a premium dentistry background if 228.jpeg is not yet uploaded
+              e.currentTarget.src = "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&q=80&w=1600";
+            }}
+            referrerPolicy="no-referrer"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/25 to-slate-950/80"></div>
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+          <div className="text-center max-w-3xl mx-auto bg-slate-950/25 backdrop-blur-xs p-6 md:p-8 rounded-[2rem] border border-white/5 shadow-2xl">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs md:text-sm font-semibold uppercase text-accent-300 tracking-[0.25em] mb-6 shadow-inner">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-400 animate-pulse"></span>
+              About Us
+            </span>
+            <h1 className="text-5xl sm:text-6xl md:text-7xl font-serif text-white tracking-tight leading-tight mb-6 drop-shadow-lg">
+              Meet Our <br className="hidden sm:block" />
+              <span className="italic font-serif font-light text-accent-300 relative inline-block">
+                Dedicated Team
+                <span className="absolute -bottom-1 left-0 w-full h-[1px] bg-accent-400/40 rounded"></span>
+              </span>.
+            </h1>
+            <p className="text-base sm:text-lg md:text-xl text-slate-100 font-light leading-relaxed max-w-2xl mx-auto drop-shadow-md">
+              OXY-DENTAL CLINIC is built on a simple promise: providing top-tier dental treatments combined with unmatched patient comfort and genuine community outreach.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -229,7 +246,7 @@ export default function About() {
             {[
               {
                 name: 'Sangbong Fula',
-                role: 'Medical Administrator',
+                role: 'Medical Administrator/ Receptionist',
                 img: '/photo_5913678098807328731_y.jpg',
                 objectPosition: 'object-[center_30%]'
               },
@@ -241,7 +258,7 @@ export default function About() {
               },
               {
                 name: 'Fuezoh Nina',
-                role: 'Dental Assistant',
+                role: 'General Manager/ Dental Assistant',
                 img: '/dr_nina.jpg',
                 objectPosition: 'object-center'
               },
@@ -274,12 +291,12 @@ export default function About() {
       <section className="py-16 bg-gradient-to-r from-brand-800 to-brand-700 text-center">
         <div className="max-w-3xl mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-black text-white">Ready to Meet Your New Dentist?</h2>
-          <p className="text-brand-100 mt-4 text-lg">Schedule your complimentary consultation and experience the OXY-DENTAL CLINIC difference.</p>
-          <a href="/Booking">
+          <p className="text-brand-100 mt-4 text-lg">Schedule your complimentary appointment and experience the OXY-DENTAL CLINIC difference.</p>
+          <Link to="/contact">
             <button className="inline-flex items-center justify-center gap-2 whitespace-nowrap py-2 mt-8 h-14 px-10 text-lg font-bold bg-white text-brand-900 hover:bg-brand-50 shadow-lg shadow-brand-900/20 transition-all duration-300 hover:scale-105 rounded-xl">
               Book Your Visit Today
             </button>
-          </a>
+          </Link>
         </div>
       </section>
     </div>

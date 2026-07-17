@@ -56,7 +56,7 @@ export default function Footer() {
             <li><Link to="/services" className="hover:text-brand-400 transition-colors">Teeth Whitening</Link></li>
             <li><Link to="/services" className="hover:text-brand-400 transition-colors">Dental Implants</Link></li>
             <li><Link to="/services" className="hover:text-brand-400 transition-colors">Invisalign & Braces</Link></li>
-            <li><Link to="/contact" className="text-brand-400 hover:text-white font-medium transition-colors">Book Consultation</Link></li>
+            <li><Link to="/contact" className="text-brand-400 hover:text-white font-medium transition-colors">Book Appointment</Link></li>
           </ul>
         </div>
 
@@ -77,7 +77,7 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-3">
               <Mail className="w-5 h-5 text-brand-500 shrink-0" />
-              <span>hello@oxy-dental.com</span>
+              <span>oxydentalclinic@gmail.com</span>
             </li>
           </ul>
         </div>

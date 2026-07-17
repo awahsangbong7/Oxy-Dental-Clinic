@@ -21,35 +21,24 @@ export default function Services() {
   }, [hash]);
 
   const generalDentistry = [
-    { title: 'Dental Cleanings & Exams', desc: 'Routine checkups and professional cleanings to maintain optimal oral health and catch issues early.', id: 'dental-cleanings-exams', img: '/img1.jpg' },
-    { title: 'Dental Fillings', desc: 'Tooth-colored composite restorations that seamlessly repair cavities and stop decay.', id: 'dental-fillings', img: '/img8.jpg' },
-    { title: 'Dental Sealants', desc: 'Protective coatings applied to the chewing surfaces of back teeth to prevent cavities.', id: 'sealants', img: '/img9.jpg' },
-    { title: 'Fluoride Treatment', desc: 'Mineralizing treatments that strengthen enamel and make teeth more resistant to decay.', id: 'fluoride', img: '/img11.jpg' },
-    { title: 'Pediatric Dentistry', desc: 'Gentle, specialized care to build a positive foundation for your child’s oral health.', id: 'pediatric', img: '/img3.jpg' },
-    { title: 'Emergency Dentist', desc: 'Urgent care for severe toothaches, chipped teeth, and other unexpected dental trauma.', id: 'emergency', img: '/img7.jpg' },
-    { title: 'Oral Cancer Screening', desc: 'Comprehensive early-detection exams routinely performed to ensure your complete health.', id: 'oral-cancer', img: '/img6.jpg' },
-    { title: 'Occlusal & Sports Mouthguards', desc: 'Custom-fitted guards to protect your teeth from grinding during sleep or trauma during sports.', id: 'mouthguards', img: '/img11.jpg' },
-    { title: 'Tooth Extractions', desc: 'Safe, comfortable removal of severely damaged or problematic teeth.', id: 'tooth-extractions', img: '/img15.jpg' },
-    { title: 'Dental Technology', desc: 'Advanced imaging and digital scanning for precise, comfortable, and efficient treatments.', id: 'dental-technology', img: '/img5.jpg' },
-    { title: 'Wisdom Teeth Removal', desc: 'Expert surgical extraction of impacted or troublesome wisdom teeth.', id: 'wisdom-teeth', img: '/img15.jpg' },
+    { title: 'Dental Checkups', desc: 'Comprehensive routine examinations, diagnostic checks, and dental health assessments to maintain optimal hygiene and catch concerns early.', id: 'dental-checkups', img: '/img1.jpg' },
+    { title: 'Scaling & Polishing', desc: 'Thorough, comfortable scaling and polishing to remove plaque, calculus, and surface stains for fresh breath and healthy gums.', id: 'scaling-polishing', img: '/img14.jpg' },
+    { title: 'X-Ray', desc: 'Low-radiation digital imaging for precise diagnosis, ensuring safe internal assessments and custom-tailored treatment plans.', id: 'x-ray', img: '/img5.jpg' },
+    { title: 'Teeth Fillings', desc: 'Premium, tooth-colored composite restorations that repair decay and restore strength while blending seamlessly with your smile.', id: 'teeth-fillings', img: '/img8.jpg' },
   ];
 
   const cosmeticDentistry = [
-    { title: 'Invisalign', desc: 'Clear, removable aligner therapy for straight teeth without the hassle of metal braces.', id: 'invisalign', img: '/img14.jpg' },
-    { title: 'Teeth Whitening', desc: 'Professional laser whitening to lift deep stains for a dramatically brighter smile.', id: 'whitening', img: '/whitening-new.jpg' },
-    { title: 'Veneers', desc: 'Ultra-thin, custom porcelain shells bonded to the front of teeth for a flawless look.', id: 'veneers', img: '/img2.jpg' },
-    { title: 'Orthodontics', desc: 'Comprehensive alignment treatments to improve the function and aesthetics of your bite.', id: 'orthodontics', img: '/img14.jpg' },
-    { title: 'Smile Makeover', desc: 'A curated combination of cosmetic treatments designed uniquely for your facial structure.', id: 'smile-makeover', img: '/img4.jpg' },
+    { title: 'Teeth Whitening', desc: 'State-of-the-art professional whitening treatments to quickly lift stubborn stains and reveal a brilliantly bright smile.', id: 'teeth-whitening', img: '/whitening-new.jpg' },
+    { title: 'Braces', desc: 'Advanced orthodontic solutions designed to straighten misaligned teeth and resolve complex bite concerns for all ages.', id: 'braces', img: '/img44.jpg' },
+    { title: 'Veneers', desc: 'Ultra-thin, custom porcelain or composite shells bonded to the front of your teeth for a stunning, flawless transformation.', id: 'veneers', img: '/img2.jpg' },
+    { title: 'Extractions', desc: 'Extremely gentle and safe removal of compromised, decayed, or problematic teeth with absolute care for your comfort.', id: 'extractions', img: '/img15.jpg' },
   ];
 
   const restorativeDentistry = [
-    { title: 'Dental Crowns', desc: 'Custom-crafted caps that restore the strength, shape, and appearance of a damaged tooth.', id: 'crowns', img: '/img4.jpg' },
-    { title: 'Dental Bridges', desc: 'Fixed prosthetics that securely bridge the gap created by one or more missing teeth.', id: 'bridges', img: '/img14.jpg' },
-    { title: 'Dental Implant Restoration', desc: 'Lifelike, durable replacements that look and function exactly like your natural teeth.', id: 'implants', img: '/img5.jpg' },
-    { title: 'Full and Partial Dentures', desc: 'Comfortable, removable appliances for comprehensive tooth replacement and support.', id: 'dentures', img: '/img13.jpg' },
-    { title: 'Bone Grafting', desc: 'Procedures to rebuild jawbone volume, creating a solid foundation for implants.', id: 'bone-grafting', img: '/img6.jpg' },
-    { title: 'Endodontics', desc: 'Pain-free root canal therapies to save severely infected or painful teeth from extraction.', id: 'endodontics', img: '/img7.jpg' },
-    { title: 'Oral Surgery', desc: 'Advanced surgical care for complex restorative cases and overall oral health improvement.', id: 'oral-surgery', img: '/img15.jpg' },
+    { title: 'Dentures', desc: 'Expertly designed, natural-looking, and comfortable full or partial dentures that restore your facial structure and chewing power.', id: 'dentures', img: '/img13.jpg' },
+    { title: 'Dental Implants', desc: 'Lifelike, durable, and permanently anchored titanium replacements that act as natural tooth roots to restore your smile.', id: 'dental-implants', img: '/227.jpeg' },
+    { title: 'Root Canal Treatment', desc: 'Virtually pain-free, specialized endodontic therapy to remove infection, save your natural tooth, and stop severe toothache.', id: 'root-canal-treatment', img: '/img7.jpg' },
+    { title: 'Restorative Dental Care', desc: 'Comprehensive crown, bridge, and custom dental reconstructive therapies designed to bring back the full function of your teeth.', id: 'restorative-dental-care', img: '/img4.jpg' },
   ];
 
   const renderServiceSection = (title: string, description: string, services: any[], indexOffset: number) => {
@@ -114,22 +103,22 @@ export default function Services() {
 
       {/* Services Sections */}
       {renderServiceSection(
-        "General Dentistry",
-        "A strong foundation is the key to a lifetime of healthy smiles. Our general dentistry services focus on prevention, maintenance, and comprehensive care for the whole family.",
+        "Preventive & General Care",
+        "A strong foundation is the key to a lifetime of healthy smiles. Our preventive services focus on regular maintenance, diagnostics, and keeping your teeth clean and strong.",
         generalDentistry,
         0
       )}
 
       {renderServiceSection(
-        "Cosmetic Dentistry",
-        "Enhance the natural beauty of your smile. We combine artistry with advanced dental science to deliver stunning, aesthetic results that boost your confidence.",
+        "Cosmetic & Therapeutic Treatments",
+        "Enhance the beauty and structural alignment of your smile. From advanced braces and professional teeth whitening to gentle extractions and custom-fit veneers, we provide comprehensive aesthetic care.",
         cosmeticDentistry,
         1
       )}
 
       {renderServiceSection(
-        "Restorative Dentistry",
-        "Reclaim the function and appearance of your teeth. From advanced implants to custom crowns, we repair and restore your smile to peak condition.",
+        "Prosthetic & Restorative Solutions",
+        "Reclaim the full function and comfort of your smile. We offer custom dentures, permanent implants, root canal treatments, and comprehensive restorative therapies to rebuild your teeth.",
         restorativeDentistry,
         0
       )}
@@ -142,10 +131,10 @@ export default function Services() {
           
           <h2 className="text-4xl md:text-5xl font-serif mb-6 text-slate-900 relative z-10 leading-tight">Unsure of what you need?</h2>
           <p className="text-slate-600 mb-12 text-xl font-light relative z-10 max-w-2xl mx-auto leading-relaxed">
-            Schedule a comprehensive consultation and our expert team will create a customized treatment plan built around your distinct goals.
+            Schedule a comprehensive appointment and our expert team will create a customized treatment plan built around your distinct goals.
           </p>
           <Link to="/contact" className="relative z-10 inline-block bg-slate-900 text-white px-10 py-5 rounded-full text-lg font-medium hover:bg-gradient-to-r hover:from-brand-600 hover:to-accent-500 transition-all shadow-xl hover:-translate-y-1 hover:shadow-2xl">
-            Book a Consultation
+            Book an Appointment
           </Link>
         </div>
       </div>

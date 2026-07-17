@@ -42,7 +42,7 @@ export default function Navbar() {
           </div>
           <div>
             <Link to="/contact" className="flex items-center gap-1 text-brand-300 font-medium hover:text-white transition-colors">
-              Schedule Your Free Consultation Today
+              Schedule Your Appointment Today
             </Link>
           </div>
         </div>
@@ -60,16 +60,43 @@ export default function Navbar() {
 
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-8">
-            <div className="flex gap-6">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  className={`text-sm font-medium transition-colors hover:text-brand-600 ${location.pathname === link.path ? 'text-brand-600' : 'text-slate-600'}`}
-                >
-                  {link.name}
-                </Link>
-              ))}
+            <div className="flex gap-6 items-center">
+              {navLinks.map((link) => {
+                if (link.name === 'Services') {
+                  return (
+                    <div key={link.name} className="relative group">
+                      <Link
+                        to={link.path}
+                        className={`text-sm font-medium transition-colors hover:text-brand-600 flex items-center gap-1 ${location.pathname.startsWith('/services') ? 'text-brand-600' : 'text-slate-600'}`}
+                      >
+                        {link.name}
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+                      </Link>
+                      <div className="absolute left-0 mt-2 w-56 bg-white border border-slate-100 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 overflow-hidden transform origin-top-left group-hover:scale-100 scale-95">
+                        <div className="py-2 flex flex-col">
+                          <Link to="/services?focus=checkups" className="px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-50 hover:text-brand-600 transition-colors">Dental Checkups</Link>
+                          <Link to="/services?focus=scaling" className="px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-50 hover:text-brand-600 transition-colors">Scaling & Polishing</Link>
+                          <Link to="/services?focus=fillings" className="px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-50 hover:text-brand-600 transition-colors">Teeth Fillings</Link>
+                          <Link to="/services?focus=rootcanal" className="px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-50 hover:text-brand-600 transition-colors">Root Canal</Link>
+                          <Link to="/services?focus=orthodontics" className="px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-50 hover:text-brand-600 transition-colors">Braces / Orthodontics</Link>
+                          <Link to="/services?focus=whitening" className="px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-50 hover:text-brand-600 transition-colors">Teeth Whitening</Link>
+                          <Link to="/services?focus=implants" className="px-4 py-2.5 text-sm text-slate-600 hover:bg-brand-50 hover:text-brand-600 transition-colors">Dental Implants</Link>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
+                
+                return (
+                  <Link
+                    key={link.name}
+                    to={link.path}
+                    className={`text-sm font-medium transition-colors hover:text-brand-600 ${location.pathname === link.path ? 'text-brand-600' : 'text-slate-600'}`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
             </div>
             <Link 
               to="/contact" 
