@@ -23,7 +23,7 @@ export default function BeforeAfterSlider({
 
   return (
     <div 
-      className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-lg select-none group"
+      className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-lg select-none group"
       onMouseEnter={() => setIsDragging(true)}
       onMouseLeave={() => setIsDragging(false)}
     >

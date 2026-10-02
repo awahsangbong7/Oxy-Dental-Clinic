@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, Facebook, Instagram, Twitter } from 'lucide-react';
+import { Phone, Mail, MapPin, Facebook, Instagram } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -21,15 +21,24 @@ export default function Footer() {
             <span>Mon - Sat: 8:30 AM - 4:00 PM</span>
             <span>Sunday: <span className="text-accent-400">Closed</span></span>
           </div>
-          <div className="flex gap-4">
-            <a href="#" className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-colors">
+          <div className="flex items-center gap-3">
+            <a 
+              href="https://www.facebook.com/profile.php?id=61591191857195&mibextid=wwXIfr" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="w-9 h-9 rounded-full bg-slate-800 hover:bg-[#1877F2] text-slate-300 hover:text-white flex items-center justify-center transition-all duration-200 shadow-xs hover:scale-105 cursor-pointer"
+              aria-label="Follow OXY-DENTAL CLINIC on Facebook"
+            >
               <Facebook className="w-4 h-4" />
             </a>
-            <a href="#" className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-colors">
+            <a 
+              href="https://www.instagram.com/clinicoxydental?stkn=MTRvZmMxMjJ2b2J4bA%3D%3D&utm_source=qr" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="w-9 h-9 rounded-full bg-slate-800 hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] text-slate-300 hover:text-white flex items-center justify-center transition-all duration-200 shadow-xs hover:scale-105 cursor-pointer"
+              aria-label="Follow OXY-DENTAL CLINIC on Instagram"
+            >
               <Instagram className="w-4 h-4" />
-            </a>
-            <a href="#" className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-colors">
-              <Twitter className="w-4 h-4" />
             </a>
           </div>
         </div>
@@ -69,15 +78,24 @@ export default function Footer() {
               <span>1 council market, Adjecent upper entrance motor park, Bamenda</span>
             </li>
             <li className="flex items-start gap-3">
-              <Phone className="w-5 h-5 text-brand-500 shrink-0" />
-              <div className="flex flex-col">
-                <span>(+237) 677 617 610</span>
-                <span>(+237) 655 208 477</span>
+              <Phone className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
+              <div className="flex flex-col gap-2 text-sm">
+                <a href="tel:+237677617610" className="text-slate-300 hover:text-brand-400 transition-colors">
+                  (+237) 677 617 610
+                </a>
+                <a href="tel:+237676292346" className="text-slate-300 hover:text-brand-400 transition-colors">
+                  (+237) 676 292 346
+                </a>
+                <a href="tel:+237671262809" className="text-slate-300 hover:text-brand-400 transition-colors">
+                  (+237) 671 262 809
+                </a>
               </div>
             </li>
             <li className="flex items-center gap-3">
               <Mail className="w-5 h-5 text-brand-500 shrink-0" />
-              <span>oxydentalclinic@gmail.com</span>
+              <a href="mailto:oxydentalclinic@gmail.com" className="text-slate-300 hover:text-brand-400 transition-colors text-sm">
+                oxydentalclinic@gmail.com
+              </a>
             </li>
           </ul>
         </div>

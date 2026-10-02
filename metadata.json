@@ -2,5 +2,7 @@
   "name": "OxyDental-Clinic",
   "description": "High-converting modern dental clinic website featuring comprehensive services, emergency booking, and a distinct aesthetic to build trust and increase appointments.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import FloatingWhatsApp from '../FloatingWhatsApp';
+import ChatbotWidget from '../ChatbotWidget';
 import ScrollToTopButton from '../ScrollToTopButton';
 import { ErrorBoundary } from '../ErrorBoundary';
 
@@ -30,6 +31,7 @@ export default function Layout() {
       </motion.main>
       <Footer />
       <FloatingWhatsApp />
+      <ChatbotWidget />
       <ScrollToTopButton />
     </div>
   );

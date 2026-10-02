@@ -1,74 +1,91 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sparkles, Calendar, Clock, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Sparkles, Calendar, Clock, CheckCircle2, ArrowRight, ZoomIn, X, Maximize2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import BeforeAfterSlider from '../components/BeforeAfterSlider';
 
-const galleryCases = [
+interface GalleryCase {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  duration: string;
+  highlights: string[];
+  singleImage?: string;
+  before?: string;
+  after?: string;
+}
+
+const galleryCases: GalleryCase[] = [
   {
     id: 1,
-    title: "Full Smile Makeover with Porcelain Veneers",
-    description: "This patient wanted to correct moderate staining, minor gaps, and uneven tooth lengths. We designed a custom set of 8 ultra-thin porcelain veneers to create a highly symmetric, radiant, yet completely natural smile.",
+    title: "Handcrafted Porcelain Veneers Smile Makeover",
+    description: "This patient presented with noticeable enamel discoloration, minor chipping, and uneven tooth edges across the upper smile line. We placed custom ultra-thin feldspathic porcelain veneers with subtle incisal translucency and natural micro-texture, creating a radiant, symmetrical smile that perfectly complements their facial features.",
     category: "Veneers",
     duration: "2 visits • 2 weeks",
-    highlights: ["Custom shade matching", "Minimal prep preservation", "Gum alignment"],
-    before: "/img1.jpg",
-    after: "/img2.jpg"
+    highlights: ["Custom shade BL2/BL3 matching", "Minimal prep enamel preservation", "Balanced gum line symmetry"],
+    singleImage: "/Veneers-before-and-after-results-1024x576.jpg"
   },
   {
     id: 2,
-    title: "Comprehensive Invisalign Alignment",
-    description: "Moderate crowding on the upper and lower arches was causing chewing discomfort and hygiene challenges. Over 12 months, custom clear aligners gently shifted the teeth into a perfectly balanced arch.",
+    title: "Comprehensive Invisalign Clear Aligner Alignment",
+    description: "Moderate anterior crowding and rotated upper and lower incisors were causing aesthetic concerns and difficult oral hygiene. Through a series of custom 3D-planned Invisalign clear aligners, teeth were gradually guided into a harmonious dental arch with balanced occlusion and aligned dental midlines.",
     category: "Invisalign",
-    duration: "12 months • Bi-weekly trays",
-    highlights: ["No dietary restrictions", "Improved periodontal health", "Virtually invisible"],
-    before: "/img3.jpg",
-    after: "/img4.jpg"
+    duration: "12 months • Bi-weekly aligners",
+    highlights: ["3D ClinCheck digital planning", "Corrected anterior crowding & rotation", "Virtually invisible removable trays"],
+    singleImage: "/2-e1655112570255-1024x532.webp"
   },
   {
     id: 3,
-    title: "In-Office Premium Teeth Whitening",
-    description: "Deep intrinsic stains from years of coffee and tea consumption had resisted retail whitening products. A single 60-minute session with advanced light-activated whitening gel safely lifted the teeth by 8 shades.",
+    title: "In-Office Power Laser Teeth Whitening",
+    description: "Stubborn extrinsic and intrinsic enamel discoloration from coffee, tea, and everyday dietary staining had caused noticeable yellowing. A single 60-minute in-office treatment using light-activated hydrogen peroxide gel with a protective gingival barrier lifted the smile by 8 VITA shades with zero post-procedure sensitivity.",
     category: "Whitening",
     duration: "1 visit • 60 minutes",
-    highlights: ["Immediate dramatic results", "Zero sensitivity formula", "Enamel-safe procedure"],
-    before: "/img5.jpg",
-    after: "/img6.jpg"
+    highlights: ["Up to 8 VITA shades lighter", "Light-activated clinical gel formula", "Gingival barrier gum protection"],
+    singleImage: "/images.jpg"
   },
   {
     id: 4,
     title: "Full Arch Restorative & Structural Rehabilitation",
-    description: "This restoration addressed old fractured fillings and minor enamel erosion. Using premium tooth-colored composite and biocompatible ceramic materials, we rebuilt the chewing surface and structural integrity.",
+    description: "Severe occlusal wear, aging deteriorated fillings, and cracked posterior margins compromised chewing stability and aesthetics. Using high-strength biocompatible ceramic onlays and aesthetic composite reconstructions, we rebuilt the anatomic cusps and occlusal vertical dimension for long-term structural durability.",
     category: "Restorative",
-    duration: "2 visits • 3 days",
-    highlights: ["Metal-free restoration", "Strengthened bite force", "Aesthetic composite"],
-    before: "/img1.jpg",
-    after: "/img3.jpg"
+    duration: "2 visits • 1 week",
+    highlights: ["Metal-free biocompatible ceramics", "Restored bite force & vertical dimension", "Strengthened tooth structure"],
+    singleImage: "/full_arch_restorative_before_after.jpg"
   },
   {
     id: 5,
-    title: "Advanced Dental Implant & Crown Replacement",
-    description: "Restored a severely decayed pre-molar with an advanced biocompatible titanium implant, capped with a hand-layered zirconium crown. The final result matches the surrounding natural teeth perfectly.",
+    title: "Advanced Dental Implant & Custom Zirconia Crown",
+    description: "A severely compromised pre-molar with non-restorable structural damage was gently extracted and replaced with a surgical-grade biocompatible titanium implant. Following osseointegration, a hand-layered, custom-shaded monolithic zirconia crown was secured, restoring full chewing power and blending seamlessly with adjacent teeth.",
     category: "Implants",
     duration: "3 months healing • 2 visits",
-    highlights: ["Bone density preservation", "Looks & functions like real tooth", "Lifetime solution"],
-    before: "/img2.jpg",
-    after: "/img5.jpg"
+    highlights: ["Alveolar bone crest preservation", "Custom-shaded zirconia crown", "Natural bite force & longevity"],
+    singleImage: "/before-after-dental-implants-18-1.jpg"
   },
   {
     id: 6,
-    title: "Deep Scaling, Polishing & Gum Therapy",
-    description: "This patient presented with advanced plaque buildup and mild gingivitis. After thorough ultrasonic scaling and laser gum therapy, healthy pink tissue was restored, framing the teeth beautifully.",
+    title: "Deep Ultrasonic Scaling, Polishing & Gum Therapy",
+    description: "This patient presented with heavy calcified tartar (supragingival & subgingival calculus) and dark plaque staining heavily encrusted along the lower front teeth, causing red, swollen marginal gingivitis. Using gentle ultrasonic debridement and fine prophy paste polishing, all hardened deposits were completely eliminated, restoring clean, smooth enamel and healthy pink gum margins.",
     category: "Gum Therapy",
     duration: "1 visit • 45 minutes",
-    highlights: ["Ultrasonic plaque removal", "Deep pocket sanitization", "Halitosis elimination"],
-    before: "/img4.jpg",
-    after: "/img6.jpg"
+    highlights: ["Piezoelectric ultrasonic scaling", "Complete calculus & plaque removal", "Prophy paste enamel polishing", "Gingival inflammation relief"],
+    singleImage: "/deep_scaling_gum_therapy.jpg"
   }
 ];
 
 export default function Gallery() {
   const [filter, setFilter] = useState('All');
+  const [previewImage, setPreviewImage] = useState<{ title: string; image: string; category: string; description: string } | null>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPreviewImage(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const categories = ['All', 'Veneers', 'Invisalign', 'Whitening', 'Restorative', 'Implants', 'Gum Therapy'];
 
@@ -139,14 +156,53 @@ export default function Gallery() {
                 key={item.id}
                 className="bg-white rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-xl shadow-slate-200/30 flex flex-col hover:shadow-2xl hover:shadow-slate-200/50 transition-all duration-300 group"
               >
-                {/* Interactive Before/After Slider */}
+                {/* Interactive Before/After Slider or Single Image */}
                 <div className="p-4">
-                  <BeforeAfterSlider 
-                    before={item.before} 
-                    after={item.after} 
-                    beforeLabel="Before Treatment" 
-                    afterLabel="After Treatment" 
-                  />
+                  {'singleImage' in item && item.singleImage ? (
+                    <div 
+                      onClick={() => setPreviewImage({ 
+                        title: item.title, 
+                        image: item.singleImage, 
+                        category: item.category,
+                        description: item.description 
+                      })}
+                      className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-inner bg-slate-950 flex items-center justify-center cursor-pointer group/card-img select-none"
+                    >
+                      {/* Ambient blur backdrop to eliminate letterboxing gaps */}
+                      <img 
+                        src={item.singleImage} 
+                        alt="" 
+                        aria-hidden="true" 
+                        className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-125 pointer-events-none" 
+                      />
+                      {/* Fully visible, crisp, properly fitted photo */}
+                      <img 
+                        src={item.singleImage} 
+                        alt={item.title} 
+                        className="relative z-10 w-full h-full object-contain p-1.5 transition-transform duration-500 group-hover/card-img:scale-[1.02]" 
+                        referrerPolicy="no-referrer" 
+                      />
+                      {/* Zoom Indicator badge on hover */}
+                      <div className="absolute top-3 right-3 z-20 opacity-0 group-hover/card-img:opacity-100 transition-opacity duration-200 pointer-events-none">
+                        <span className="bg-slate-900/85 backdrop-blur-md text-white px-3 py-1 rounded-full text-[11px] font-medium flex items-center gap-1.5 shadow-lg border border-white/20">
+                          <Maximize2 className="w-3 h-3 text-accent-300" />
+                          <span>Tap to Expand</span>
+                        </span>
+                      </div>
+                      <div className="absolute bottom-3 left-0 w-full flex justify-center pointer-events-none z-20">
+                        <span className="bg-slate-950/80 backdrop-blur-md text-white text-[11px] font-semibold tracking-wider px-3.5 py-1 rounded-full shadow-lg border border-white/15 uppercase">
+                          Before & After
+                        </span>
+                      </div>
+                    </div>
+                  ) : (
+                    <BeforeAfterSlider 
+                      before={item.before as string} 
+                      after={item.after as string} 
+                      beforeLabel="Before Treatment" 
+                      afterLabel="After Treatment" 
+                    />
+                  )}
                 </div>
 
                 {/* Case Info */}
@@ -218,6 +274,65 @@ export default function Gallery() {
           </div>
         </div>
       </section>
+
+      {/* Lightbox High-Resolution View Modal */}
+      <AnimatePresence>
+        {previewImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 md:p-10"
+            onClick={() => setPreviewImage(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.92, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.92, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="relative max-w-5xl w-full bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800/80 bg-slate-900/90">
+                <div className="flex items-center gap-3 min-w-0 pr-4">
+                  <span className="bg-brand-500/20 text-brand-300 border border-brand-500/30 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shrink-0">
+                    {previewImage.category}
+                  </span>
+                  <h3 className="text-white font-serif text-base sm:text-lg md:text-xl truncate">
+                    {previewImage.title}
+                  </h3>
+                </div>
+                <button
+                  onClick={() => setPreviewImage(null)}
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  aria-label="Close image preview"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Full Image View Container */}
+              <div className="p-3 sm:p-6 bg-slate-950 flex items-center justify-center min-h-[250px] max-h-[72vh] overflow-hidden">
+                <img
+                  src={previewImage.image}
+                  alt={previewImage.title}
+                  className="max-w-full max-h-[68vh] object-contain rounded-xl shadow-2xl"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+
+              {/* Modal Footer */}
+              <div className="px-6 py-3.5 bg-slate-900/90 border-t border-slate-800/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-400">
+                <p className="line-clamp-1 text-slate-300 font-light">
+                  {previewImage.description}
+                </p>
+                <span className="text-[11px] text-slate-500 shrink-0">Click outside or press Esc to close</span>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

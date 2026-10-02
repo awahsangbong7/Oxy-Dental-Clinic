@@ -72,16 +72,28 @@ I would like to book a dental appointment online. Here are my details:
 • Selected Service: ${formData.service}
 • Preferred Date: ${formattedDate}
 • Preferred Time: ${formData.preferredTime}
-• Booking Mode: ${formData.method === 'online' ? 'Instant Online Confirmation (Free)' : 'WhatsApp/Email Request'}
+• Booking Mode: ${formData.method === 'email' ? 'Official Email Reservation' : 'Direct WhatsApp Contact'}
 • Special Request / Notes: ${formData.message || 'None'}
 
 Thank you!`;
+
+    // Asynchronously log to server
+    try {
+      fetch('/api/send-booking-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...newAppointment,
+          messageText
+        })
+      }).catch(err => console.log('Server logging note:', err));
+    } catch (e) {}
 
     if (formData.method === 'whatsapp') {
       const whatsappUrl = `https://wa.me/237677617610?text=${encodeURIComponent(messageText)}`;
       window.open(whatsappUrl, '_blank');
     } else if (formData.method === 'email') {
-      const mailtoUrl = `mailto:oxydentalclinic@gmail.com?subject=${encodeURIComponent(`Appointment Booking: ${formData.firstName} ${formData.lastName}`)}&body=${encodeURIComponent(messageText)}`;
+      const mailtoUrl = `mailto:oxydentalclinic@gmail.com?subject=${encodeURIComponent(`Appointment Booking [${bookingId}]: ${formData.firstName} ${formData.lastName} - ${formData.service}`)}&body=${encodeURIComponent(messageText)}`;
       window.location.href = mailtoUrl;
     }
 
@@ -180,20 +192,69 @@ Thank you!`;
                   <motion.div 
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-12"
+                    className="py-6"
                   >
-                    <div className="w-20 h-20 bg-brand-50 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-600 border border-brand-100">
-                      <CheckCircle2 className="w-10 h-10" />
+                    <div className="text-center mb-6">
+                      <div className="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-4 text-emerald-600 border border-emerald-100 shadow-sm">
+                        <CheckCircle2 className="w-8 h-8" />
+                      </div>
+                      
+                      <h3 className="text-2xl sm:text-3xl font-serif text-slate-900 mb-2">
+                        Appointment Request Recorded!
+                      </h3>
+                      <p className="text-slate-600 font-light text-sm max-w-md mx-auto">
+                        Your booking has been registered with reference <strong className="font-bold text-slate-900 font-mono">{lastAppointment.id}</strong>.
+                      </p>
                     </div>
-                    
-                    <h3 className="text-3xl font-serif text-slate-900 mb-4">
-                      Request Received!
-                    </h3>
-                    <p className="text-slate-600 font-light leading-relaxed max-w-md mx-auto mb-10 text-lg">
-                      Your appointment request details have been sent successfully. We will review your request and contact you shortly to confirm your slot.
-                    </p>
 
-                    <div className="flex justify-center items-center">
+                    {/* Booking Ticket Summary */}
+                    <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 mb-6 text-left text-sm space-y-2.5">
+                      <div className="flex justify-between items-center border-b border-slate-200/60 pb-2">
+                        <span className="text-xs font-bold uppercase text-slate-400">Patient</span>
+                        <span className="font-bold text-slate-900">{lastAppointment.firstName} {lastAppointment.lastName}</span>
+                      </div>
+                      <div className="flex justify-between items-center border-b border-slate-200/60 pb-2">
+                        <span className="text-xs font-bold uppercase text-slate-400">Service</span>
+                        <span className="font-semibold text-brand-800">{lastAppointment.service}</span>
+                      </div>
+                      <div className="flex justify-between items-center border-b border-slate-200/60 pb-2">
+                        <span className="text-xs font-bold uppercase text-slate-400">Preferred Date</span>
+                        <span className="font-medium text-slate-800">{lastAppointment.formattedDate} ({lastAppointment.preferredTime})</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-xs font-bold uppercase text-slate-400">Clinic Recipient</span>
+                        <span className="font-mono text-xs font-semibold text-slate-700">oxydentalclinic@gmail.com</span>
+                      </div>
+                    </div>
+
+                    {/* Email / WhatsApp Action Buttons */}
+                    {lastAppointment.method === 'email' && (
+                      <div className="space-y-3 mb-6">
+                        <p className="text-xs text-slate-500 text-center font-medium">
+                          Click below if your email client didn't launch automatically:
+                        </p>
+                        <div className="flex flex-col sm:flex-row gap-2.5">
+                          <a
+                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=oxydentalclinic@gmail.com&su=${encodeURIComponent(`Appointment Booking [${lastAppointment.id}]: ${lastAppointment.firstName} ${lastAppointment.lastName} - ${lastAppointment.service}`)}&body=${encodeURIComponent(`Hello OXY-DENTAL CLINIC,\n\nI would like to confirm my dental appointment booking:\n\n• Booking ID: ${lastAppointment.id}\n• Patient Name: ${lastAppointment.firstName} ${lastAppointment.lastName}\n• Email: ${lastAppointment.email}\n• Phone: ${lastAppointment.phone}\n• Service: ${lastAppointment.service}\n• Date: ${lastAppointment.formattedDate} (${lastAppointment.preferredTime})\n• Notes: ${lastAppointment.message || 'None'}\n\nThank you!`)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 px-4 py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs"
+                          >
+                            <Mail className="w-4 h-4 text-red-500" />
+                            Open in Gmail (Web)
+                          </a>
+                          <a
+                            href={`mailto:oxydentalclinic@gmail.com?subject=${encodeURIComponent(`Appointment Booking [${lastAppointment.id}]: ${lastAppointment.firstName} ${lastAppointment.lastName} - ${lastAppointment.service}`)}&body=${encodeURIComponent(`Hello OXY-DENTAL CLINIC,\n\nI would like to confirm my dental appointment booking:\n\n• Booking ID: ${lastAppointment.id}\n• Patient Name: ${lastAppointment.firstName} ${lastAppointment.lastName}\n• Email: ${lastAppointment.email}\n• Phone: ${lastAppointment.phone}\n• Service: ${lastAppointment.service}\n• Date: ${lastAppointment.formattedDate} (${lastAppointment.preferredTime})\n• Notes: ${lastAppointment.message || 'None'}\n\nThank you!`)}`}
+                            className="flex-1 bg-brand-700 hover:bg-brand-800 text-white px-4 py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs"
+                          >
+                            <Mail className="w-4 h-4 text-white" />
+                            Open in Mail App
+                          </a>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="flex justify-center items-center pt-2 border-t border-slate-100">
                       <button 
                         onClick={() => {
                           setFormSubmitted(false);
@@ -206,12 +267,12 @@ Thank you!`;
                             preferredDate: '',
                             preferredTime: 'Morning (8:30 AM - 12:00 PM)',
                             message: '',
-                            method: 'whatsapp'
+                            method: 'email'
                           });
                         }} 
-                        className="text-sm font-bold text-brand-600 hover:text-brand-800 transition-colors uppercase tracking-wider underline underline-offset-4 cursor-pointer"
+                        className="text-xs font-bold text-brand-600 hover:text-brand-800 transition-colors uppercase tracking-wider underline underline-offset-4 cursor-pointer"
                       >
-                        Book Another Appointment
+                        + Book Another Appointment
                       </button>
                     </div>
                   </motion.div>

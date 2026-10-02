@@ -27,8 +27,8 @@ export default function About() {
             alt="Clinic Backdrop" 
             className="w-full h-full object-cover opacity-60 object-[center_30%]"
             onError={(e) => {
-              // Graceful fallback to a premium dentistry background if 228.jpeg is not yet uploaded
-              e.currentTarget.src = "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&q=80&w=1600";
+              // Graceful fallback to a clinic setup background if 228.jpeg fails to load
+              e.currentTarget.src = "/img6.jpg";
             }}
             referrerPolicy="no-referrer"
           />
@@ -242,19 +242,19 @@ export default function About() {
               <span className="italic font-light text-accent-600">Expert Hands</span>
             </h2>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8">
             {[
               {
-                name: 'Sangbong Fula',
-                role: 'Medical Administrator/ Receptionist',
-                img: '/photo_5913678098807328731_y.jpg',
-                objectPosition: 'object-[center_30%]'
+                name: 'Dr. Bekolo Paul',
+                role: 'Dentist',
+                img: '/dr_bekolo_paul.jpg',
+                objectPosition: 'object-[center_20%]'
               },
               {
-                name: 'Awah Christabel',
-                role: 'Dental Assistant',
-                img: '/team2.jpeg',
-                objectPosition: 'object-center'
+                name: 'Ndokuoh Martha',
+                role: 'Dentist',
+                img: '/team4.jpeg',
+                objectPosition: 'object-[center_25%]'
               },
               {
                 name: 'Fuezoh Nina',
@@ -263,10 +263,16 @@ export default function About() {
                 objectPosition: 'object-center'
               },
               {
-                name: 'Ndokuoh Martha',
-                role: 'Dentist',
-                img: '/team4.jpeg',
-                objectPosition: 'object-[center_25%]'
+                name: 'Awah Christabel',
+                role: 'Dental Assistant',
+                img: '/team2.jpeg',
+                objectPosition: 'object-center'
+              },
+              {
+                name: 'Sangbong Fula',
+                role: 'Medical Administrator/ Receptionist',
+                img: '/photo_5913678098807328731_y.jpg',
+                objectPosition: 'object-[center_30%]'
               }
             ].map((member, i) => (
               <motion.div 

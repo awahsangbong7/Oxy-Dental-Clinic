@@ -5,45 +5,45 @@ import { motion } from 'motion/react';
 export default function Testimonials() {
   const initialReviews = [
     {
-      text: "I hadn't been to a dentist in years, but visiting OXY-DENTAL CLINIC at Up-Station changed everything. The staff is so welcoming and the doctor is exceptional. Zero pain during my crown replacement.",
-      author: "Ndi Che",
-      service: "Crown Replacement",
-      img: "https://i.pravatar.cc/150?img=11",
+      text: "I hadn't been to a dentist in years, but visiting OXY-DENTAL CLINIC changed everything. The staff was incredibly welcoming and gentle. Zero pain during my tooth extraction and restoration.",
+      author: "Mrs Ngeh Mary",
+      service: "Restoration & Care",
       rating: 5
     },
     {
-      text: "The absolute best dental clinic in Bamenda! Transparent pricing and modern equipment you don't easily find around here. I came all the way from Commercial Avenue and it was worth it.",
-      author: "Aminatou Bello",
-      service: "Invisalign & Whitening",
-      img: "https://i.pravatar.cc/150?img=5",
+      text: "The best dental clinic I have visited. Transparent pricing, modern equipment, and highly skilled doctors. My root canal treatment was perfectly executed and absolutely comfortable.",
+      author: "Mr Boma Hope",
+      service: "Root Canal Treatment",
       rating: 5
     },
     {
-      text: "I chipped my front tooth on a Sunday morning. They got me in immediately and matched my natural tooth perfectly. You literally cannot tell which tooth was repaired. Exceptional skill.",
-      author: "Mbah Forchesan",
-      service: "Emergency Dental & Bonding",
-      img: "https://i.pravatar.cc/150?img=15",
+      text: "My children used to be terrified of dental checkups. Now they actually look forward to visiting the clinic. The staff is so gentle and explains everything with a warm smile.",
+      author: "Mrs. Ngu Elizabeth",
+      service: "Pediatric Care",
       rating: 5
     },
     {
-      text: "After consulting with three different dentists for implants, I chose OXY-DENTAL CLINIC. Their 3D scanning tech is world-class right here in Bamenda. Recovery was a breeze, and my new teeth feel natural.",
-      author: "Fuh Roberts",
+      text: "I got my dentures designed here, and they look and feel amazingly natural. Exceptional skill and dedicated patient follow-up. I highly recommend them to everyone.",
+      author: "Mrs. Ngela Honourine",
+      service: "Custom Dentures",
+      rating: 5
+    },
+    {
+      text: "Extremely clean and warm environment. The scaling and polishing was so thorough, and the advice on daily oral care was very helpful. My teeth have never felt better.",
+      author: "Mrs Rose Mbah",
+      service: "Scaling & Polishing",
+      rating: 5
+    },
+    {
+      text: "Outstanding dental implant procedure. Their attention to sterile details and clinical excellence is world-class. The recovery was seamless, and the results are permanent and strong.",
+      author: "Mr. Goufo Camille",
       service: "Dental Implants",
-      img: "https://i.pravatar.cc/150?img=33",
       rating: 5
     },
     {
-      text: "I got my teeth whitened here before my traditional wedding. The results brought me to tears! They look incredibly natural. Best clinic in the North West Region hands down.",
-      author: "Lum Tanya",
-      service: "Teeth Whitening",
-      img: "https://i.pravatar.cc/150?img=44",
-      rating: 5
-    },
-    {
-      text: "The facility looks so beautiful and exceptionally clean. As soon as you walk in, you feel relaxed. The cleaning was the most thorough I've ever had. Truly exceptional care for my whole family.",
-      author: "Akum Ndongo",
-      service: "Preventative Care",
-      img: "https://i.pravatar.cc/150?img=60",
+      text: "OXY-DENTAL CLINIC restored my smile with precision bonding. I was highly impressed by the state-of-the-art facility and the professional hospitality of the entire medical team.",
+      author: "Mr. Yoyo Emmanuel",
+      service: "Cosmetic Bonding",
       rating: 5
     }
   ];
@@ -57,7 +57,7 @@ export default function Testimonials() {
     e.preventDefault();
     setIsSubmitting(true);
     setTimeout(() => {
-      setReviews([{ ...newReview, img: `https://i.pravatar.cc/150?u=${Date.now()}` }, ...reviews]);
+      setReviews([{ ...newReview }, ...reviews]);
       setNewReview({ text: '', author: '', service: '', rating: 5 });
       setIsSubmitting(false);
       alert("Thank you for your review! Our team will verify and publish it soon.");
@@ -192,12 +192,9 @@ export default function Testimonials() {
                   ))}
                 </div>
                 <p className="text-slate-700 text-base leading-relaxed mb-8 font-serif italic line-clamp-4">"{testimonial.text}"</p>
-                <div className="flex items-center gap-4 mt-auto">
-                  <img src={testimonial.img} alt={testimonial.author} className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-md shrink-0" />
-                  <div>
-                    <h4 className="font-bold text-slate-900 leading-tight truncate">{testimonial.author}</h4>
-                    <p className="text-brand-800 text-xs uppercase tracking-wider font-bold mt-1 truncate">{testimonial.service}</p>
-                  </div>
+                <div className="mt-auto pt-4 border-t border-slate-100">
+                  <h4 className="font-bold text-slate-900 leading-tight truncate">{testimonial.author}</h4>
+                  <p className="text-brand-800 text-xs uppercase tracking-wider font-bold mt-1 truncate">{testimonial.service}</p>
                 </div>
               </div>
             ))}

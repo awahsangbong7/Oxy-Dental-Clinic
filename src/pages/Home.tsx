@@ -1,7 +1,7 @@
 import React, { useState, useRef } from "react";
 import { Link } from 'react-router-dom';
-import { Star, ArrowRight, ShieldCheck, CheckCircle2, Clock, ChevronDown, MapPin, Phone, Mail, MessageSquare, Ticket, Calendar, Trash2, Printer, Sparkles } from 'lucide-react';
-import { motion } from 'motion/react';
+import { Star, ArrowRight, ShieldCheck, CheckCircle2, Clock, ChevronDown, ChevronLeft, ChevronRight, MapPin, Phone, Mail, MessageSquare, Ticket, Calendar, Trash2, Printer, Sparkles, ZoomIn, X, Award, GraduationCap, Heart, Globe, Stethoscope, Quote, Sparkle } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 
 export default function Home() {
   const [lastAppointment, setLastAppointment] = useState<any>(null);
@@ -13,6 +13,113 @@ export default function Home() {
       return [];
     }
   });
+
+  const [lightboxFacility, setLightboxFacility] = useState<{ src: string; title: string; subtitle: string; tag: string } | null>(null);
+
+  const servicesContainerRef = useRef<HTMLDivElement>(null);
+  const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+
+  const handleServicesScroll = () => {
+    if (!servicesContainerRef.current) return;
+    const container = servicesContainerRef.current;
+    const scrollLeft = container.scrollLeft;
+    const card = container.querySelector('.service-card') as HTMLElement | null;
+    const cardWidth = card ? card.offsetWidth + 24 : 340;
+    const index = Math.round(scrollLeft / cardWidth);
+    setActiveServiceIdx(Math.min(Math.max(0, index), services.length - 1));
+  };
+
+  const scrollServices = (direction: 'left' | 'right') => {
+    if (!servicesContainerRef.current) return;
+    const container = servicesContainerRef.current;
+    const card = container.querySelector('.service-card') as HTMLElement | null;
+    const cardWidth = card ? card.offsetWidth + 24 : 340;
+    container.scrollBy({ left: direction === 'left' ? -cardWidth : cardWidth, behavior: 'smooth' });
+  };
+
+  const scrollToService = (index: number) => {
+    if (!servicesContainerRef.current) return;
+    const container = servicesContainerRef.current;
+    const card = container.querySelector('.service-card') as HTMLElement | null;
+    const cardWidth = card ? card.offsetWidth + 24 : 340;
+    container.scrollTo({ left: index * cardWidth, behavior: 'smooth' });
+    setActiveServiceIdx(index);
+  };
+
+  const insideClinicImages = [
+    {
+      src: '/photo_5794219424624611184_y.jpg',
+      title: 'Digital Dental Chair Unit & Operatory Console',
+      subtitle: 'Modern ergonomic dental chair equipped with digital LCD monitor, LED curing lamp, and instrument delivery arm.',
+      tag: 'Operatory Unit'
+    },
+    {
+      src: '/photo_5794219424624611174_y.jpg',
+      title: 'Clinical Procedure Suite in Session',
+      subtitle: 'Specialist dentist in sterile gown, surgical mask, and cap performing careful treatment under overhead operatory lighting.',
+      tag: 'Active Procedure'
+    },
+    {
+      src: '/photo_5794219424624611182_y.jpg',
+      title: 'Operatory Bay & Clinical Wash Station',
+      subtitle: 'Spacious treatment room featuring BlueSun clinical equipment, mirror station, hygiene sinks, and sterilization cabinetry.',
+      tag: 'Treatment Room'
+    },
+    {
+      src: '/photo_5794219424624611176_y.jpg',
+      title: 'Dedicated In-Chair Treatment Bay',
+      subtitle: 'Cosmetic and restorative care setup with specialized dental barrier protection and precision illumination.',
+      tag: 'Treatment Bay'
+    },
+    {
+      src: '/photo_5794219424624611183_y.jpg',
+      title: 'Precision Dental Examination Bay',
+      subtitle: 'Focused clinical examination utilizing dental mouth mirror and precision dental hand instruments.',
+      tag: 'Clinical Care'
+    },
+    {
+      src: '/img1.jpg',
+      title: 'Signature Primary Operatory Room',
+      subtitle: 'Bright and hygienic clinical room with contoured dental patient chair, operatory arm, and dental storage.',
+      tag: 'Primary Operatory'
+    },
+    {
+      src: '/228.jpeg',
+      title: 'Private Patient Treatment Suite',
+      subtitle: 'Quiet and pristine operatory atmosphere designed for comprehensive and stress-free patient care.',
+      tag: 'Private Suite'
+    },
+    {
+      src: '/227.jpeg',
+      title: 'Advanced Dental Handpiece Console',
+      subtitle: 'High-tech operatory station with integrated dental suction, air-water syringes, and precision delivery.',
+      tag: 'Dental Delivery'
+    },
+    {
+      src: '/img0.jpg',
+      title: 'Sterile Consultation & Procedure Suite',
+      subtitle: 'Impeccably maintained clinical room adhering to international hospital-grade infection control standards.',
+      tag: 'Sterile Suite'
+    },
+    {
+      src: '/img34.jpg',
+      title: 'Surgical Operatory Lighting Bay',
+      subtitle: 'Multi-directional operatory light head and adjustable clinical arm for glare-free visual clarity.',
+      tag: 'Surgical Lighting'
+    },
+    {
+      src: '/img44.jpg',
+      title: 'Orthodontic & Restorative Treatment Bay',
+      subtitle: 'Ergonomic treatment room dedicated to aligner fitting, braces adjustments, and restorative dental therapy.',
+      tag: 'Orthodontic Bay'
+    },
+    {
+      src: '/img55.jpg',
+      title: 'Comfort-First Dental Operatory',
+      subtitle: 'Modern treatment bay designed to maximize patient comfort and clinical efficiency during visits.',
+      tag: 'Hygiene Bay'
+    }
+  ];
 
   const [formData, setFormData] = useState({
     firstName: '',
@@ -119,13 +226,17 @@ Thank you!`;
       answer: "Absolutely! We offer both fast in-office whitening treatments and custom take-home whitening kits to help you achieve a radiant smile safely."
     }
   ];
-const services = [
-    { title: 'Dental Checkups', img: '/img1.jpg', desc: 'Thorough routine exams and dental health assessments.', link: '/services#dental-checkups' },
-    { title: 'Scaling & Polishing', img: '/img14.jpg', desc: 'Professional cleaning to remove tartar, plaque, and surface stains.', link: '/services#scaling-polishing' },
-    { title: 'Teeth Fillings', img: '/img8.jpg', desc: 'Seamless, tooth-colored restorations to seal and repair cavities.', link: '/services#teeth-fillings' },
-    { title: 'Root Canal Treatment', img: '/img7.jpg', desc: 'Gentle, pain-free therapy to remove infection and save your natural tooth.', link: '/services#root-canal-treatment' },
-    { title: 'Braces', img: '/img44.jpg', desc: 'Modern orthodontic solutions to perfect the alignment of your teeth.', link: '/services#braces' },
-    { title: 'Dental Implants', img: '/227.jpeg', desc: 'Permanent, lifelike replacements that anchor securely like natural roots.', link: '/services#dental-implants' },
+  const services = [
+    { title: 'Dental Checkups', img: '/dental_checkup.jpeg', desc: 'Thorough routine exams and dental health assessments.', link: '/services#dental-checkups' },
+    { title: 'Scaling & Polishing', img: '/dentist-polishing-teeth-of-patient-in-dental-clinic-scaled.jpg', desc: 'Professional cleaning to remove tartar, plaque, and surface stains.', link: '/services#scaling-polishing' },
+    { title: 'Teeth Fillings', img: '/Dental-Fillings-Explained-Types-Costs-and-What-to-Expect-Excellence-in-Dentistry.png', desc: 'Seamless, tooth-colored restorations to seal and repair cavities.', link: '/services#teeth-fillings' },
+    { title: 'Root Canal Treatment', img: '/service-root-canal.jpg', desc: 'Gentle, pain-free therapy to remove infection and save your natural tooth.', link: '/services#root-canal-treatment' },
+    { title: 'Braces', img: '/service-braces.jpg', desc: 'Modern orthodontic solutions to perfect the alignment of your teeth.', link: '/services#braces' },
+    { title: 'Dental Implants', img: '/service-dental-implants.jpg', desc: 'Permanent, lifelike replacements that anchor securely like natural roots.', link: '/services#dental-implants' },
+    { title: 'Veneers', img: '/service-veneers.jpg', desc: 'Custom porcelain shells bonded for a stunning, Hollywood smile transformation.', link: '/services#veneers' },
+    { title: 'Extractions', img: '/HSD-services-extractions.webp', desc: 'Gentle, comfortable, and safe removal of compromised or problematic teeth.', link: '/services#extractions' },
+    { title: 'Dentures', img: '/service-dentures.jpg', desc: 'Modern, comfortable full and partial prosthetics that restore chewing power.', link: '/services#dentures' },
+    { title: 'Restorative Dental Care', img: '/service-restorative.jpg', desc: 'Comprehensive crown, bridge, and full-arch reconstructive therapies.', link: '/services#restorative-dental-care' },
   ];
 
   return (
@@ -221,9 +332,21 @@ const services = [
       {/* WHY US / EXPERTISE */}
       <section className="py-24 bg-[#fbfbfb]">
         <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-20 items-center">
-          <div className="order-2 lg:order-1 grid grid-cols-2 gap-6">
-               <img src="/img6.jpg" alt="Clinic setup" className="w-full h-80 md:h-[450px] object-cover rounded-[2.5rem] rounded-tr-none shadow-lg hover:scale-[1.02] transition-transform duration-500" />
-               <img src="/img7.jpg" alt="Consultation" className="w-full h-[360px] md:h-[500px] object-cover rounded-[2.5rem] rounded-bl-none shadow-2xl mt-12 hover:scale-[1.02] transition-transform duration-500" />
+          <div className="order-2 lg:order-1 grid grid-cols-2 gap-6 items-start">
+            <div className="overflow-hidden rounded-[2.5rem] rounded-tr-none shadow-lg border border-slate-200/60">
+              <img 
+                src="/photo_5794219424624611184_y.jpg" 
+                alt="Modern Digital Dental Operatory Unit" 
+                className="w-full h-80 md:h-[460px] object-cover hover:scale-105 transition-transform duration-700 ease-out block" 
+              />
+            </div>
+            <div className="overflow-hidden rounded-[2.5rem] rounded-bl-none shadow-2xl mt-8 md:mt-12 border border-slate-200/60">
+              <img 
+                src="/photo_5794219424624611174_y.jpg" 
+                alt="Specialist Dental Care & Treatment in Session" 
+                className="w-full h-[360px] md:h-[500px] object-cover hover:scale-105 transition-transform duration-700 ease-out block" 
+              />
+            </div>
           </div>
           <div className="order-1 lg:order-2">
             <h4 className="text-brand-600 font-bold tracking-[0.2em] uppercase text-sm mb-4">Our Philosophy</h4>
@@ -267,66 +390,165 @@ const services = [
 
 
       {/* GALLERY SLIDER SECTION / VISIT THE CLINIC */}
-      <section className="py-24 bg-white overflow-hidden border-t border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 text-center mb-16">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-xs sm:text-sm font-semibold uppercase text-brand-700 tracking-[0.2em] mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse"></span>
-            Visit the Clinic
-          </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-slate-900 tracking-tight leading-tight">
-            A Glimpse Inside <br className="hidden sm:block" />
-            <span className="italic font-light text-brand-600">Our Modern Facility</span>
-          </h2>
-        </div>
+      <section className="py-20 md:py-24 bg-white overflow-hidden border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Column: Headline, Badge, Location & Intro */}
+            <div className="lg:col-span-6 space-y-4">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-xs sm:text-sm font-semibold uppercase text-brand-800 tracking-[0.2em]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse"></span>
+                  Inside Our Clinic
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-50 px-3 py-1 rounded-full border border-slate-100">
+                  <MapPin className="w-3.5 h-3.5 text-brand-600" />
+                  Bamenda, Cameroon
+                </span>
+              </div>
 
-        <div className="relative w-full flex overflow-hidden">
-          {/* Left Gradient Fade */}
-          <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
-          
-          <motion.div 
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ repeat: Infinity, ease: "linear", duration: 120 }}
-            className="flex gap-6 whitespace-nowrap will-change-transform pr-6"
-          >
-            {[...Array(2)].map((_, i) => (
-              <React.Fragment key={i}>
-                {[
-                  '/img1.jpg',
-                  '/img44.jpg',
-                  '/img3.jpg',
-                  '/img0.jpg',
-                  '/img4.jpg',
-                  '/img6.jpg',
-                  '/img13.jpg',
-                  '/img34.jpg',
-                  '/img55.jpg',
-                  '/img7.jpg',
-                  '/img11.jpg',
-                  '/img15.jpg',
-                  '/img16.jpg'
-                ].map((img, idx) => (
-                  <div key={`${i}-${idx}`} className="shrink-0 w-64 md:w-80 lg:w-96 aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-slate-100 bg-slate-50">
-                    <img src={img} alt={`Clinic Gallery ${idx + 1}`} className="w-full h-full object-cover hover:scale-110 transition-transform duration-1000 ease-out" />
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-slate-900 tracking-tight leading-[1.15]">
+                Where Comfort Meets <br />
+                <span className="italic font-light text-brand-700">Our Modern Facility</span>
+              </h2>
+
+              <p className="text-slate-600 font-light text-base sm:text-lg leading-relaxed max-w-xl">
+                A serene, anxiety-free clinic environment equipped with advanced digital dental consoles, hospital-grade autoclave sterilization, and patient-first comfort in Bamenda.
+              </p>
+            </div>
+
+            {/* Right Column: 3 Structured Facility Highlight Cards */}
+            <div className="lg:col-span-6">
+              <div className="grid sm:grid-cols-3 gap-3.5">
+                <div className="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl hover:bg-white hover:border-brand-300 hover:shadow-md transition-all group">
+                  <div className="w-9 h-9 rounded-xl bg-brand-100/70 text-brand-800 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                    <ShieldCheck className="w-5 h-5" />
                   </div>
-                ))}
-              </React.Fragment>
-            ))}
-          </motion.div>
+                  <h4 className="font-bold text-slate-900 text-sm mb-1">Hospital-Grade Sterilization</h4>
+                  <p className="text-xs text-slate-500 font-light leading-relaxed">
+                    Class-B autoclave infection control & sterile operatory barrier protocols.
+                  </p>
+                </div>
 
-          {/* Right Gradient Fade */}
-          <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+                <div className="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl hover:bg-white hover:border-brand-300 hover:shadow-md transition-all group">
+                  <div className="w-9 h-9 rounded-xl bg-accent-100/70 text-accent-700 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <h4 className="font-bold text-slate-900 text-sm mb-1">Digital Operatory Suites</h4>
+                  <p className="text-xs text-slate-500 font-light leading-relaxed">
+                    Ergonomic BlueSun chair units with digital monitors & LED curing lamps.
+                  </p>
+                </div>
+
+                <div className="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl hover:bg-white hover:border-brand-300 hover:shadow-md transition-all group">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-100/70 text-emerald-800 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                    <Clock className="w-5 h-5" />
+                  </div>
+                  <h4 className="font-bold text-slate-900 text-sm mb-1">Relaxed & Anxiety-Free</h4>
+                  <p className="text-xs text-slate-500 font-light leading-relaxed">
+                    Unhurried, calming atmosphere designed to put nervous patients at ease.
+                  </p>
+                </div>
+              </div>
+
+              {/* Bottom interactive cues */}
+              <div className="flex items-center justify-between mt-4 px-1 text-xs text-slate-400">
+                <span className="flex items-center gap-1.5 font-medium text-slate-500">
+                  <ZoomIn className="w-3.5 h-3.5 text-brand-600" />
+                  Tap any photo below to inspect operatory specs
+                </span>
+                <span className="hidden sm:inline-block text-slate-400">
+                  Hover carousel to pause
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
+
+        {/* Seamless Infinite Auto-Sliding Marquee to the Left */}
+        <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)] py-2">
+          <div className="flex w-max gap-6 will-change-transform animate-marquee-slow hover:[animation-play-state:paused]">
+            {[...insideClinicImages, ...insideClinicImages].map((item, idx) => (
+              <div
+                key={`${item.src}-${idx}`}
+                onClick={() => setLightboxFacility(item)}
+                className="shrink-0 w-[280px] sm:w-[360px] md:w-[420px] aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/80 bg-slate-100 group cursor-pointer relative transition-all duration-300 hover:-translate-y-1"
+              >
+                <img
+                  src={item.src}
+                  alt={item.title || "OXY-DENTAL Modern Clinic Facility"}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+
+                {/* Subtle Hover Gradient & Info Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 text-white">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-brand-300 bg-white/10 px-2.5 py-0.5 rounded-full backdrop-blur-md">
+                      {item.tag}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-xs text-white/80 bg-slate-900/60 px-2.5 py-0.5 rounded-full">
+                      <ZoomIn className="w-3 h-3" /> Enlarge
+                    </span>
+                  </div>
+                  <h4 className="text-sm sm:text-base font-bold leading-tight text-white line-clamp-1">
+                    {item.title}
+                  </h4>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Lightbox Modal for Inspection */}
+        <AnimatePresence>
+          {lightboxFacility && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+              onClick={() => setLightboxFacility(null)}
+            >
+              <motion.div
+                initial={{ scale: 0.92, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.92, opacity: 0 }}
+                transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-slate-900 border border-slate-800 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl text-white relative flex flex-col"
+              >
+                <div className="relative max-h-[75vh] bg-black flex items-center justify-center">
+                  <img
+                    src={lightboxFacility.src}
+                    alt="OXY-DENTAL Clinic Facility"
+                    className="max-h-[75vh] w-auto max-w-full object-contain mx-auto"
+                  />
+                  <button
+                    onClick={() => setLightboxFacility(null)}
+                    aria-label="Close image preview"
+                    className="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-white hover:text-slate-950 text-white flex items-center justify-center transition-colors cursor-pointer border border-white/20 shadow-lg"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </section>
 
       {/* PREMIUM SERVICES */}
       <section className="py-24 bg-slate-950 text-white relative overflow-hidden">
-        
-        <div className="max-w-7xl mx-auto px-4 relative z-10">
-          <div className="flex flex-col md:flex-row justify-between md:items-end mb-12 lg:mb-16 gap-6 md:gap-8">
-            <div className="max-w-4xl">
-              <div className="flex items-center gap-4 mb-5 flex-wrap">
+        {/* Subtle background glow */}
+        <div className="absolute top-1/4 -left-48 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute bottom-10 right-0 w-96 h-96 bg-accent-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="flex flex-col md:flex-row justify-between md:items-end mb-10 lg:mb-14 gap-6 md:gap-8">
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-4 mb-4 flex-wrap">
                 <span className="h-0.5 w-12 bg-accent-400 shrink-0"></span>
-                <h4 className="text-xl sm:text-2xl font-extrabold tracking-[0.25em] uppercase text-accent-300 drop-shadow-md">
+                <h4 className="text-sm sm:text-base font-extrabold tracking-[0.25em] uppercase text-accent-300 drop-shadow-md">
                   OXY-DENTAL CLINIC SERVICES
                 </h4>
               </div>
@@ -337,27 +559,200 @@ const services = [
                 </span>
               </h2>
             </div>
-            <Link to="/services" className="shrink-0 inline-flex justify-center items-center bg-white/10 hover:bg-white text-white hover:text-slate-900 px-8 py-3.5 rounded-full font-medium transition-all w-full md:w-auto text-center border border-white/20 hover:border-white">
-              View All Services
-            </Link>
-          </div>
-          
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-            {services.map((service, idx) => (
-              <Link key={idx} to={service.link} className="shrink-0 w-[85vw] sm:w-[350px] lg:w-[300px] xl:w-[320px] snap-center md:snap-start group relative rounded-[2rem] overflow-hidden bg-slate-900 aspect-[4/5] block">
-                <img src={service.img} alt={service.title} className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity duration-500 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent"></div>
-                <div className="absolute inset-x-0 bottom-0 p-8 flex flex-col justify-end">
-                  <h3 className="text-2xl font-serif text-white mb-2 group-hover:-translate-y-2 transition-transform duration-300">{service.title}</h3>
-                  <p className="text-slate-300 text-sm opacity-0 group-hover:opacity-100 group-hover:-translate-y-2 transition-all duration-300 line-clamp-2">{service.desc}</p>
-                </div>
+
+            <div className="flex items-center gap-4 shrink-0">
+              <div className="hidden sm:flex items-center gap-2">
+                <button
+                  onClick={() => scrollServices('left')}
+                  aria-label="Scroll services left"
+                  className="w-11 h-11 rounded-full bg-white/10 hover:bg-white text-white hover:text-slate-950 border border-white/20 flex items-center justify-center transition-all duration-300 shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  onClick={() => scrollServices('right')}
+                  aria-label="Scroll services right"
+                  className="w-11 h-11 rounded-full bg-white/10 hover:bg-white text-white hover:text-slate-950 border border-white/20 flex items-center justify-center transition-all duration-300 shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+
+              <Link
+                to="/services"
+                className="inline-flex justify-center items-center bg-white/10 hover:bg-white text-white hover:text-slate-900 px-7 py-3 rounded-full font-medium transition-all text-center border border-white/20 hover:border-white shadow-sm hover:scale-[1.02]"
+              >
+                View All Services
               </Link>
+            </div>
+          </div>
+
+          {/* Swipe / Scroll Container with dynamic scale & zoom effect */}
+          <div
+            ref={servicesContainerRef}
+            onScroll={handleServicesScroll}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 pt-3 px-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] scroll-smooth"
+          >
+            {services.map((service, idx) => {
+              const isSelected = activeServiceIdx === idx;
+              return (
+                <Link
+                  key={idx}
+                  to={service.link}
+                  className={`service-card shrink-0 w-[84vw] sm:w-[330px] lg:w-[315px] xl:w-[330px] snap-center md:snap-start group relative rounded-[2.25rem] overflow-hidden bg-slate-900 aspect-[4/5] block transition-all duration-500 ease-out transform cursor-pointer ${
+                    isSelected
+                      ? 'scale-[1.02] sm:scale-[1.04] ring-2 ring-brand-400/90 shadow-2xl shadow-brand-500/20 -translate-y-1'
+                      : 'scale-95 sm:scale-100 opacity-90 hover:scale-[1.03] hover:opacity-100 hover:ring-2 hover:ring-brand-400/60 ring-1 ring-white/10'
+                  }`}
+                >
+                  {/* Zooming Background Image */}
+                  <div className="absolute inset-0 overflow-hidden">
+                    <img
+                      src={service.img}
+                      alt={service.title}
+                      loading="lazy"
+                      className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+                        isSelected
+                          ? 'scale-110 opacity-75 group-hover:scale-115'
+                          : 'scale-100 opacity-55 group-hover:scale-110 group-hover:opacity-75'
+                      }`}
+                    />
+                  </div>
+
+                  {/* Gradient Overlays */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
+
+                  {/* Top Badge: Clean Read Details link */}
+                  <div className="absolute top-5 right-5 z-10">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-900/70 backdrop-blur-md text-white border border-white/15 group-hover:bg-brand-600 transition-all shadow-sm">
+                      Read Details <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </span>
+                  </div>
+
+                  {/* Bottom Text Content */}
+                  <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8 flex flex-col justify-end z-10">
+                    <h3 className="text-2xl font-serif text-white mb-2.5 transition-transform duration-300 group-hover:-translate-y-1">
+                      {service.title}
+                    </h3>
+                    <p className="text-slate-300 text-sm leading-relaxed transition-all duration-300 line-clamp-2 group-hover:line-clamp-3">
+                      {service.desc}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Clean Pagination Dots (No redundant text) */}
+          <div className="flex items-center justify-center gap-2 mt-4 pt-2">
+            {services.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => scrollToService(idx)}
+                aria-label={`Jump to service ${idx + 1}`}
+                className={`transition-all duration-300 rounded-full cursor-pointer ${
+                  activeServiceIdx === idx
+                    ? 'w-8 h-2 bg-brand-400'
+                    : 'w-2 h-2 bg-white/20 hover:bg-white/50'
+                }`}
+              />
             ))}
           </div>
         </div>
       </section>
 
-      
+      {/* MEET THE DOCTOR SECTION (Clean, Unblocked, Essential Information Only) */}
+      <section className="py-20 lg:py-24 bg-gradient-to-b from-[#fbfbfb] via-white to-slate-50 border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-lg shadow-slate-100 p-8 sm:p-10 lg:p-12">
+            <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              
+              {/* Left Column: Doctor Portrait + Credentials in normal flow (NO overlapping badges) */}
+              <div className="lg:col-span-5 flex flex-col items-center">
+                <div className="w-full max-w-sm rounded-2xl overflow-hidden shadow-md border border-slate-100 bg-slate-100">
+                  <img
+                    src="/doc_new.jpeg"
+                    alt="Dr. Ntongsi Didier Joseph - Lead Dental Surgeon"
+                    className="w-full h-[380px] sm:h-[420px] object-cover object-[center_20%]"
+                  />
+                </div>
+                
+                {/* Clean Credentials directly below photo - never blocking text */}
+                <div className="w-full max-w-sm grid grid-cols-2 gap-3 mt-4">
+                  <div className="bg-slate-50 border border-slate-100 p-3.5 rounded-xl text-center">
+                    <span className="text-xs uppercase font-bold text-slate-400 block mb-0.5">Experience</span>
+                    <span className="text-sm font-extrabold text-slate-900">30+ Years Mastery</span>
+                  </div>
+                  <div className="bg-slate-50 border border-slate-100 p-3.5 rounded-xl text-center">
+                    <span className="text-xs uppercase font-bold text-slate-400 block mb-0.5">National Honor</span>
+                    <span className="text-xs font-bold text-slate-800 leading-tight block">Order of Merit</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Essential Important Information Only */}
+              <div className="lg:col-span-7 space-y-6">
+                <div>
+                  <span className="inline-block text-xs font-black uppercase tracking-[0.25em] text-brand-800 mb-2">
+                    Meet Your Doctor
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 leading-tight">
+                    Dr. Ntongsi Didier Joseph
+                  </h2>
+                  <p className="text-brand-700 font-medium text-base mt-1">
+                    Lead Dental Surgeon • Doctorate in Odontostomatology
+                  </p>
+                </div>
+
+                <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-light">
+                  Dr. Ntongsi Didier Joseph brings over thirty years of surgical and restorative dental experience to OXY-DENTAL CLINIC. Honored as a Commander of the Cameroon Order of Merit for humanitarian cleft lip and reconstructive surgery, he is known for his calm bedside manner, gentle touch, and commitment to pain-free treatments where you are always heard, informed, and respected.
+                </p>
+
+                {/* 3 Key Essential Points */}
+                <div className="space-y-3 pt-1">
+                  <div className="flex items-start gap-3">
+                    <div className="w-6 h-6 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</div>
+                    <p className="text-sm text-slate-700">
+                      <strong className="font-semibold text-slate-900">Gentle & Pain-Free:</strong> Empathetic, unhurried care tailored especially for anxious or nervous patients.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-6 h-6 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</div>
+                    <p className="text-sm text-slate-700">
+                      <strong className="font-semibold text-slate-900">Doctorate in Odontostomatology:</strong> Specialized clinical education in Volgograd, Russia (1991) and former Director of Hospital Stomatology Services.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-6 h-6 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</div>
+                    <p className="text-sm text-slate-700">
+                      <strong className="font-semibold text-slate-900">Trilingual Consultations:</strong> Fluent care provided in English, French, and Russian.
+                    </p>
+                  </div>
+                </div>
+
+                {/* CTAs */}
+                <div className="flex flex-wrap items-center gap-4 pt-3">
+                  <a
+                    href="#appointment-section"
+                    className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-800 to-brand-700 hover:from-brand-900 hover:to-brand-800 text-white px-7 py-3.5 rounded-full font-bold transition-all shadow-md shadow-brand-900/15 hover:scale-[1.02]"
+                  >
+                    <Calendar className="w-4 h-4" />
+                    Book an Appointment
+                  </a>
+                  <Link
+                    to="/doctor"
+                    className="inline-flex items-center justify-center gap-2 bg-slate-50 hover:bg-slate-100 text-slate-800 px-6 py-3.5 rounded-full font-bold transition-all border border-slate-200"
+                  >
+                    View Full Profile & Accolades
+                    <ArrowRight className="w-4 h-4 text-brand-700" />
+                  </Link>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* TESTIMONIALS SECTION */}
       <section className="py-24 bg-brand-50 relative overflow-hidden">
@@ -385,29 +780,39 @@ const services = [
                 <React.Fragment key={i}>
                   {[
                     {
-                      text: "The staff is so welcoming and the doctor is exceptional. Zero pain during my crown replacement.",
-                      author: "Ndi Che",
-                      service: "Crown Replacement"
+                      text: "I hadn't been to a dentist in years, but visiting OXY-DENTAL CLINIC changed everything. The staff was incredibly welcoming and gentle. Zero pain during my tooth extraction and restoration.",
+                      author: "Mrs Ngeh Mary",
+                      service: "Restoration & Care"
                     },
                     {
-                      text: "Transparent pricing and modern equipment you don't easily find around here. It was worth it.",
-                      author: "Aminatou Bello",
-                      service: "Invisalign & Whitening"
+                      text: "The best dental clinic I have visited. Transparent pricing, modern equipment, and highly skilled doctors. My root canal treatment was perfectly executed and absolutely comfortable.",
+                      author: "Mr Boma Hope",
+                      service: "Root Canal Treatment"
                     },
                     {
-                      text: "They got me in immediately and matched my natural tooth perfectly. Exceptional skill.",
-                      author: "Mbah Forchesan",
-                      service: "Emergency Dental & Bonding"
+                      text: "My children used to be terrified of dental checkups. Now they actually look forward to visiting the clinic. The staff is so gentle and explains everything with a warm smile.",
+                      author: "Mrs. Ngu Elizabeth",
+                      service: "Pediatric Care"
                     },
                     {
-                      text: "My kids used to be terrified of the dentist. Now they actually look forward to their visits!",
-                      author: "Sarah Ayuketah",
-                      service: "Pediatric Dentistry"
+                      text: "I got my dentures designed here, and they look and feel amazingly natural. Exceptional skill and dedicated patient follow-up. I highly recommend them to everyone.",
+                      author: "Mrs. Ngela Honourine",
+                      service: "Custom Dentures"
                     },
                     {
-                      text: "The whitening procedure was quick and the results were beyond my expectations. Highly recommended.",
-                      author: "Enow Oben",
-                      service: "Teeth Whitening"
+                      text: "Extremely clean and warm environment. The scaling and polishing was so thorough, and the advice on daily oral care was very helpful. My teeth have never felt better.",
+                      author: "Mrs Rose Mbah",
+                      service: "Scaling & Polishing"
+                    },
+                    {
+                      text: "Outstanding dental implant procedure. Their attention to sterile details and clinical excellence is world-class. The recovery was seamless, and the results are permanent and strong.",
+                      author: "Mr. Goufo Camille",
+                      service: "Dental Implants"
+                    },
+                    {
+                      text: "OXY-DENTAL CLINIC restored my smile with precision bonding. I was highly impressed by the state-of-the-art facility and the professional hospitality of the entire medical team.",
+                      author: "Mr. Yoyo Emmanuel",
+                      service: "Cosmetic Bonding"
                     }
                   ].map((review, idx) => (
                     <div key={`${i}-${idx}`} className="shrink-0 w-[350px] md:w-[450px] bg-white p-8 rounded-3xl shadow-xl shadow-brand-100/50 border border-slate-100 flex flex-col justify-between whitespace-normal">
@@ -728,7 +1133,7 @@ const services = [
 {/* FINAL CALL TO ACTION */}
       <section className="py-32 relative overflow-hidden flex items-center justify-center min-h-[60vh]">
         <div className="absolute inset-0 bg-slate-900">
-          <div className="absolute inset-0 bg-[url('/img6.jpg')] opacity-20 bg-cover bg-center"></div>
+          <div className="absolute inset-0 bg-[url('/photo_5794219424624611184_y.jpg')] opacity-20 bg-cover bg-center"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent"></div>
         </div>
         
