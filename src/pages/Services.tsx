@@ -409,9 +409,9 @@ export default function Services() {
   return (
     <div className="bg-[#fbfbfb] min-h-screen pb-24">
       {/* Hero */}
-      <div className="bg-slate-950 text-white py-24 md:py-32 px-4 overflow-hidden relative">
+      <div className="bg-slate-950 text-white py-24 md:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden relative">
         <div className="absolute inset-0 bg-[url('/img5.jpg')] opacity-10 bg-cover bg-center"></div>
-        <div className="max-w-7xl mx-auto text-center relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -585,7 +585,7 @@ export default function Services() {
                 {/* Booking & Questions Action CTA */}
                 <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <Link
-                    to="/contact"
+                    to="/contact#booking-form"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-800 to-brand-700 hover:from-brand-900 hover:to-brand-800 text-white px-8 py-3.5 rounded-full font-bold shadow-md shadow-brand-900/15 hover:scale-[1.02] transition-all text-center"
                   >
                     <Calendar className="w-4 h-4" />
@@ -616,7 +616,7 @@ export default function Services() {
           <p className="text-slate-600 mb-12 text-xl font-light relative z-10 max-w-2xl mx-auto leading-relaxed">
             Schedule a comprehensive appointment and our expert team will create a customized treatment plan built around your distinct goals.
           </p>
-          <Link to="/contact" className="relative z-10 inline-block bg-slate-900 text-white px-10 py-5 rounded-full text-lg font-medium hover:bg-gradient-to-r hover:from-brand-600 hover:to-accent-500 transition-all shadow-xl hover:-translate-y-1 hover:shadow-2xl">
+          <Link to="/contact#booking-form" className="relative z-10 inline-block bg-slate-900 text-white px-10 py-5 rounded-full text-lg font-medium hover:bg-gradient-to-r hover:from-brand-600 hover:to-accent-500 transition-all shadow-xl hover:-translate-y-1 hover:shadow-2xl">
             Book an Appointment
           </Link>
         </div>

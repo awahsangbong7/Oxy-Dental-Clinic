@@ -173,7 +173,7 @@ Thank you!`;
             
             </div>
             {/* Right Column: Sleek Inquiry Form */}
-            <div className="lg:col-span-6">
+            <div id="booking-form" className="lg:col-span-6 scroll-mt-28">
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}

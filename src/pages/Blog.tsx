@@ -349,15 +349,25 @@ export default function Blog() {
   return (
     <div className="min-h-screen bg-[#fbfbfb] pb-24 font-sans text-slate-800">
       {/* Editorial Header */}
-      <section className="relative pt-44 pb-28 md:pt-52 md:pb-36 bg-slate-950 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950"></div>
+      <section className="relative pt-48 pb-36 md:pt-56 md:pb-44 bg-slate-950 text-white overflow-hidden border-b border-slate-900 min-h-[480px] md:min-h-[560px] flex items-center justify-center">
+        {/* Blended Backdrop Image */}
+        <div className="absolute inset-0">
+          <img 
+            src="/blog_hero_backdrop.jpg" 
+            alt="Dental Knowledge & Blog Backdrop" 
+            className="w-full h-full object-cover opacity-35 object-center"
+            referrerPolicy="no-referrer"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-950/50 to-slate-950/95"></div>
+        </div>
         <div className="absolute top-0 right-0 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl -translate-y-1/2"></div>
         <div className="absolute -bottom-10 left-10 w-96 h-96 bg-accent-500/5 rounded-full blur-3xl"></div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center w-full">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
             className="max-w-3xl mx-auto"
           >
             {/* Breadcrumb */}
@@ -367,15 +377,15 @@ export default function Blog() {
               <span className="text-accent-400">Dental Blog</span>
             </div>
 
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs md:text-sm font-semibold uppercase text-accent-300 tracking-[0.25em] mb-4">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs md:text-sm font-semibold uppercase text-accent-300 tracking-[0.25em] mb-4 shadow-inner">
               <Sparkles className="w-4 h-4 text-accent-300" />
               Patient Education & Clinical Articles
             </span>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif text-white tracking-tight leading-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif text-white tracking-tight leading-tight drop-shadow-md">
               Oral Health Insights & <br />
               <span className="italic font-light text-accent-300">Expert Dental Guides</span>.
             </h1>
-            <p className="text-base sm:text-lg text-slate-300 mt-6 leading-relaxed font-light max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg md:text-xl text-slate-200 mt-6 leading-relaxed font-light max-w-2xl mx-auto drop-shadow-sm">
               Evidence-based guides on cosmetic smile design, dental implants, preventive oral habits, and advanced restorative treatments written by our clinical team.
             </p>
           </motion.div>
@@ -611,7 +621,7 @@ export default function Blog() {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
-                to="/contact"
+                to="/contact#booking-form"
                 className="w-full sm:w-auto bg-gradient-to-r from-brand-600 to-accent-500 hover:from-brand-700 hover:to-accent-600 text-white font-bold py-3.5 px-8 rounded-full text-sm transition-all shadow-lg hover:shadow-xl hover:scale-[1.02] flex items-center justify-center gap-2"
               >
                 <span>Book Appointment Today</span>
@@ -814,7 +824,7 @@ export default function Blog() {
                   </div>
                   <div className="flex items-center gap-3 w-full sm:w-auto">
                     <Link
-                      to="/contact"
+                      to="/contact#booking-form"
                       onClick={() => setReadingPost(null)}
                       className="w-full sm:w-auto bg-gradient-to-r from-brand-600 to-accent-500 hover:from-brand-700 text-white text-xs font-bold py-3 px-5 rounded-full text-center shadow transition-all shrink-0"
                     >

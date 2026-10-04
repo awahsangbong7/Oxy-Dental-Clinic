@@ -16,7 +16,10 @@ app.use(express.json());
 
 // Initialize GoogleGenAI on the server
 const getAiClient = () => {
-  const apiKey = process.env.GEMINI_API_KEY || 'AIzaSyDvBIYvilt7ccdO9-jGZ-C0Ql-InvvLYME';
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY environment variable is not configured.');
+  }
   return new GoogleGenAI({
     apiKey,
     httpOptions: {
@@ -53,7 +56,7 @@ app.post('/api/chat', async (req: Request, res: Response) => {
   try {
     const { messages, message } = req.body;
 
-    const apiKey = process.env.GEMINI_API_KEY || 'AIzaSyDvBIYvilt7ccdO9-jGZ-C0Ql-InvvLYME';
+    const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
       return res.json({
         reply: "Hello! I am Oxy. Our live AI connection is currently awaiting configuration. You can reach our clinic team directly by calling (+237) 677 617 610 or by booking an appointment through our website!"

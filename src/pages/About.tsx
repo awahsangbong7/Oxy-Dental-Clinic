@@ -298,7 +298,7 @@ export default function About() {
         <div className="max-w-3xl mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-black text-white">Ready to Meet Your New Dentist?</h2>
           <p className="text-brand-100 mt-4 text-lg">Schedule your complimentary appointment and experience the OXY-DENTAL CLINIC difference.</p>
-          <Link to="/contact">
+          <Link to="/contact#booking-form">
             <button className="inline-flex items-center justify-center gap-2 whitespace-nowrap py-2 mt-8 h-14 px-10 text-lg font-bold bg-white text-brand-900 hover:bg-brand-50 shadow-lg shadow-brand-900/20 transition-all duration-300 hover:scale-105 rounded-xl">
               Book Your Visit Today
             </button>

@@ -59,7 +59,7 @@ export default function FloatingWhatsApp() {
   };
 
   return (
-    <div ref={containerRef} className="fixed bottom-24 right-6 md:bottom-28 md:right-8 z-40 flex flex-col items-end">
+    <div ref={containerRef} className="fixed bottom-4 right-4 sm:bottom-24 sm:right-6 md:bottom-28 md:right-8 z-40 flex flex-col items-end">
       {/* WhatsApp Selection Popover Card */}
       <AnimatePresence>
         {isOpen && (
@@ -68,7 +68,7 @@ export default function FloatingWhatsApp() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 15 }}
             transition={{ type: "spring", damping: 25, stiffness: 350 }}
-            className="mb-4 w-[330px] sm:w-[360px] bg-white rounded-3xl shadow-2xl shadow-slate-900/25 border border-slate-100 overflow-hidden flex flex-col select-none"
+            className="mb-3 sm:mb-4 w-[calc(100vw-32px)] max-w-[340px] sm:max-w-[360px] bg-white rounded-3xl shadow-2xl shadow-slate-900/25 border border-slate-100 overflow-hidden flex flex-col select-none"
           >
             {/* Header with WhatsApp Brand styling */}
             <div className="bg-gradient-to-r from-[#075E54] via-[#128C7E] to-[#25D366] p-4 text-white relative">
@@ -142,7 +142,7 @@ export default function FloatingWhatsApp() {
       <motion.button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:bg-[#20bd5a] transition-all duration-300 flex items-center justify-center group cursor-pointer relative"
+        className="bg-[#25D366] text-white p-3.5 sm:p-4 rounded-full shadow-2xl hover:bg-[#20bd5a] transition-all duration-300 flex items-center justify-center group cursor-pointer relative"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         whileHover={{ scale: 1.08 }}

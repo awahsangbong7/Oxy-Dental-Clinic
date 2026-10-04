@@ -130,7 +130,7 @@ export default function ChatbotWidget() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end pointer-events-none">
+    <div className="fixed bottom-4 left-4 sm:bottom-6 sm:right-6 sm:left-auto md:bottom-8 md:right-8 z-40 flex flex-col items-start sm:items-end pointer-events-none">
       {/* Chat Window */}
       <AnimatePresence>
         {isOpen && (
@@ -139,7 +139,7 @@ export default function ChatbotWidget() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-            className="pointer-events-auto mb-4 w-[330px] sm:w-[380px] h-[500px] sm:h-[540px] bg-white rounded-3xl shadow-2xl shadow-slate-900/25 border border-slate-200/80 flex flex-col overflow-hidden select-none"
+            className="pointer-events-auto mb-3 sm:mb-4 w-[calc(100vw-32px)] max-w-[340px] sm:max-w-[380px] h-[480px] sm:h-[540px] max-h-[80vh] bg-white rounded-3xl shadow-2xl shadow-slate-900/25 border border-slate-200/80 flex flex-col overflow-hidden select-none"
           >
             {/* Clean Header - No green dots */}
             <div className="bg-slate-900 text-white p-4 relative shrink-0 border-b border-slate-800">
@@ -286,7 +286,7 @@ export default function ChatbotWidget() {
       <motion.button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="pointer-events-auto bg-slate-900 hover:bg-brand-800 text-white p-4 rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center group cursor-pointer relative border border-slate-800"
+        className="pointer-events-auto bg-slate-900 hover:bg-brand-800 text-white p-3.5 sm:p-4 rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center group cursor-pointer relative border border-slate-800"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         whileHover={{ scale: 1.08 }}

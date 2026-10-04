@@ -4,7 +4,7 @@ import { Phone, Mail, MapPin, Facebook, Instagram } from 'lucide-react';
 export default function Footer() {
   return (
     <footer className="bg-slate-950 text-slate-300 pt-16 pb-8 border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
         {/* Brand */}
         <div className="flex flex-col gap-4">
           <Link to="/" className="flex items-center gap-2 group">
@@ -65,7 +65,19 @@ export default function Footer() {
             <li><Link to="/services" className="hover:text-brand-400 transition-colors">Teeth Whitening</Link></li>
             <li><Link to="/services" className="hover:text-brand-400 transition-colors">Dental Implants</Link></li>
             <li><Link to="/services" className="hover:text-brand-400 transition-colors">Invisalign & Braces</Link></li>
-            <li><Link to="/contact" className="text-brand-400 hover:text-white font-medium transition-colors">Book Appointment</Link></li>
+            <li>
+              <Link
+                to="/contact#booking-form"
+                onClick={() => {
+                  setTimeout(() => {
+                    document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }, 100);
+                }}
+                className="text-brand-400 hover:text-white font-medium transition-colors"
+              >
+                Book Appointment
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -101,7 +113,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 border-t border-slate-800 pt-8 mt-4 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800 pt-8 mt-4 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
         <p>© {new Date().getFullYear()} OXY-DENTAL CLINIC. All rights reserved.</p>
         <div className="flex gap-4">
           <Link to="/privacy" className="hover:text-slate-300">Privacy Policy</Link>

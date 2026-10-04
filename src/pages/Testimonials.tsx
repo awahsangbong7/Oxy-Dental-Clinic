@@ -67,24 +67,42 @@ export default function Testimonials() {
   return (
     <div className="min-h-screen bg-white pb-24">
       {/* Hero Section */}
-      <section className="relative py-20 md:py-32 bg-gradient-to-br from-brand-50 to-brand-50 overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-200 rounded-full blur-3xl opacity-30 -translate-y-1/2 translate-x-1/2"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <section className="relative pt-48 pb-36 md:pt-56 md:pb-44 bg-slate-950 text-white overflow-hidden border-b border-slate-900 min-h-[480px] md:min-h-[560px] flex items-center justify-center">
+        {/* Blended Backdrop Image */}
+        <div className="absolute inset-0">
+          <img 
+            src="/testimonials_hero_backdrop.jpg" 
+            alt="Patient Experiences Backdrop" 
+            className="w-full h-full object-cover opacity-35 object-center"
+            referrerPolicy="no-referrer"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-950/50 to-slate-950/95"></div>
+        </div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl -translate-y-1/2"></div>
+        <div className="absolute -bottom-10 left-10 w-96 h-96 bg-accent-500/5 rounded-full blur-3xl"></div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center w-full">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
             className="max-w-3xl mx-auto"
           >
-            <span className="text-sm font-black uppercase text-brand-800 tracking-widest">Testimonials</span>
-            <h1 className="text-4xl md:text-6xl font-black text-slate-900 mt-4">What Our Patients Say</h1>
-            <p className="text-xl text-slate-600 mt-6 leading-relaxed">
-              Read what our patients have to say about their journey to a healthier, brighter smile at OXY-DENTAL CLINIC.
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs md:text-sm font-semibold uppercase text-accent-300 tracking-[0.25em] mb-6 shadow-inner">
+              Patient Testimonials
+            </span>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif text-white tracking-tight leading-tight mb-6 drop-shadow-md">
+              What Our Patients <br />
+              <span className="italic font-light text-accent-300">Have to Say.</span>
+            </h1>
+            <p className="text-base sm:text-lg md:text-xl text-slate-200 font-light leading-relaxed max-w-2xl mx-auto drop-shadow-sm">
+              Read authentic stories and experiences from individuals and families who trust OXY-DENTAL CLINIC for their oral healthcare.
             </p>
           </motion.div>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 py-16 md:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
         {/* Stats */}
         <div className="flex flex-wrap justify-center gap-12 mb-20">
           <div className="text-center">

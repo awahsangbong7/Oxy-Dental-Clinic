@@ -242,7 +242,7 @@ Thank you!`;
   return (
     <div className="flex flex-col w-full bg-[#fbfbfb]">
       {/* HERO SECTION */}
-      <section className="relative min-h-[90vh] lg:min-h-screen flex items-center justify-center pt-20 pb-20 overflow-hidden">
+      <section className="relative min-h-[85vh] sm:min-h-[90vh] lg:min-h-screen flex items-center justify-center pt-10 pb-16 sm:pt-20 sm:pb-20 overflow-hidden">
         {/* Background Video */}
         <div className="absolute inset-0 z-0">
           <video 
@@ -259,22 +259,22 @@ Thank you!`;
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent"></div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 relative z-10 flex flex-col items-center text-center w-full mt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center w-full mt-4 sm:mt-10 md:mt-16">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md text-white text-xs md:text-sm font-semibold tracking-widest uppercase mb-8"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md text-white text-[10px] sm:text-xs md:text-sm font-semibold tracking-widest uppercase mb-6 sm:mb-8"
           >
-            <Star className="w-4 h-4 fill-brand-400 text-brand-400" /> Premium Cosmetic Dentistry
+            <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-brand-400 text-brand-400" /> Premium Cosmetic Dentistry
           </motion.div>
           
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] leading-[1.1] text-white mb-6 tracking-tight font-serif max-w-4xl drop-shadow-lg"
+            className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] leading-[1.15] sm:leading-[1.1] text-white mb-4 sm:mb-6 tracking-tight font-serif max-w-4xl drop-shadow-lg"
           >
-            Experience Comprehensive <br className="hidden md:block"/>
+            Experience Comprehensive <br className="hidden sm:block"/>
             <span className="text-brand-300 italic font-medium">Care at OXY-DENTAL</span>
           </motion.h1>
           
@@ -282,7 +282,7 @@ Thank you!`;
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-lg md:text-xl text-slate-200 mb-10 leading-relaxed font-light max-w-2xl drop-shadow-md"
+            className="text-sm sm:text-base md:text-xl text-slate-200 mb-8 sm:mb-10 leading-relaxed font-light max-w-2xl drop-shadow-md px-1 sm:px-0"
           >
             From smile makeovers to everyday oral wellness, OXY-DENTAL CLINIC delivers luxury dental care with precision technology, calm comfort, and a refined patient experience in Bamenda, Cameroon.
           </motion.p>
@@ -291,13 +291,13 @@ Thank you!`;
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-5"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-5 w-full sm:w-auto px-4 sm:px-0 max-w-md sm:max-w-none"
           >
-            <Link to="/contact" className="inline-flex justify-center items-center gap-2 bg-brand-600 text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-brand-500 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 border border-brand-500">
+            <Link to="/contact#booking-form" className="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-brand-600 text-white px-7 py-3.5 sm:px-8 sm:py-4 rounded-full text-base sm:text-lg font-bold hover:bg-brand-500 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 border border-brand-500">
               Book Appointment
             </Link>
-            <Link to="/services" className="inline-flex justify-center items-center gap-2 bg-white/10 backdrop-blur-md text-white border border-white/30 px-8 py-4 rounded-full text-lg font-bold hover:bg-white/20 transition-all hover:-translate-y-1">
-              Our Services <ArrowRight className="w-5 h-5 text-brand-300" />
+            <Link to="/services" className="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-white/10 backdrop-blur-md text-white border border-white/30 px-7 py-3.5 sm:px-8 sm:py-4 rounded-full text-base sm:text-lg font-bold hover:bg-white/20 transition-all hover:-translate-y-1">
+              Our Services <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-brand-300" />
             </Link>
           </motion.div>
         </div>
@@ -330,25 +330,25 @@ Thank you!`;
       </section>
 
       {/* WHY US / EXPERTISE */}
-      <section className="py-24 bg-[#fbfbfb]">
-        <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-20 items-center">
-          <div className="order-2 lg:order-1 grid grid-cols-2 gap-6 items-start">
-            <div className="overflow-hidden rounded-[2.5rem] rounded-tr-none shadow-lg border border-slate-200/60">
+      <section className="py-24 bg-[#fbfbfb] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="order-2 lg:order-1 lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-6 items-center py-4">
+            <div className="overflow-hidden rounded-[2.25rem] sm:rounded-[3rem] shadow-2xl border-4 border-white -rotate-3 hover:rotate-0 transition-all duration-500 ease-out">
               <img 
                 src="/photo_5794219424624611184_y.jpg" 
                 alt="Modern Digital Dental Operatory Unit" 
-                className="w-full h-80 md:h-[460px] object-cover hover:scale-105 transition-transform duration-700 ease-out block" 
+                className="w-full h-96 sm:h-[480px] md:h-[540px] object-cover hover:scale-105 transition-transform duration-700 ease-out block" 
               />
             </div>
-            <div className="overflow-hidden rounded-[2.5rem] rounded-bl-none shadow-2xl mt-8 md:mt-12 border border-slate-200/60">
+            <div className="overflow-hidden rounded-[2.25rem] sm:rounded-[3rem] shadow-2xl border-4 border-white rotate-2 hover:rotate-0 transition-all duration-500 ease-out mt-8 sm:mt-12">
               <img 
                 src="/photo_5794219424624611174_y.jpg" 
                 alt="Specialist Dental Care & Treatment in Session" 
-                className="w-full h-[360px] md:h-[500px] object-cover hover:scale-105 transition-transform duration-700 ease-out block" 
+                className="w-full h-[420px] sm:h-[520px] md:h-[580px] object-cover hover:scale-105 transition-transform duration-700 ease-out block" 
               />
             </div>
           </div>
-          <div className="order-1 lg:order-2">
+          <div className="order-1 lg:order-2 lg:col-span-5">
             <h4 className="text-brand-600 font-bold tracking-[0.2em] uppercase text-sm mb-4">Our Philosophy</h4>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-slate-900 mb-8 leading-tight tracking-tight">
               Elevating standard care <br/>
@@ -390,23 +390,21 @@ Thank you!`;
 
 
       {/* GALLERY SLIDER SECTION / VISIT THE CLINIC */}
-      <section className="py-20 md:py-24 bg-white overflow-hidden border-t border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Column: Headline, Badge, Location & Intro */}
-            <div className="lg:col-span-6 space-y-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-xs sm:text-sm font-semibold uppercase text-brand-800 tracking-[0.2em]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse"></span>
-                  Inside Our Clinic
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-50 px-3 py-1 rounded-full border border-slate-100">
+      <section className="py-20 md:py-28 bg-white overflow-hidden border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Left Column: Headline, Location & Editorial Pillars */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-brand-700">
+                <span>Inside Our Clinic</span>
+                <span className="text-slate-300">•</span>
+                <span className="inline-flex items-center gap-1.5 text-slate-500 font-medium normal-case tracking-normal">
                   <MapPin className="w-3.5 h-3.5 text-brand-600" />
                   Bamenda, Cameroon
                 </span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-slate-900 tracking-tight leading-[1.15]">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-slate-900 tracking-tight leading-[1.12]">
                 Where Comfort Meets <br />
                 <span className="italic font-light text-brand-700">Our Modern Facility</span>
               </h2>
@@ -414,64 +412,65 @@ Thank you!`;
               <p className="text-slate-600 font-light text-base sm:text-lg leading-relaxed max-w-xl">
                 A serene, anxiety-free clinic environment equipped with advanced digital dental consoles, hospital-grade autoclave sterilization, and patient-first comfort in Bamenda.
               </p>
-            </div>
 
-            {/* Right Column: 3 Structured Facility Highlight Cards */}
-            <div className="lg:col-span-6">
-              <div className="grid sm:grid-cols-3 gap-3.5">
-                <div className="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl hover:bg-white hover:border-brand-300 hover:shadow-md transition-all group">
-                  <div className="w-9 h-9 rounded-xl bg-brand-100/70 text-brand-800 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                    <ShieldCheck className="w-5 h-5" />
+              {/* Editorial Feature Rows (RelaxationDDS-inspired clean horizontal list) */}
+              <div className="pt-2 divide-y divide-slate-200/80 border-y border-slate-200/80">
+                <div className="py-4 flex items-center gap-5">
+                  <div className="w-12 h-12 rounded-2xl border-2 border-brand-200 text-brand-700 flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-6 h-6" />
                   </div>
-                  <h4 className="font-bold text-slate-900 text-sm mb-1">Hospital-Grade Sterilization</h4>
-                  <p className="text-xs text-slate-500 font-light leading-relaxed">
-                    Class-B autoclave infection control & sterile operatory barrier protocols.
-                  </p>
+                  <div>
+                    <h4 className="font-serif text-xl sm:text-2xl text-slate-900 leading-snug">Hospital-Grade Sterilization</h4>
+                    <p className="text-sm text-slate-500 font-light">Class-B autoclave infection control & sterile operatory barrier protocols.</p>
+                  </div>
                 </div>
 
-                <div className="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl hover:bg-white hover:border-brand-300 hover:shadow-md transition-all group">
-                  <div className="w-9 h-9 rounded-xl bg-accent-100/70 text-accent-700 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                    <Sparkles className="w-5 h-5" />
+                <div className="py-4 flex items-center gap-5">
+                  <div className="w-12 h-12 rounded-2xl border-2 border-brand-200 text-brand-700 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-6 h-6" />
                   </div>
-                  <h4 className="font-bold text-slate-900 text-sm mb-1">Digital Operatory Suites</h4>
-                  <p className="text-xs text-slate-500 font-light leading-relaxed">
-                    Ergonomic BlueSun chair units with digital monitors & LED curing lamps.
-                  </p>
+                  <div>
+                    <h4 className="font-serif text-xl sm:text-2xl text-slate-900 leading-snug">Digital Operatory Suites</h4>
+                    <p className="text-sm text-slate-500 font-light">Ergonomic BlueSun chair units with digital monitors & LED curing lamps.</p>
+                  </div>
                 </div>
 
-                <div className="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl hover:bg-white hover:border-brand-300 hover:shadow-md transition-all group">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-100/70 text-emerald-800 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                    <Clock className="w-5 h-5" />
+                <div className="py-4 flex items-center gap-5">
+                  <div className="w-12 h-12 rounded-2xl border-2 border-brand-200 text-brand-700 flex items-center justify-center shrink-0">
+                    <Clock className="w-6 h-6" />
                   </div>
-                  <h4 className="font-bold text-slate-900 text-sm mb-1">Relaxed & Anxiety-Free</h4>
-                  <p className="text-xs text-slate-500 font-light leading-relaxed">
-                    Unhurried, calming atmosphere designed to put nervous patients at ease.
-                  </p>
+                  <div>
+                    <h4 className="font-serif text-xl sm:text-2xl text-slate-900 leading-snug">Relaxed & Anxiety-Free</h4>
+                    <p className="text-sm text-slate-500 font-light">Unhurried, calming atmosphere designed to put nervous patients at ease.</p>
+                  </div>
                 </div>
               </div>
+            </div>
 
-              {/* Bottom interactive cues */}
-              <div className="flex items-center justify-between mt-4 px-1 text-xs text-slate-400">
-                <span className="flex items-center gap-1.5 font-medium text-slate-500">
-                  <ZoomIn className="w-3.5 h-3.5 text-brand-600" />
-                  Tap any photo below to inspect operatory specs
-                </span>
-                <span className="hidden sm:inline-block text-slate-400">
-                  Hover carousel to pause
-                </span>
+            {/* Right Column: Bent / Tilted Signature Clinic Image (RelaxationDDS style) */}
+            <div className="lg:col-span-6 flex justify-center lg:justify-end py-6 px-4 sm:px-8">
+              <div
+                onClick={() => setLightboxFacility(insideClinicImages[4])}
+                className="relative w-full max-w-lg aspect-[1/1.08] rounded-[2.5rem] sm:rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white -rotate-6 hover:rotate-0 transition-all duration-500 ease-out cursor-pointer group"
+              >
+                <img
+                  src="/photo_5794219424624611183_y.jpg"
+                  alt="OXY-DENTAL Precision Examination Suite"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
               </div>
             </div>
           </div>
         </div>
 
         {/* Seamless Infinite Auto-Sliding Marquee to the Left */}
-        <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)] py-2">
-          <div className="flex w-max gap-6 will-change-transform animate-marquee-slow hover:[animation-play-state:paused]">
+        <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)] py-6">
+          <div className="flex w-max gap-8 will-change-transform animate-marquee-slow hover:[animation-play-state:paused]">
             {[...insideClinicImages, ...insideClinicImages].map((item, idx) => (
               <div
                 key={`${item.src}-${idx}`}
                 onClick={() => setLightboxFacility(item)}
-                className="shrink-0 w-[280px] sm:w-[360px] md:w-[420px] aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/80 bg-slate-100 group cursor-pointer relative transition-all duration-300 hover:-translate-y-1"
+                className="shrink-0 w-[280px] sm:w-[360px] md:w-[420px] aspect-[4/3] rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden shadow-md hover:shadow-xl border border-slate-200/80 bg-slate-100 group cursor-pointer relative transition-all duration-300 hover:-translate-y-1"
               >
                 <img
                   src={item.src}
@@ -479,21 +478,6 @@ Thank you!`;
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
-
-                {/* Subtle Hover Gradient & Info Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 text-white">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-brand-300 bg-white/10 px-2.5 py-0.5 rounded-full backdrop-blur-md">
-                      {item.tag}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs text-white/80 bg-slate-900/60 px-2.5 py-0.5 rounded-full">
-                      <ZoomIn className="w-3 h-3" /> Enlarge
-                    </span>
-                  </div>
-                  <h4 className="text-sm sm:text-base font-bold leading-tight text-white line-clamp-1">
-                    {item.title}
-                  </h4>
-                </div>
               </div>
             ))}
           </div>
@@ -732,13 +716,13 @@ Thank you!`;
 
                 {/* CTAs */}
                 <div className="flex flex-wrap items-center gap-4 pt-3">
-                  <a
-                    href="#appointment-section"
+                  <Link
+                    to="/contact#booking-form"
                     className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-800 to-brand-700 hover:from-brand-900 hover:to-brand-800 text-white px-7 py-3.5 rounded-full font-bold transition-all shadow-md shadow-brand-900/15 hover:scale-[1.02]"
                   >
                     <Calendar className="w-4 h-4" />
                     Book an Appointment
-                  </a>
+                  </Link>
                   <Link
                     to="/doctor"
                     className="inline-flex items-center justify-center gap-2 bg-slate-50 hover:bg-slate-100 text-slate-800 px-6 py-3.5 rounded-full font-bold transition-all border border-slate-200"
@@ -1158,7 +1142,7 @@ Thank you!`;
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <Link to="/contact" className="w-full sm:w-auto bg-accent-500 text-brand-900 px-8 py-4 rounded-full text-lg font-bold hover:bg-white hover:-translate-y-1 transition-all shadow-xl shadow-accent-500/20">
+            <Link to="/contact#booking-form" className="w-full sm:w-auto bg-accent-500 text-brand-900 px-8 py-4 rounded-full text-lg font-bold hover:bg-white hover:-translate-y-1 transition-all shadow-xl shadow-accent-500/20">
               Book Appointment Now
             </Link>
             <span className="text-slate-400 font-serif italic hidden sm:block">or</span>
