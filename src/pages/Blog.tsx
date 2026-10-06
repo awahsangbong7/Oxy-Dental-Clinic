@@ -1,7 +1,7 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Calendar, ArrowRight, Search, Clock, ChevronRight, X, Sparkles, BookOpen, Mail, Phone, CheckCircle2, ShieldCheck, HeartPulse } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 
 export interface BlogPost {
   id: number;
@@ -144,7 +144,7 @@ export const blogPosts: BlogPost[] = [
     authorTitle: 'Lead Dental Surgeon & Restorative Specialist',
     category: 'Restorative & Implants',
     readTime: '6 min read',
-    img: '/blog/full_mouth_rehab.webp',
+    img: '/blog/black_rehab_patient.jpg',
     content: {
       intro: 'Full Mouth Rehabilitation is an advanced, multi-disciplinary dental process used to correct a severely worn or compromised dentition. Usually, severe tooth wear is caused by natural aging, chronic clenching and grinding (bruxism), or severe acid erosion from dietary acids or gastroesophageal reflux. The teeth become short, worn down, discolored, and flat, often compromising chewing function and facial aesthetics.',
       sections: [
@@ -188,7 +188,7 @@ export const blogPosts: BlogPost[] = [
     authorTitle: 'Lead Dental Surgeon & Dental Sleep Clinician',
     category: 'Specialized Care',
     readTime: '7 min read',
-    img: '/blog/sleep_apnea.webp',
+    img: '/blog/black_sleep_apnea.jpg',
     content: {
       intro: 'Sleep Apnea, specifically Obstructive Sleep Apnea (OSA), is a serious and potentially life-threatening medical condition. It occurs during sleep when the soft tissues in the throat or the base of the tongue relax excessively and collapse backwards into the airway, shutting off the oxygen supply to the brain and heart multiple times each hour.',
       sections: [
@@ -233,7 +233,7 @@ export const blogPosts: BlogPost[] = [
     authorTitle: 'Lead Dental Surgeon & Aesthetic Specialist',
     category: 'Cosmetic Dentistry',
     readTime: '6 min read',
-    img: '/blog/veneer_procedure.webp',
+    img: '/blog/black_veneer_shade.jpg',
     content: {
       intro: 'Porcelain veneers are ultra-thin, custom-crafted ceramic shells designed to correct minor crowding, stubborn discoloration, chipping, cracking, and irregular gaps, primarily on the front visible teeth. It is one of the most conservative, elegant restorations in modern aesthetic dentistry, requiring only minimal preparation of the natural tooth enamel.',
       sections: [
@@ -284,7 +284,7 @@ export const blogPosts: BlogPost[] = [
     authorTitle: 'Lead Dental Surgeon & Aesthetic Specialist',
     category: 'Cosmetic Dentistry',
     readTime: '5 min read',
-    img: '/blog/zoom_whitening.webp',
+    img: '/blog/black_zoom_whitening.jpg',
     content: {
       intro: 'Philips Zoom Whitening is an amazing, clinically proven in-office teeth whitening process. It requires only an hour to an hour and a half to complete, and the visual results are immediate and dramatic. Clinically, we routinely see patients brighten their smiles by multiple shades in a single comfortable visit.',
       sections: [
@@ -321,12 +321,23 @@ export const blogPosts: BlogPost[] = [
 ];
 
 export default function Blog() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [readingPost, setReadingPost] = useState<BlogPost | null>(null);
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [isSubscribing, setIsSubscribing] = useState(false);
   const [emailInput, setEmailInput] = useState('');
+
+  useEffect(() => {
+    const articleSlug = searchParams.get('article');
+    if (articleSlug) {
+      const matched = blogPosts.find((p) => p.slug === articleSlug);
+      if (matched) {
+        setReadingPost(matched);
+      }
+    }
+  }, [searchParams]);
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -397,10 +408,10 @@ export default function Blog() {
           <img 
             src="/blog_hero_backdrop.jpg" 
             alt="Dental Knowledge & Blog Backdrop" 
-            className="w-full h-full object-cover opacity-35 object-center"
+            className="w-full h-full object-cover opacity-75 object-center"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-950/50 to-slate-950/95"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/30 to-slate-950/70"></div>
         </div>
         <div className="absolute top-0 right-0 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl -translate-y-1/2"></div>
         <div className="absolute -bottom-10 left-10 w-96 h-96 bg-accent-500/5 rounded-full blur-3xl"></div>
@@ -419,9 +430,9 @@ export default function Blog() {
               <span className="text-accent-400">Dental Blog</span>
             </div>
 
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs md:text-sm font-semibold uppercase text-accent-300 tracking-[0.25em] mb-4 shadow-inner">
-              <Sparkles className="w-4 h-4 text-accent-300" />
-              Patient Education & Clinical Articles
+            <span className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-slate-900/90 text-white border border-white/30 backdrop-blur-md text-xs sm:text-sm font-bold uppercase tracking-[0.2em] mb-4 shadow-2xl">
+              <Sparkles className="w-4 h-4 text-accent-400 shrink-0" />
+              <span className="text-white font-bold drop-shadow-md">Patient Education & Clinical Articles</span>
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif text-white tracking-tight leading-tight drop-shadow-md">
               Oral Health Insights & <br />

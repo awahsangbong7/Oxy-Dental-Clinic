@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Clock, ShieldCheck, Sparkles, X, Calendar, Phone } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface ServiceItem {
   id: string;
@@ -20,6 +21,8 @@ interface ServiceItem {
 export default function Services() {
   const { hash } = useLocation();
   const [activeModalService, setActiveModalService] = useState<ServiceItem | null>(null);
+  const { language, t } = useLanguage();
+  const isFr = language === 'fr';
 
   const generalDentistry: ServiceItem[] = [
     {
@@ -360,9 +363,9 @@ export default function Services() {
                     <img
                       src={service.img}
                       alt={service.title}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-100"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
                     <div className="absolute top-4 right-4">
                       <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-slate-800 shadow-sm">
                         {service.category}
@@ -409,31 +412,41 @@ export default function Services() {
   return (
     <div className="bg-[#fbfbfb] min-h-screen pb-24">
       {/* Hero */}
-      <div className="bg-slate-950 text-white py-24 md:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden relative">
-        <div className="absolute inset-0 bg-[url('/img5.jpg')] opacity-10 bg-cover bg-center"></div>
+      <div className="bg-slate-950 text-white pt-48 pb-36 md:pt-56 md:pb-44 px-4 sm:px-6 lg:px-8 overflow-hidden relative min-h-[480px] md:min-h-[560px] flex items-center justify-center border-b border-slate-900">
+        <div className="absolute inset-0">
+          <img
+            src="/services_hero_backdrop.jpg"
+            alt="OXY-DENTAL Clinical Treatment Backdrop"
+            className="w-full h-full object-cover opacity-75 object-center"
+            referrerPolicy="no-referrer"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/45 to-slate-950/80"></div>
+        </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-brand-300 text-xs font-bold uppercase tracking-widest mb-6 border border-white/15"
+            className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-slate-900/90 text-white border border-white/30 backdrop-blur-md text-xs sm:text-sm font-bold uppercase tracking-[0.2em] mb-6 shadow-2xl"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            Clinical Excellence & Gentle Care
+            <Sparkles className="w-4 h-4 text-accent-400 shrink-0" />
+            <span className="text-white font-bold drop-shadow-md">
+              {t('services_hero_badge', 'Clinical Excellence & Gentle Care')}
+            </span>
           </motion.div>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif mb-6 tracking-tight"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif mb-6 tracking-tight text-white drop-shadow-lg"
           >
-            Dental Care Designed for Every Smile
+            {t('services_hero_title', 'Dental Care Designed for Every Smile')}
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-slate-300 text-lg md:text-2xl max-w-3xl mx-auto font-light leading-relaxed"
+            className="text-slate-200 text-lg md:text-2xl max-w-3xl mx-auto font-light leading-relaxed drop-shadow-md"
           >
-            Click on any treatment below to read full procedure details, what to expect, and care guidelines.
+            {t('services_hero_sub', 'Click on any treatment below to read full procedure details, what to expect, and care guidelines.')}
           </motion.p>
         </div>
       </div>
