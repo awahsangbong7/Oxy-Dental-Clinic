@@ -41,7 +41,7 @@ export default function Navbar() {
   return (
     <>
       {/* Top Bar for Urgent/Contact info */}
-      <div className="bg-slate-950 text-slate-200 text-xs sm:text-sm py-1.5 sm:py-2 px-4 sm:px-6 lg:px-8 border-b border-white/5">
+      <div className="bg-slate-950 text-slate-200 text-xs sm:text-sm py-1.5 sm:py-2 px-3 sm:px-4 border-b border-white/5">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
           {/* Mobile view */}
           <div className="flex items-center gap-2 text-xs sm:hidden">
@@ -76,15 +76,19 @@ export default function Navbar() {
       </div>
 
       {/* Main Navbar */}
-      <nav className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-2.5 sm:py-3' : 'bg-white py-3 sm:py-5'}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group min-w-0">
+      <nav className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-2 sm:py-3' : 'bg-white py-2.5 sm:py-4'}`}>
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 flex justify-between items-center">
+          {/* Logo & Clinic Branding - Clean stacked layout that never truncates */}
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center relative transition-all duration-500 group-hover:scale-105 shrink-0">
               <img src="/logo.png" alt="OXY-DENTAL CLINIC Logo" className="w-full h-full object-contain" />
             </div>
-            <div className="flex flex-col min-w-0">
-              <span className="font-serif text-base sm:text-2xl font-bold text-slate-900 tracking-tight transition-colors group-hover:text-brand-600 truncate leading-tight">
-                OXY-DENTAL <span className="text-brand-600 transition-colors group-hover:text-accent-500">CLINIC</span>
+            <div className="flex flex-col justify-center">
+              <span className="font-serif text-base sm:text-2xl font-bold text-slate-900 tracking-tight leading-none group-hover:text-brand-600 transition-colors">
+                OXY-DENTAL
+              </span>
+              <span className="text-[9px] sm:text-xs font-black uppercase tracking-[0.22em] text-brand-600 leading-none mt-1">
+                CLINIC
               </span>
             </div>
           </Link>
@@ -156,22 +160,22 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Mobile Right Controls: Click-to-Call Link + Hamburger Menu Toggle */}
+          {/* Mobile Right Controls: Circular Phone Button + Hamburger Menu */}
           <div className="flex items-center gap-2 lg:hidden">
-            {/* Elegant Mobile Call Button */}
+            {/* Quick Call Circular Icon Button */}
             <button
               type="button"
               onClick={() => setIsCallModalOpen(true)}
-              className="flex items-center gap-1.5 bg-brand-50 hover:bg-brand-100 text-brand-900 border border-brand-200/90 active:scale-95 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs"
-              aria-label="Call clinic numbers"
+              className="w-10 h-10 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200/90 active:scale-90 flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+              aria-label="Call clinic lines"
+              title="Call clinic"
             >
-              <Phone className="w-3.5 h-3.5 text-brand-700" />
-              <span>Call Us</span>
+              <Phone className="w-4 h-4 text-brand-700" />
             </button>
 
             {/* Mobile Menu Toggle */}
             <button 
-              className="text-slate-700 p-2 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer active:scale-95"
+              className="w-10 h-10 rounded-xl hover:bg-slate-100 text-slate-800 flex items-center justify-center transition-colors cursor-pointer active:scale-90"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
             >

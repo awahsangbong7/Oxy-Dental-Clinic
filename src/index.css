@@ -38,7 +38,7 @@ h1, h2, h3, h4, h5, h6 {
   100% { transform: translateX(-50%); }
 }
 .animate-marquee {
-  animation: marquee 65s linear infinite;
+  animation: marquee 26s linear infinite;
 }
 .animate-marquee:hover {
   animation-play-state: paused;
@@ -49,7 +49,7 @@ h1, h2, h3, h4, h5, h6 {
   100% { transform: translateX(-50%); }
 }
 .animate-marquee-slow {
-  animation: marqueeSlow 95s linear infinite;
+  animation: marqueeSlow 35s linear infinite;
 }
 .animate-marquee-slow:hover {
   animation-play-state: paused;

@@ -180,6 +180,8 @@ export default function Gallery() {
                       <img 
                         src={item.singleImage} 
                         alt="" 
+                        loading="lazy"
+                        decoding="async"
                         aria-hidden="true" 
                         className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-125 pointer-events-none" 
                       />
@@ -187,6 +189,8 @@ export default function Gallery() {
                       <img 
                         src={item.singleImage} 
                         alt={item.title} 
+                        loading="lazy"
+                        decoding="async"
                         className="relative z-10 w-full h-full object-contain p-1.5 transition-transform duration-500 group-hover/card-img:scale-[1.02]" 
                         referrerPolicy="no-referrer" 
                       />

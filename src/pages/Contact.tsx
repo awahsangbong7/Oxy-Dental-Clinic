@@ -21,10 +21,21 @@ export default function Contact() {
     phone: '',
     service: 'Dental Checkups',
     preferredDate: '',
-    preferredTime: 'Morning (8:30 AM - 12:00 PM)',
+    preferredTime: '09:00',
     message: '',
     method: 'whatsapp'
   });
+
+  const formatTimeDisplay = (timeValue: string) => {
+    if (!timeValue) return 'Flexible';
+    if (timeValue.includes('AM') || timeValue.includes('PM')) return timeValue;
+    const [hourStr, minuteStr] = timeValue.split(':');
+    const hourNum = parseInt(hourStr, 10);
+    if (isNaN(hourNum)) return timeValue;
+    const ampm = hourNum >= 12 ? 'PM' : 'AM';
+    const hour12 = hourNum % 12 || 12;
+    return `${hour12}:${minuteStr || '00'} ${ampm}`;
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,6 +49,8 @@ export default function Contact() {
         })
       : 'Flexible / As soon as possible';
 
+    const formattedTime = formatTimeDisplay(formData.preferredTime);
+
     const bookingId = `OXY-${Math.floor(10000 + Math.random() * 90000)}`;
     const newAppointment = {
       id: bookingId,
@@ -48,7 +61,7 @@ export default function Contact() {
       service: formData.service,
       preferredDate: formData.preferredDate,
       formattedDate: formattedDate,
-      preferredTime: formData.preferredTime,
+      preferredTime: formattedTime,
       message: formData.message,
       method: formData.method,
       status: formData.method === 'online' ? 'Confirmed' : 'Pending',
@@ -71,14 +84,34 @@ I would like to book a dental appointment online. Here are my details:
 • Phone: ${formData.phone}
 • Selected Service: ${formData.service}
 • Preferred Date: ${formattedDate}
-• Preferred Time: ${formData.preferredTime}
+• Preferred Time: ${formattedTime}
 • Booking Mode: ${formData.method === 'email' ? 'Official Email Reservation' : 'Direct WhatsApp Contact'}
 • Special Request / Notes: ${formData.message || 'None'}
 
 Thank you!`;
 
-    // Asynchronously log to server
+    // Asynchronously log to server and dispatch via Web3Forms
+    const web3FormsKey = '5b3d2271-9958-4cd0-b063-5835f99846b1';
     try {
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          subject: `Appointment Booking [${bookingId}]: ${formData.firstName} ${formData.lastName} - ${formData.service}`,
+          from_name: `${formData.firstName} ${formData.lastName}`,
+          email: formData.email,
+          phone: formData.phone,
+          service: formData.service,
+          preferred_date: formattedDate,
+          preferred_time: formattedTime,
+          message: messageText,
+        }),
+      }).catch(() => {});
+
       fetch('/api/send-booking-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -265,7 +298,7 @@ Thank you!`;
                             phone: '',
                             service: 'Dental Checkups',
                             preferredDate: '',
-                            preferredTime: 'Morning (8:30 AM - 12:00 PM)',
+                            preferredTime: '09:00',
                             message: '',
                             method: 'email'
                           });
@@ -363,21 +396,14 @@ Thank you!`;
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Preferred Time Slot</label>
-                        <div className="relative">
-                          <select 
-                            value={formData.preferredTime}
-                            onChange={(e) => setFormData({...formData, preferredTime: e.target.value})}
-                            className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl pl-4 pr-10 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm appearance-none"
-                          >
-                            <option value="Morning (8:30 AM - 12:00 PM)">Morning (8:30 AM - 12:00 PM)</option>
-                            <option value="Afternoon (12:00 PM - 3:00 PM)">Afternoon (12:00 PM - 3:00 PM)</option>
-                            <option value="Late Afternoon (3:00 PM - 5:00 PM)">Late Afternoon (3:00 PM - 5:00 PM)</option>
-                          </select>
-                          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
-                            <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
-                          </div>
-                        </div>
+                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Preferred Time</label>
+                        <input 
+                          type="time" 
+                          required 
+                          value={formData.preferredTime}
+                          onChange={(e) => setFormData({...formData, preferredTime: e.target.value})}
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm" 
+                        />
                       </div>
                       <div className="space-y-1.5">
                         <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Booking Method</label>

@@ -325,7 +325,49 @@ export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [readingPost, setReadingPost] = useState<BlogPost | null>(null);
   const [isSubscribed, setIsSubscribed] = useState(false);
+  const [isSubscribing, setIsSubscribing] = useState(false);
   const [emailInput, setEmailInput] = useState('');
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanEmail = emailInput.trim().toLowerCase();
+    if (!cleanEmail || !cleanEmail.includes('@')) return;
+
+    setIsSubscribing(true);
+
+    try {
+      const existingRaw = localStorage.getItem('oxy_newsletter_subscribers');
+      const existingList = existingRaw ? JSON.parse(existingRaw) : [];
+      if (!existingList.some((item: any) => item.email === cleanEmail)) {
+        existingList.unshift({ email: cleanEmail, date: new Date().toISOString() });
+        localStorage.setItem('oxy_newsletter_subscribers', JSON.stringify(existingList));
+      }
+    } catch (err) {}
+
+    const web3FormsKey = '5b3d2271-9958-4cd0-b063-5835f99846b1';
+
+    try {
+      await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          subject: `New Stay Informed Subscriber: ${cleanEmail} - OXY-DENTAL CLINIC`,
+          from_name: 'OXY-DENTAL CLINIC Website',
+          email: cleanEmail,
+          replyto: cleanEmail,
+          message: `New patient email subscription to Stay Informed on Modern Oral Care:\n\n• Subscriber Email: ${cleanEmail}\n• Subscribed At: ${new Date().toLocaleString()}\n• Status: Subscribed to receive OXY-DENTAL CLINIC oral care alerts and updates.`,
+        }),
+      });
+    } catch (err) {}
+
+    setIsSubscribing(false);
+    setIsSubscribed(true);
+    setEmailInput('');
+  };
 
   // Categories list matching real clinical specialties
   const categories = useMemo(() => {
@@ -663,26 +705,23 @@ export default function Blog() {
           ) : (
             <form 
               className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" 
-              onSubmit={(e) => { 
-                e.preventDefault(); 
-                if (emailInput.trim()) {
-                  setIsSubscribed(true); 
-                }
-              }}
+              onSubmit={handleSubscribe}
             >
               <input 
                 type="email" 
                 required
+                disabled={isSubscribing}
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
                 placeholder="Enter your email address..."
-                className="flex-1 bg-slate-50 border border-slate-200 rounded-full px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 text-slate-900"
+                className="flex-1 bg-slate-50 border border-slate-200 rounded-full px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 text-slate-900 disabled:opacity-60"
               />
               <button 
                 type="submit"
-                className="bg-slate-900 hover:bg-brand-600 text-white font-bold py-3 px-6 rounded-full text-xs uppercase tracking-wider transition-colors shadow-xs cursor-pointer"
+                disabled={isSubscribing}
+                className="bg-slate-900 hover:bg-brand-600 disabled:bg-slate-400 text-white font-bold py-3 px-6 rounded-full text-xs uppercase tracking-wider transition-colors shadow-xs cursor-pointer"
               >
-                Subscribe
+                {isSubscribing ? 'Subscribing...' : 'Subscribe'}
               </button>
             </form>
           )}

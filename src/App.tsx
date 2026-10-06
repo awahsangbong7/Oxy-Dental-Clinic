@@ -8,6 +8,8 @@ import Testimonials from './pages/Testimonials';
 import Contact from './pages/Contact';
 import Blog from './pages/Blog';
 import DoctorProfile from './pages/DoctorProfile';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
 
 export default function App() {
   return (
@@ -23,6 +25,8 @@ export default function App() {
           <Route path="blog" element={<Blog />} />
           <Route path="Blog" element={<Blog />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="privacy" element={<PrivacyPolicy />} />
+          <Route path="terms" element={<TermsOfService />} />
         </Route>
       </Routes>
     </Router>

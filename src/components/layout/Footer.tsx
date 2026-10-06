@@ -105,7 +105,12 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-3">
               <Mail className="w-5 h-5 text-brand-500 shrink-0" />
-              <a href="mailto:oxydentalclinic@gmail.com" className="text-slate-300 hover:text-brand-400 transition-colors text-sm">
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=oxydentalclinic@gmail.com&su=Patient%20Inquiry%20-%20OXY-DENTAL%20CLINIC"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-300 hover:text-brand-400 transition-colors text-sm"
+              >
                 oxydentalclinic@gmail.com
               </a>
             </li>

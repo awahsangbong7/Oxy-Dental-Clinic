@@ -2,6 +2,7 @@ import express, { Request, Response } from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
+import nodemailer from 'nodemailer';
 import { GoogleGenAI } from '@google/genai';
 
 dotenv.config();
@@ -140,6 +141,124 @@ app.post('/api/send-booking-email', async (req: Request, res: Response) => {
   } catch (err: any) {
     console.error('Booking processing error:', err);
     return res.status(500).json({ success: false, error: err.message || 'Failed to process booking.' });
+  }
+});
+
+// In-memory store for patient reviews and newsletter subscribers
+const serverReviews: any[] = [];
+const newsletterSubscribers: Array<{ email: string; subscriptionId: string; subscribedAt: string }> = [];
+
+app.get('/api/reviews', (_req: Request, res: Response) => {
+  return res.json({ reviews: serverReviews });
+});
+
+app.post('/api/reviews', (req: Request, res: Response) => {
+  try {
+    const review = req.body;
+    if (review && review.author && review.text) {
+      serverReviews.unshift(review);
+    }
+    return res.json({ success: true, review });
+  } catch (err: any) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// Endpoint for Stay Informed Newsletter / Patient Email Alerts Subscription
+app.post('/api/subscribe', async (req: Request, res: Response) => {
+  try {
+    const { email } = req.body;
+    if (!email || !String(email).includes('@')) {
+      return res.status(400).json({ success: false, error: 'Please provide a valid email address.' });
+    }
+
+    const cleanEmail = String(email).trim().toLowerCase();
+    const subscriptionId = `OXY-SUB-${Math.floor(10000 + Math.random() * 90000)}`;
+    const subscribedAt = new Date().toISOString();
+
+    const existing = newsletterSubscribers.find((s) => s.email === cleanEmail);
+    if (!existing) {
+      newsletterSubscribers.push({ email: cleanEmail, subscriptionId, subscribedAt });
+    }
+
+    console.log(`[NEWSLETTER SUBSCRIPTION] ${cleanEmail} subscribed (ID: ${subscriptionId})`);
+
+    const originUrl = req.headers.origin || 'https://ais-dev-vggacd7cfznfdu4wi63b2g-556225812218.europe-west2.run.app';
+    let relayMessage = '';
+    let requiresActivation = false;
+
+    // 1. Optional direct SMTP via Nodemailer if configured in .env
+    if (process.env.SMTP_USER && process.env.SMTP_PASS) {
+      try {
+        const transporter = nodemailer.createTransport({
+          service: 'gmail',
+          auth: {
+            user: process.env.SMTP_USER,
+            pass: process.env.SMTP_PASS,
+          },
+        });
+        await transporter.sendMail({
+          from: `"OXY-DENTAL CLINIC" <${process.env.SMTP_USER}>`,
+          to: cleanEmail,
+          cc: 'oxydentalclinic@gmail.com',
+          subject: `Welcome to OXY-DENTAL CLINIC Stay Informed Alerts [${subscriptionId}]`,
+          html: `
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px;">
+              <h2 style="color: #442168; margin-bottom: 8px;">OXY-DENTAL CLINIC</h2>
+              <p style="color: #334155; font-size: 15px; line-height: 1.6;">
+                Hello! Your email <strong>${cleanEmail}</strong> is now subscribed to <strong>Stay Informed on Modern Oral Care</strong>.
+              </p>
+              <div style="background: #f8fafc; padding: 14px; border-radius: 12px; margin: 16px 0; font-size: 13px; color: #475569;">
+                <strong>Subscription ID:</strong> ${subscriptionId}<br/>
+                <strong>Status:</strong> Active — Patient Oral Care & Appointment Alerts<br/>
+                <strong>Clinic Location:</strong> 1 Council Market, Bamenda, Cameroon<br/>
+                <strong>Phone / WhatsApp:</strong> (+237) 677 617 610 / 676 292 346 / 671 262 809
+              </div>
+              <p style="color: #64748b; font-size: 12px;">Thank you for trusting OXY-DENTAL CLINIC with your smile.</p>
+            </div>
+          `,
+        });
+        relayMessage = 'Sent directly via OXY-DENTAL SMTP';
+      } catch (smtpErr: any) {
+        console.warn('SMTP error, falling back to FormSubmit relay:', smtpErr?.message);
+      }
+    }
+
+    // 2. Dispatch via Web3Forms API (https://api.web3forms.com/submit)
+    const web3FormsKey = req.body.access_key || '5b3d2271-9958-4cd0-b063-5835f99846b1';
+    if (web3FormsKey) {
+      try {
+        const w3Res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            subject: 'New Stay Informed Subscription - OXY-DENTAL CLINIC',
+            from_name: 'OXY-DENTAL CLINIC Website',
+            email: cleanEmail,
+            replyto: cleanEmail,
+            message: `${cleanEmail} has subscribed to Stay Informed oral care and clinic updates.`,
+          }),
+        }).then((r) => r.json());
+        relayMessage = w3Res?.message || relayMessage;
+      } catch (w3Err) {
+        console.log('Web3Forms dispatch note:', w3Err);
+      }
+    }
+
+    return res.json({
+      success: true,
+      email: cleanEmail,
+      subscribedAt,
+      relayMessage,
+      message: `Thank you! You're subscribed to OXY-DENTAL updates.`,
+    });
+  } catch (err: any) {
+    console.error('Subscription error:', err);
+    return res.status(500).json({ success: false, error: err.message || 'Subscription failed.' });
   }
 });
 

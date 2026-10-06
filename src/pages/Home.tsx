@@ -1,9 +1,18 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Link } from 'react-router-dom';
 import { Star, ArrowRight, ShieldCheck, CheckCircle2, Clock, ChevronDown, ChevronLeft, ChevronRight, MapPin, Phone, Mail, MessageSquare, Ticket, Calendar, Trash2, Printer, Sparkles, ZoomIn, X, Award, GraduationCap, Heart, Globe, Stethoscope, Quote, Sparkle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { getStoredReviews, PatientReview } from '../utils/reviewsStore';
 
 export default function Home() {
+  const [patientReviews, setPatientReviews] = useState<PatientReview[]>(() => getStoredReviews());
+
+  useEffect(() => {
+    const syncReviews = () => setPatientReviews(getStoredReviews());
+    window.addEventListener('oxy-reviews-updated', syncReviews);
+    return () => window.removeEventListener('oxy-reviews-updated', syncReviews);
+  }, []);
+
   const [lastAppointment, setLastAppointment] = useState<any>(null);
   const [appointments, setAppointments] = useState<any[]>(() => {
     try {
@@ -128,11 +137,22 @@ export default function Home() {
     phone: '',
     service: 'Dental Checkups',
     preferredDate: '',
-    preferredTime: 'Morning (8:30 AM - 12:00 PM)',
+    preferredTime: '09:00',
     message: '',
     method: 'whatsapp'
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
+
+  const formatTimeDisplay = (timeValue: string) => {
+    if (!timeValue) return 'Flexible';
+    if (timeValue.includes('AM') || timeValue.includes('PM')) return timeValue;
+    const [hourStr, minuteStr] = timeValue.split(':');
+    const hourNum = parseInt(hourStr, 10);
+    if (isNaN(hourNum)) return timeValue;
+    const ampm = hourNum >= 12 ? 'PM' : 'AM';
+    const hour12 = hourNum % 12 || 12;
+    return `${hour12}:${minuteStr || '00'} ${ampm}`;
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -146,6 +166,8 @@ export default function Home() {
         })
       : 'Flexible / As soon as possible';
 
+    const formattedTime = formatTimeDisplay(formData.preferredTime);
+
     const bookingId = `OXY-${Math.floor(10000 + Math.random() * 90000)}`;
     const newAppointment = {
       id: bookingId,
@@ -156,7 +178,7 @@ export default function Home() {
       service: formData.service,
       preferredDate: formData.preferredDate,
       formattedDate: formattedDate,
-      preferredTime: formData.preferredTime,
+      preferredTime: formattedTime,
       message: formData.message,
       method: formData.method,
       status: formData.method === 'online' ? 'Confirmed' : 'Pending',
@@ -179,11 +201,33 @@ I would like to book a dental appointment online. Here are my details:
 • Phone: ${formData.phone}
 • Selected Service: ${formData.service}
 • Preferred Date: ${formattedDate}
-• Preferred Time: ${formData.preferredTime}
+• Preferred Time: ${formattedTime}
 • Booking Mode: ${formData.method === 'online' ? 'Instant Online Confirmation (Free)' : 'WhatsApp/Email Request'}
 • Special Request / Notes: ${formData.message || 'None'}
 
 Thank you!`;
+
+    const web3FormsKey = '5b3d2271-9958-4cd0-b063-5835f99846b1';
+    try {
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          subject: `Appointment Booking [${bookingId}]: ${formData.firstName} ${formData.lastName} - ${formData.service}`,
+          from_name: `${formData.firstName} ${formData.lastName}`,
+          email: formData.email,
+          phone: formData.phone,
+          service: formData.service,
+          preferred_date: formattedDate,
+          preferred_time: formattedTime,
+          message: messageText,
+        }),
+      }).catch(() => {});
+    } catch (e) {}
 
     if (formData.method === 'whatsapp') {
       const whatsappUrl = `https://wa.me/237677617610?text=${encodeURIComponent(messageText)}`;
@@ -250,6 +294,8 @@ Thank you!`;
             muted 
             loop 
             playsInline 
+            preload="metadata"
+            poster="/228.jpeg"
             className="w-full h-full object-cover"
           >
             <source src="/video.mp4" type="video/mp4" />
@@ -275,7 +321,7 @@ Thank you!`;
             className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] leading-[1.15] sm:leading-[1.1] text-white mb-4 sm:mb-6 tracking-tight font-serif max-w-4xl drop-shadow-lg"
           >
             Experience Comprehensive <br className="hidden sm:block"/>
-            <span className="text-brand-300 italic font-medium">Care at OXY-DENTAL</span>
+            <span className="text-brand-300 italic font-medium">Dental Care at Oxy-Dental Clinic</span>
           </motion.h1>
           
           <motion.p 
@@ -757,52 +803,16 @@ Thank you!`;
             
             <motion.div 
               animate={{ x: ["0%", "-50%"] }}
-              transition={{ repeat: Infinity, ease: "linear", duration: 80 }}
+              transition={{ repeat: Infinity, ease: "linear", duration: 28 }}
               className="flex gap-8 whitespace-nowrap will-change-transform pr-8 hover:[animation-play-state:paused]"
             >
               {[...Array(2)].map((_, i) => (
                 <React.Fragment key={i}>
-                  {[
-                    {
-                      text: "I hadn't been to a dentist in years, but visiting OXY-DENTAL CLINIC changed everything. The staff was incredibly welcoming and gentle. Zero pain during my tooth extraction and restoration.",
-                      author: "Mrs Ngeh Mary",
-                      service: "Restoration & Care"
-                    },
-                    {
-                      text: "The best dental clinic I have visited. Transparent pricing, modern equipment, and highly skilled doctors. My root canal treatment was perfectly executed and absolutely comfortable.",
-                      author: "Mr Boma Hope",
-                      service: "Root Canal Treatment"
-                    },
-                    {
-                      text: "My children used to be terrified of dental checkups. Now they actually look forward to visiting the clinic. The staff is so gentle and explains everything with a warm smile.",
-                      author: "Mrs. Ngu Elizabeth",
-                      service: "Pediatric Care"
-                    },
-                    {
-                      text: "I got my dentures designed here, and they look and feel amazingly natural. Exceptional skill and dedicated patient follow-up. I highly recommend them to everyone.",
-                      author: "Mrs. Ngela Honourine",
-                      service: "Custom Dentures"
-                    },
-                    {
-                      text: "Extremely clean and warm environment. The scaling and polishing was so thorough, and the advice on daily oral care was very helpful. My teeth have never felt better.",
-                      author: "Mrs Rose Mbah",
-                      service: "Scaling & Polishing"
-                    },
-                    {
-                      text: "Outstanding dental implant procedure. Their attention to sterile details and clinical excellence is world-class. The recovery was seamless, and the results are permanent and strong.",
-                      author: "Mr. Goufo Camille",
-                      service: "Dental Implants"
-                    },
-                    {
-                      text: "OXY-DENTAL CLINIC restored my smile with precision bonding. I was highly impressed by the state-of-the-art facility and the professional hospitality of the entire medical team.",
-                      author: "Mr. Yoyo Emmanuel",
-                      service: "Cosmetic Bonding"
-                    }
-                  ].map((review, idx) => (
-                    <div key={`${i}-${idx}`} className="shrink-0 w-[350px] md:w-[450px] bg-white p-8 rounded-3xl shadow-xl shadow-brand-100/50 border border-slate-100 flex flex-col justify-between whitespace-normal">
+                  {patientReviews.map((review, idx) => (
+                    <div key={`${i}-${review.id || idx}`} className="shrink-0 w-[330px] sm:w-[380px] md:w-[440px] bg-white p-8 rounded-3xl shadow-xl shadow-brand-100/50 border border-slate-100 flex flex-col justify-between whitespace-normal">
                       <div>
                         <div className="flex text-emerald-400 mb-6 gap-1">
-                          {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-current" />)}
+                          {[...Array(review.rating || 5)].map((_, sIdx) => <Star key={sIdx} className="w-5 h-5 fill-current" />)}
                         </div>
                         <p className="text-slate-600 font-light leading-relaxed mb-8 italic">"{review.text}"</p>
                       </div>
@@ -924,7 +934,7 @@ Thank you!`;
                             phone: '',
                             service: 'Dental Checkups',
                             preferredDate: '',
-                            preferredTime: 'Morning (8:30 AM - 12:00 PM)',
+                            preferredTime: '09:00',
                             message: '',
                             method: 'whatsapp'
                           });
@@ -1022,21 +1032,14 @@ Thank you!`;
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Preferred Time Slot</label>
-                        <div className="relative">
-                          <select 
-                            value={formData.preferredTime}
-                            onChange={(e) => setFormData({...formData, preferredTime: e.target.value})}
-                            className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl pl-4 pr-10 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm appearance-none"
-                          >
-                            <option value="Morning (8:30 AM - 12:00 PM)">Morning (8:30 AM - 12:00 PM)</option>
-                            <option value="Afternoon (12:00 PM - 3:00 PM)">Afternoon (12:00 PM - 3:00 PM)</option>
-                            <option value="Late Afternoon (3:00 PM - 5:00 PM)">Late Afternoon (3:00 PM - 5:00 PM)</option>
-                          </select>
-                          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
-                            <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
-                          </div>
-                        </div>
+                        <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Preferred Time</label>
+                        <input 
+                          type="time" 
+                          required 
+                          value={formData.preferredTime}
+                          onChange={(e) => setFormData({...formData, preferredTime: e.target.value})}
+                          className="w-full bg-[#fbfbfb] border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-900 font-light text-sm" 
+                        />
                       </div>
                       <div className="space-y-1.5">
                         <label className="text-xs font-black uppercase text-slate-500 tracking-wider">Booking Method</label>
